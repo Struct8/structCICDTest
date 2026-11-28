@@ -142,11 +142,6 @@ import {
 }
 
 import {
-  to = aws_vpc.main
-  id = "vpc-02466379ea7f29175"
-}
-
-import {
   to = aws_iam_role.vpc_flow_log
   id = "aula10-dev-vpc-flow-log"
 }

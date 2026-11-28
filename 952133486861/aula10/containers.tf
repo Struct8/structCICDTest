@@ -38,6 +38,9 @@ resource "aws_eks_cluster" "main" {
     ip_family         = "ipv4"
     service_ipv4_cidr = "172.20.0.0/16"
   }
+  lifecycle {
+    ignore_changes = [bootstrap_self_managed_addons]
+  }
   tags = {
     Name           = "aula10-dev-eks"
     State          = "aula10"
