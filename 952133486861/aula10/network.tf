@@ -74,7 +74,6 @@ resource "aws_subnet" "private_us-east-2a" {
     Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
-    "kubernetes.io/cluster/main"           = "shared"
     State                                  = "aula10"
     Struct8Creator                         = "rmay struct"
   }
@@ -93,7 +92,6 @@ resource "aws_subnet" "private_us-east-2b" {
     Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
-    "kubernetes.io/cluster/main"           = "shared"
     State                                  = "aula10"
     Struct8Creator                         = "rmay struct"
   }
@@ -112,7 +110,6 @@ resource "aws_subnet" "private_us-east-2c" {
     Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
-    "kubernetes.io/cluster/main"           = "shared"
     State                                  = "aula10"
     Struct8Creator                         = "rmay struct"
   }
