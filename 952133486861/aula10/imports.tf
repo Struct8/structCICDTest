@@ -82,23 +82,8 @@ import {
 }
 
 import {
-  to = aws_db_instance.main
-  id = "db-57FZ4ODPQXZQQHZ2XCJ464USWE"
-}
-
-import {
   to = aws_subnet.private_us-east-2a
   id = "subnet-0cec29fae9533aa86"
-}
-
-import {
-  to = aws_eks_cluster.main
-  id = "aula10-dev-eks"
-}
-
-import {
-  to = aws_eks_node_group.main
-  id = "aula10-dev-eks:aula10-dev-eks-arm64"
 }
 
 import {
@@ -132,8 +117,23 @@ import {
 }
 
 import {
+  to = aws_db_instance.main
+  id = "db-57FZ4ODPQXZQQHZ2XCJ464USWE"
+}
+
+import {
   to = aws_subnet.private_us-east-2c
   id = "subnet-0403786f6ad8f454c"
+}
+
+import {
+  to = aws_eks_cluster.main
+  id = "aula10-dev-eks"
+}
+
+import {
+  to = aws_eks_node_group.main
+  id = "aula10-dev-eks:aula10-dev-eks-arm64"
 }
 
 import {
@@ -184,11 +184,6 @@ import {
 import {
   to = aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach
   id = "aula10-dev-eks-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
-}
-
-import {
-  to = aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly_to_main_attach
-  id = "aula10-dev-eks-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
 import {

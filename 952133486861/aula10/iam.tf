@@ -26,6 +26,9 @@ resource "aws_iam_role" "eks_cluster" {
 })
   }
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "eks_cluster"
     State          = "aula10"
     Struct8Creator = "rmay struct"
@@ -39,6 +42,9 @@ resource "aws_iam_role" "eks_node" {
   max_session_duration  = 3600
   path                  = "/"
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "eks_node"
     State          = "aula10"
     Struct8Creator = "rmay struct"
@@ -73,6 +79,9 @@ resource "aws_iam_role" "vpc_flow_log" {
   }
   tags = {
     Name           = "vpc_flow_log"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -120,6 +129,9 @@ resource "aws_kms_key" "eks" {
   policy                             = "{\"Id\":\"key-default-1\",\"Statement\":[{\"Action\":\"kms:*\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:root\"},\"Resource\":\"*\",\"Sid\":\"Enable IAM User Permissions\"}],\"Version\":\"2012-10-17\"}"
   rotation_period_in_days            = 365
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "eks"
     State          = "aula10"
     Struct8Creator = "rmay struct"

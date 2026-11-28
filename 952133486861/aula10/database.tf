@@ -5,7 +5,7 @@ resource "aws_db_instance" "main" {
   option_group_name           = "default:mariadb-11-4"
   parameter_group_name        = aws_db_parameter_group.main.name
   allocated_storage           = 20
-  availability_zone           = aws_subnet.database_us-east-2a.availability_zone
+  availability_zone           = aws_subnet.database_us-east-2c.availability_zone
   backup_retention_period     = 7
   backup_window               = "03:08-03:38"
   ca_cert_identifier          = "rds-ca-rsa2048-g1"
@@ -24,6 +24,9 @@ resource "aws_db_instance" "main" {
   username                    = "appadmin"
   vpc_security_group_ids      = [aws_security_group.rds.id]
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "aula10-dev-mariadb"
     State          = "aula10"
     Struct8Creator = "rmay struct"
@@ -31,9 +34,9 @@ resource "aws_db_instance" "main" {
 }
 
 resource "aws_db_parameter_group" "main" {
+  name         = "aula10-dev-mariadb-11-4"
   description  = "MariaDB parameters for aula10-dev"
   family       = "mariadb11.4"
-  name_prefix  = "main"
   skip_destroy = false
   lifecycle {
     create_before_destroy = true
@@ -54,6 +57,9 @@ resource "aws_db_parameter_group" "main" {
     value        = "1"
   }
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "main"
     State          = "aula10"
     Struct8Creator = "rmay struct"
@@ -62,7 +68,7 @@ resource "aws_db_parameter_group" "main" {
 
 resource "aws_db_subnet_group" "subnet_group_main" {
   name       = "aula10-dev-db"
-  subnet_ids = [aws_subnet.database_us-east-2a.id, aws_subnet.database_us-east-2b.id, aws_subnet.database_us-east-2c.id]
+  subnet_ids = [aws_subnet.database_us-east-2c.id, aws_subnet.database_us-east-2a.id, aws_subnet.database_us-east-2b.id]
   tags = {
     Name           = "subnet_group_main"
     State          = "aula10"

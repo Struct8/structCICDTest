@@ -35,6 +35,9 @@ resource "aws_launch_template" "eks_node" {
     }
   }
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     Name           = "aula10-dev-eks-node-674d840c4cce43f4025d62008f"
     State          = "aula10"
     Struct8Creator = "rmay struct"

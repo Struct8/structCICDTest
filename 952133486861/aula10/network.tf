@@ -5,6 +5,9 @@ resource "aws_vpc" "main" {
   instance_tenancy     = "default"
   tags = {
     Name           = "aula10-dev-vpc"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -18,6 +21,9 @@ resource "aws_subnet" "database_us-east-2a" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name           = "aula10-dev-database-us-east-2a"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -31,6 +37,9 @@ resource "aws_subnet" "database_us-east-2b" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name           = "aula10-dev-database-us-east-2b"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -44,6 +53,9 @@ resource "aws_subnet" "database_us-east-2c" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name           = "aula10-dev-database-us-east-2c"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -57,6 +69,9 @@ resource "aws_subnet" "private_us-east-2a" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-private-us-east-2a"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
     "kubernetes.io/cluster/main"           = "shared"
@@ -73,6 +88,9 @@ resource "aws_subnet" "private_us-east-2b" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-private-us-east-2b"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
     "kubernetes.io/cluster/main"           = "shared"
@@ -89,6 +107,9 @@ resource "aws_subnet" "private_us-east-2c" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-private-us-east-2c"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/internal-elb"      = "1"
     "kubernetes.io/cluster/main"           = "shared"
@@ -105,6 +126,9 @@ resource "aws_subnet" "public_us-east-2a" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-public-us-east-2a"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/elb"               = "1"
     State                                  = "aula10"
@@ -120,6 +144,9 @@ resource "aws_subnet" "public_us-east-2b" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-public-us-east-2b"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/elb"               = "1"
     State                                  = "aula10"
@@ -135,6 +162,9 @@ resource "aws_subnet" "public_us-east-2c" {
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
     Name                                   = "aula10-dev-public-us-east-2c"
+    Environment                            = "dev"
+    ManagedBy                              = "Terraform"
+    Project                                = "aula10"
     "kubernetes.io/cluster/aula10-dev-eks" = "shared"
     "kubernetes.io/role/elb"               = "1"
     State                                  = "aula10"
@@ -146,6 +176,9 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-igw"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -158,6 +191,9 @@ resource "aws_nat_gateway" "main" {
   private_ip        = "10.0.48.191"
   tags = {
     Name           = "aula10-dev-nat-us-east-2a"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -192,6 +228,9 @@ resource "aws_route_table" "database" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-database"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -201,6 +240,9 @@ resource "aws_route_table" "private_us-east-2a" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-private-us-east-2a"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -210,6 +252,9 @@ resource "aws_route_table" "private_us-east-2b" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-private-us-east-2b"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -219,6 +264,9 @@ resource "aws_route_table" "private_us-east-2c" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-private-us-east-2c"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -228,6 +276,9 @@ resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
   tags = {
     Name           = "aula10-dev-public"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -284,7 +335,10 @@ resource "aws_security_group" "rds" {
   description            = "MariaDB access only from EKS nodes and pods"
   revoke_rules_on_delete = false
   tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
     Name           = "aula10-dev-rds"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -305,6 +359,9 @@ resource "aws_eip" "nat" {
   public_ipv4_pool     = "amazon"
   tags = {
     Name           = "aula10-dev-nat-us-east-2a"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -319,6 +376,9 @@ resource "aws_flow_log" "main" {
   traffic_type         = "ALL"
   tags = {
     Name           = "aula10-dev-vpc-flow-log"
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
