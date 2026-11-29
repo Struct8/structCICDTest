@@ -5,9 +5,9 @@ resource "aws_db_instance" "main" {
   option_group_name               = "default:mariadb-11-4"
   parameter_group_name            = aws_db_parameter_group.main.name
   allocated_storage               = 20
-  availability_zone               = aws_subnet.database_us-east-2c.availability_zone
+  availability_zone               = aws_subnet.database_us-east-2a.availability_zone
   backup_retention_period         = 7
-  backup_window                   = "03:08-03:38"
+  backup_window                   = "10:13-10:43"
   ca_cert_identifier              = "rds-ca-rsa2048-g1"
   copy_tags_to_snapshot           = true
   database_insights_mode          = "standard"
@@ -16,7 +16,7 @@ resource "aws_db_instance" "main" {
   engine_version                  = "11.4"
   identifier                      = "aula10-dev-mariadb"
   instance_class                  = "db.t4g.micro"
-  maintenance_window              = "thu:08:55-thu:09:25"
+  maintenance_window              = "tue:09:19-tue:09:49"
   manage_master_user_password     = true
   max_allocated_storage           = 100
   skip_final_snapshot             = true
@@ -24,9 +24,6 @@ resource "aws_db_instance" "main" {
   storage_type                    = "gp3"
   username                        = "appadmin"
   vpc_security_group_ids          = [aws_security_group.rds.id]
-  lifecycle {
-    ignore_changes = [manage_master_user_password]
-  }
   tags = {
     Environment    = "dev"
     ManagedBy      = "Terraform"
@@ -73,7 +70,7 @@ resource "aws_db_parameter_group" "main" {
 resource "aws_db_subnet_group" "subnet_group_main" {
   name        = "aula10-dev-db"
   description = "Isolated database subnets for aula10-dev"
-  subnet_ids  = [aws_subnet.database_us-east-2c.id, aws_subnet.database_us-east-2a.id, aws_subnet.database_us-east-2b.id]
+  subnet_ids  = [aws_subnet.database_us-east-2a.id, aws_subnet.database_us-east-2b.id, aws_subnet.database_us-east-2c.id]
   tags = {
     Name           = "aula10-dev-db"
     Environment    = "dev"

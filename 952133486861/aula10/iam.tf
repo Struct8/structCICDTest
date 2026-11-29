@@ -1,29 +1,24 @@
+data "aws_iam_policy_document" "flow_log_main_st_aula10_doc" {
+  statement {
+    sid       = "AllowFlowLogDelivery"
+    effect    = "Allow"
+    actions   = ["logs:CreateLogStream", "logs:DescribeLogStreams", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.vpc_flow_log.arn}:*"]
+  }
+}
+
+resource "aws_iam_policy" "flow_log_main_st_aula10" {
+  name        = "flow_log_main_st_aula10"
+  description = "Access Policy for main"
+  policy      = data.aws_iam_policy_document.flow_log_main_st_aula10_doc.json
+}
+
 resource "aws_iam_role" "eks_cluster" {
   name                  = "aula10-dev-eks-cluster"
   assume_role_policy    = "{\"Statement\":[{\"Action\":[\"sts:TagSession\",\"sts:AssumeRole\"],\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
   force_detach_policies = false
   max_session_duration  = 3600
   path                  = "/"
-  inline_policy {
-    name = "kms-secrets-encryption"
-    policy = jsonencode({
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "kms:Decrypt",
-        "kms:DescribeKey",
-        "kms:Encrypt",
-        "kms:ListGrants"
-      ],
-      "Resource": [
-        "${aws_kms_key.eks.arn}"
-      ]
-    }
-  ]
-})
-  }
   tags = {
     Environment    = "dev"
     ManagedBy      = "Terraform"
@@ -56,25 +51,6 @@ resource "aws_iam_role" "vpc_flow_log" {
   force_detach_policies = false
   max_session_duration  = 3600
   path                  = "/"
-  inline_policy {
-    name = "write-vpc-flow-logs"
-    policy = jsonencode({
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "logs:CreateLogStream",
-        "logs:DescribeLogStreams",
-        "logs:PutLogEvents"
-      ],
-      "Resource": [
-        "${aws_cloudwatch_log_group.vpc_flow_log.arn}:*"
-      ]
-    }
-  ]
-})
-  }
   tags = {
     Name           = "vpc_flow_log"
     Environment    = "dev"
@@ -103,6 +79,11 @@ resource "aws_iam_role_policy_attachment" "AmazonEKSWorkerNodePolicy_to_main_att
 resource "aws_iam_role_policy_attachment" "AmazonEKS_CNI_Policy_to_main_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
   role       = aws_iam_role.eks_node.name
+}
+
+resource "aws_iam_role_policy_attachment" "flow_log_main_st_aula10_attach" {
+  policy_arn = aws_iam_policy.flow_log_main_st_aula10.arn
+  role       = aws_iam_role.vpc_flow_log.name
 }
 
 resource "aws_kms_alias" "eks" {

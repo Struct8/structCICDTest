@@ -185,7 +185,7 @@ resource "aws_nat_gateway" "main" {
   allocation_id     = aws_eip.nat.id
   subnet_id         = aws_subnet.public_us-east-2a.id
   availability_mode = "zonal"
-  private_ip        = "10.0.48.191"
+  private_ip        = "10.0.48.107"
   tags = {
     Name           = "aula10-dev-nat-us-east-2a"
     Environment    = "dev"
@@ -341,16 +341,6 @@ resource "aws_security_group" "rds" {
   }
 }
 
-resource "aws_security_group_rule" "rule_rds_ingress_tcp_3306" {
-  security_group_id        = aws_security_group.rds.id
-  source_security_group_id = "sg-01c98c4c957f2cf13"
-  description              = "MariaDB from EKS cluster security group"
-  from_port                = 3306
-  protocol                 = "tcp"
-  to_port                  = 3306
-  type                     = "ingress"
-}
-
 resource "aws_eip" "nat" {
   network_border_group = "us-east-2"
   public_ipv4_pool     = "amazon"
@@ -379,4 +369,5 @@ resource "aws_flow_log" "main" {
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
+  depends_on = [aws_iam_role_policy_attachment.flow_log_main_st_aula10_attach]
 }

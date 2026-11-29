@@ -1,5 +1,5 @@
 resource "aws_launch_template" "eks_node" {
-  name                   = "aula10-dev-eks-node-674d840c4cce43f4025d62008f"
+  name                   = "aula10-dev-eks-node-ccd8016501c444f999f04cbe9b"
   description            = "EKS managed node group aula10-dev-eks (ARM64)"
   update_default_version = true
   block_device_mappings {
@@ -10,9 +10,6 @@ resource "aws_launch_template" "eks_node" {
       volume_size           = 30
       volume_type           = "gp3"
     }
-  }
-  lifecycle {
-    ignore_changes = [update_default_version]
   }
   metadata_options {
     http_endpoint               = "enabled"
@@ -41,7 +38,7 @@ resource "aws_launch_template" "eks_node" {
     Environment    = "dev"
     ManagedBy      = "Terraform"
     Project        = "aula10"
-    Name           = "aula10-dev-eks-node-674d840c4cce43f4025d62008f"
+    Name           = "aula10-dev-eks-node-ccd8016501c444f999f04cbe9b"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
