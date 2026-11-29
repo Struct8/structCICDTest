@@ -4,7 +4,7 @@
   "cluster": "aula10-dev-eks",
   "region": "us-east-2",
   "namespace": "uptime-kuma",
-  "requestId": "6a0258af-124e-45da-b05f-ee0ad32fb331",
+  "requestId": "cab8d376-bf99-4a79-9744-24d63b80ec3b",
   "objects": [
     {
       "file": "templates/configmap-uptime-kuma-db-connection.yaml",
@@ -12,28 +12,7 @@
       "kind": "ConfigMap",
       "name": "uptime-kuma-db-connection",
       "namespace": "uptime-kuma",
-      "status": "different",
-      "restartsPods": false,
-      "onlyAddsLabels": true,
-      "changes": [
-        {
-          "path": "metadata.annotations",
-          "change": "added",
-          "after": {
-            "argocd.argoproj.io/sync-wave": "-5"
-          }
-        },
-        {
-          "path": "metadata.labels",
-          "change": "added",
-          "after": {
-            "app.kubernetes.io/instance": "uptime-kuma",
-            "app.kubernetes.io/managed-by": "struct8",
-            "app.kubernetes.io/name": "uptime-kuma-db-connection",
-            "cloudman.io/creator": "rmay-struct"
-          }
-        }
-      ]
+      "status": "same"
     },
     {
       "file": "templates/deployment-uptime-kuma.yaml",
@@ -41,31 +20,7 @@
       "kind": "Deployment",
       "name": "uptime-kuma",
       "namespace": "uptime-kuma",
-      "status": "different",
-      "restartsPods": false,
-      "onlyAddsLabels": true,
-      "changes": [
-        {
-          "path": "metadata.annotations[\"argocd.argoproj.io/sync-wave\"]",
-          "change": "added",
-          "after": "0"
-        },
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
-          "change": "added",
-          "after": "uptime-kuma"
-        },
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
-          "change": "added",
-          "after": "struct8"
-        },
-        {
-          "path": "metadata.labels[\"cloudman.io/creator\"]",
-          "change": "added",
-          "after": "rmay-struct"
-        }
-      ]
+      "status": "same"
     },
     {
       "file": "templates/service-uptime-kuma.yaml",
@@ -73,33 +28,7 @@
       "kind": "Service",
       "name": "uptime-kuma",
       "namespace": "uptime-kuma",
-      "status": "different",
-      "restartsPods": false,
-      "onlyAddsLabels": true,
-      "changes": [
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
-          "change": "added",
-          "after": "uptime-kuma"
-        },
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
-          "change": "added",
-          "after": "struct8"
-        },
-        {
-          "path": "metadata.labels[\"cloudman.io/creator\"]",
-          "change": "added",
-          "after": "rmay-struct"
-        },
-        {
-          "path": "metadata.annotations",
-          "change": "added",
-          "after": {
-            "argocd.argoproj.io/sync-wave": "0"
-          }
-        }
-      ]
+      "status": "same"
     },
     {
       "file": "templates/serviceaccount-uptime-kuma.yaml",
@@ -107,33 +36,7 @@
       "kind": "ServiceAccount",
       "name": "uptime-kuma",
       "namespace": "uptime-kuma",
-      "status": "different",
-      "restartsPods": false,
-      "onlyAddsLabels": true,
-      "changes": [
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
-          "change": "added",
-          "after": "uptime-kuma"
-        },
-        {
-          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
-          "change": "added",
-          "after": "struct8"
-        },
-        {
-          "path": "metadata.labels[\"cloudman.io/creator\"]",
-          "change": "added",
-          "after": "rmay-struct"
-        },
-        {
-          "path": "metadata.annotations",
-          "change": "added",
-          "after": {
-            "argocd.argoproj.io/sync-wave": "-10"
-          }
-        }
-      ]
+      "status": "same"
     }
   ],
   "errors": []
