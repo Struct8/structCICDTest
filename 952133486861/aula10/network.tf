@@ -7,6 +7,7 @@ resource "aws_vpc" "main" {
     Environment    = "dev"
     ManagedBy      = "Terraform"
     Project        = "aula10"
+    teste          = "struct8"
     Name           = "aula10-dev-vpc"
     State          = "aula10"
     Struct8Creator = "rmay struct"
