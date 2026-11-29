@@ -149,7 +149,7 @@ spec:
               memory: "768Mi"
             requests:
               cpu: "100m"
-              memory: "256Mi"
+              memory: "288Mi"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
