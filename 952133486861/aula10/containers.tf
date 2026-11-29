@@ -58,7 +58,7 @@ resource "aws_eks_cluster" "main" {
   vpc_config {
     endpoint_private_access = true
     endpoint_public_access  = true
-    public_access_cidrs     = ["45.166.205.55/32"]
+    public_access_cidrs     = ["0.0.0.0/0"]
     subnet_ids              = [aws_subnet.private_us-east-2a.id, aws_subnet.private_us-east-2b.id, aws_subnet.private_us-east-2c.id]
   }
   depends_on = [aws_cloudwatch_log_group.eks, aws_iam_role_policy_attachment.AmazonEKSClusterPolicy_to_main_attach]

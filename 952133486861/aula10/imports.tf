@@ -187,11 +187,6 @@ import {
 }
 
 import {
-  to = aws_iam_policy.flow_log_main_st_aula10
-  id = "arn:aws:iam::952133486861:policy/flow_log_main_st_aula10"
-}
-
-import {
   to = aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach
   id = "aula10-dev-eks-node/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
 }
@@ -259,4 +254,9 @@ import {
 import {
   to = aws_route_table_association.aws_route_table_association_public_us_east_2c_public
   id = "subnet-0efd783ae2edc73ab/rtb-07b14f651c4c0df12"
+}
+
+import {
+  to = aws_security_group_rule.rule_rds_ingress_tcp_3306
+  id = "sg-0d38dd9d799ae97bb_ingress_tcp_3306_3306_sg-0722e68f8fd791748"
 }
