@@ -40,9 +40,17 @@ resource "aws_eks_cluster" "main" {
   kubernetes_network_config {
     ip_family         = "ipv4"
     service_ipv4_cidr = "172.20.0.0/16"
+    elastic_load_balancing {
+      enabled = false
+    }
   }
   lifecycle {
     ignore_changes = [bootstrap_self_managed_addons]
+  }
+  storage_config {
+    block_storage {
+      enabled = false
+    }
   }
   tags = {
     Environment    = "dev"
@@ -98,5 +106,21 @@ resource "aws_eks_node_group" "main" {
   update_config {
     max_unavailable = 1
   }
-  depends_on = [aws_route_table_association.aws_route_table_association_private_us_east_2a_private_us_east_2a, aws_route.route_private_us-east-2a_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2b_private_us_east_2b, aws_route.route_private_us-east-2b_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2c_private_us_east_2c, aws_route.route_private_us-east-2c_to_main_ipv4, aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy_to_main_attach, aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach]
+  depends_on = [aws_route_table_association.aws_route_table_association_private_us_east_2a_private_us_east_2a, aws_route.route_private_us-east-2a_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2b_private_us_east_2b, aws_route.route_private_us-east-2b_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2c_private_us_east_2c, aws_route.route_private_us-east-2c_to_main_ipv4, aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy_to_main_attach, aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach]
+}
+
+resource "aws_eks_pod_identity_association" "external_secrets" {
+  cluster_name         = aws_eks_cluster.main.name
+  disable_session_tags = false
+  namespace            = "external-secrets"
+  role_arn             = aws_iam_role.external_secrets.arn
+  service_account      = "external-secrets"
+  tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
+    Name           = "external_secrets"
+    State          = "aula10"
+    Struct8Creator = "rmay struct"
+  }
 }

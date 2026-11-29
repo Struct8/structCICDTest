@@ -19,7 +19,8 @@ resource "aws_iam_role" "eks_cluster" {
       ],
       "Resource": [
         "${aws_kms_key.eks.arn}"
-      ]
+      ],
+      "Sid": "AllowEks"
     }
   ]
 })
@@ -50,6 +51,26 @@ resource "aws_iam_role" "eks_node" {
   }
 }
 
+resource "aws_iam_role" "external_secrets" {
+  name                  = "aula10-dev-eks-external-secrets"
+  assume_role_policy    = "{\"Statement\":[{\"Action\":[\"sts:TagSession\",\"sts:AssumeRole\"],\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"pods.eks.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
+  force_detach_policies = false
+  max_session_duration  = 3600
+  path                  = "/"
+  inline_policy {
+    name   = "read-rds-master-secret"
+    policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:ListSecretVersionIds\",\"secretsmanager:GetSecretValue\",\"secretsmanager:GetResourcePolicy\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-e9e49746-00c1-4cb7-8d65-bb26e4e8a161-5vzfpz\"}]}"
+  }
+  tags = {
+    Environment    = "dev"
+    ManagedBy      = "Terraform"
+    Project        = "aula10"
+    Name           = "external_secrets"
+    State          = "aula10"
+    Struct8Creator = "rmay struct"
+  }
+}
+
 resource "aws_iam_role" "vpc_flow_log" {
   name                  = "aula10-dev-vpc-flow-log"
   assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Condition\":{\"StringEquals\":{\"aws:SourceAccount\":\"952133486861\"}},\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"vpc-flow-logs.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
@@ -70,16 +91,17 @@ resource "aws_iam_role" "vpc_flow_log" {
       ],
       "Resource": [
         "${aws_cloudwatch_log_group.vpc_flow_log.arn}:*"
-      ]
+      ],
+      "Sid": "AllowVpcflowlog"
     }
   ]
 })
   }
   tags = {
-    Name           = "vpc_flow_log"
     Environment    = "dev"
     ManagedBy      = "Terraform"
     Project        = "aula10"
+    Name           = "vpc_flow_log"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -87,6 +109,11 @@ resource "aws_iam_role" "vpc_flow_log" {
 
 resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryPullOnly_to_main_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
+  role       = aws_iam_role.eks_node.name
+}
+
+resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryReadOnly_to_main_attach" {
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
   role       = aws_iam_role.eks_node.name
 }
 
