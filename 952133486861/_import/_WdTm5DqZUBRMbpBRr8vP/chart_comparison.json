@@ -4,7 +4,7 @@
   "cluster": "aula10-dev-eks",
   "region": "us-east-2",
   "namespace": "uptime-kuma",
-  "requestId": "cab8d376-bf99-4a79-9744-24d63b80ec3b",
+  "requestId": "23817df3-2b67-4d77-8b2e-9a440242009c",
   "objects": [
     {
       "file": "templates/configmap-uptime-kuma-db-connection.yaml",
