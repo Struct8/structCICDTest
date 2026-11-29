@@ -19,8 +19,7 @@ resource "aws_iam_role" "eks_cluster" {
       ],
       "Resource": [
         "${aws_kms_key.eks.arn}"
-      ],
-      "Sid": "AllowEks"
+      ]
     }
   ]
 })
@@ -59,7 +58,7 @@ resource "aws_iam_role" "external_secrets" {
   path                  = "/"
   inline_policy {
     name   = "read-rds-master-secret"
-    policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:ListSecretVersionIds\",\"secretsmanager:GetSecretValue\",\"secretsmanager:GetResourcePolicy\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-a5e206b2-ae35-4138-a56b-c0219d16f450-MnIJlR\"}]}"
+    policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:ListSecretVersionIds\",\"secretsmanager:GetSecretValue\",\"secretsmanager:GetResourcePolicy\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-75f993a0-095d-4611-b4b1-160634fa26b0-w4D2nM\"}]}"
   }
   tags = {
     Environment    = "dev"
@@ -91,17 +90,16 @@ resource "aws_iam_role" "vpc_flow_log" {
       ],
       "Resource": [
         "${aws_cloudwatch_log_group.vpc_flow_log.arn}:*"
-      ],
-      "Sid": "AllowVpcflowlog"
+      ]
     }
   ]
 })
   }
   tags = {
+    Name           = "vpc_flow_log"
     Environment    = "dev"
     ManagedBy      = "Terraform"
     Project        = "aula10"
-    Name           = "vpc_flow_log"
     State          = "aula10"
     Struct8Creator = "rmay struct"
   }
@@ -109,11 +107,6 @@ resource "aws_iam_role" "vpc_flow_log" {
 
 resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryPullOnly_to_main_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
-  role       = aws_iam_role.eks_node.name
-}
-
-resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryReadOnly_to_main_attach" {
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
   role       = aws_iam_role.eks_node.name
 }
 

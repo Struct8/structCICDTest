@@ -40,17 +40,9 @@ resource "aws_eks_cluster" "main" {
   kubernetes_network_config {
     ip_family         = "ipv4"
     service_ipv4_cidr = "172.20.0.0/16"
-    elastic_load_balancing {
-      enabled = false
-    }
   }
   lifecycle {
     ignore_changes = [bootstrap_self_managed_addons]
-  }
-  storage_config {
-    block_storage {
-      enabled = false
-    }
   }
   tags = {
     Environment    = "dev"
@@ -67,7 +59,7 @@ resource "aws_eks_cluster" "main" {
     endpoint_private_access = true
     endpoint_public_access  = true
     public_access_cidrs     = ["0.0.0.0/0"]
-    subnet_ids              = [aws_subnet.private_us-east-2a.id, aws_subnet.private_us-east-2b.id, aws_subnet.private_us-east-2c.id]
+    subnet_ids              = [aws_subnet.private_us-east-2c.id, aws_subnet.private_us-east-2a.id, aws_subnet.private_us-east-2b.id]
   }
   depends_on = [aws_cloudwatch_log_group.eks, aws_iam_role_policy_attachment.AmazonEKSClusterPolicy_to_main_attach]
 }
@@ -79,7 +71,7 @@ resource "aws_eks_node_group" "main" {
   capacity_type   = "ON_DEMAND"
   instance_types  = ["c7g.large"]
   node_role_arn   = aws_iam_role.eks_node.arn
-  subnet_ids      = [aws_subnet.private_us-east-2a.id, aws_subnet.private_us-east-2b.id, aws_subnet.private_us-east-2c.id]
+  subnet_ids      = [aws_subnet.private_us-east-2c.id, aws_subnet.private_us-east-2a.id, aws_subnet.private_us-east-2b.id]
   labels = {
     node-group = "arm64-compute"
   }
@@ -106,7 +98,7 @@ resource "aws_eks_node_group" "main" {
   update_config {
     max_unavailable = 1
   }
-  depends_on = [aws_route_table_association.aws_route_table_association_private_us_east_2a_private_us_east_2a, aws_route.route_private_us-east-2a_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2b_private_us_east_2b, aws_route.route_private_us-east-2b_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2c_private_us_east_2c, aws_route.route_private_us-east-2c_to_main_ipv4, aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy_to_main_attach, aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach]
+  depends_on = [aws_route_table_association.aws_route_table_association_private_us_east_2c_private_us_east_2c, aws_route.route_private_us-east-2c_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2a_private_us_east_2a, aws_route.route_private_us-east-2a_to_main_ipv4, aws_route_table_association.aws_route_table_association_private_us_east_2b_private_us_east_2b, aws_route.route_private_us-east-2b_to_main_ipv4, aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy_to_main_attach, aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy_to_main_attach, aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryPullOnly_to_main_attach]
 }
 
 resource "aws_eks_pod_identity_association" "external_secrets" {
