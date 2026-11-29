@@ -19,23 +19,19 @@ resource "aws_launch_template" "eks_node" {
   tag_specifications {
     resource_type = "instance"
     tags = {
-      Environment    = "dev"
-      ManagedBy      = "Terraform"
-      Name           = "aula10-dev-eks-arm64"
-      Project        = "aula10"
-      State          = "aula10"
-      Struct8Creator = "rmay struct"
+      Environment = "dev"
+      ManagedBy   = "Terraform"
+      Name        = "aula10-dev-eks-node"
+      Project     = "aula10"
     }
   }
   tag_specifications {
     resource_type = "volume"
     tags = {
-      Environment    = "dev"
-      ManagedBy      = "Terraform"
-      Name           = "aula10-dev-eks-arm64"
-      Project        = "aula10"
-      State          = "aula10"
-      Struct8Creator = "rmay struct"
+      Environment = "dev"
+      ManagedBy   = "Terraform"
+      Name        = "aula10-dev-eks-node"
+      Project     = "aula10"
     }
   }
   tags = {
