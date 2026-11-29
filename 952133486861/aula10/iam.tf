@@ -59,7 +59,7 @@ resource "aws_iam_role" "external_secrets" {
   path                  = "/"
   inline_policy {
     name   = "read-rds-master-secret"
-    policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:ListSecretVersionIds\",\"secretsmanager:GetSecretValue\",\"secretsmanager:GetResourcePolicy\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-e9e49746-00c1-4cb7-8d65-bb26e4e8a161-5vzfpz\"}]}"
+    policy = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Action\":[\"secretsmanager:ListSecretVersionIds\",\"secretsmanager:GetSecretValue\",\"secretsmanager:GetResourcePolicy\",\"secretsmanager:DescribeSecret\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-a5e206b2-ae35-4138-a56b-c0219d16f450-MnIJlR\"}]}"
   }
   tags = {
     Environment    = "dev"
