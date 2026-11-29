@@ -4,7 +4,7 @@
   "cluster": "aula10-dev-eks",
   "region": "us-east-2",
   "namespace": "uptime-kuma",
-  "requestId": "2513d112-825f-4530-a47e-a673503e2c5c",
+  "requestId": "6a0258af-124e-45da-b05f-ee0ad32fb331",
   "objects": [
     {
       "file": "templates/configmap-uptime-kuma-db-connection.yaml",
@@ -43,7 +43,7 @@
       "namespace": "uptime-kuma",
       "status": "different",
       "restartsPods": false,
-      "onlyAddsLabels": false,
+      "onlyAddsLabels": true,
       "changes": [
         {
           "path": "metadata.annotations[\"argocd.argoproj.io/sync-wave\"]",
@@ -64,20 +64,6 @@
           "path": "metadata.labels[\"cloudman.io/creator\"]",
           "change": "added",
           "after": "rmay-struct"
-        },
-        {
-          "path": "spec.strategy.type",
-          "change": "changed",
-          "before": "Recreate",
-          "after": "RollingUpdate"
-        },
-        {
-          "path": "spec.strategy.rollingUpdate",
-          "change": "added",
-          "after": {
-            "maxSurge": "25%",
-            "maxUnavailable": "25%"
-          }
         }
       ]
     },
