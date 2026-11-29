@@ -19,8 +19,7 @@ resource "aws_iam_role" "eks_cluster" {
       ],
       "Resource": [
         "${aws_kms_key.eks.arn}"
-      ],
-      "Sid": "AllowEks"
+      ]
     }
   ]
 })
@@ -91,8 +90,7 @@ resource "aws_iam_role" "vpc_flow_log" {
       ],
       "Resource": [
         "${aws_cloudwatch_log_group.vpc_flow_log.arn}:*"
-      ],
-      "Sid": "AllowVpcflowlog"
+      ]
     }
   ]
 })
@@ -109,11 +107,6 @@ resource "aws_iam_role" "vpc_flow_log" {
 
 resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryPullOnly_to_main_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly"
-  role       = aws_iam_role.eks_node.name
-}
-
-resource "aws_iam_role_policy_attachment" "AmazonEC2ContainerRegistryReadOnly_to_main_attach" {
-  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
   role       = aws_iam_role.eks_node.name
 }
 
