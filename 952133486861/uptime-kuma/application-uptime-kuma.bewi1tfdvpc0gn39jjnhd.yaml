@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: uptime-kuma
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    app.kubernetes.io/name: uptime-kuma
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: uptime-kuma
+    cloudman.io/creator: rmay-struct
+  annotations:
+    argocd.argoproj.io/sync-wave: "-10"
+spec:
+  project: aula10
+  source:
+    repoURL: "https://github.com/Struct8/structCICDTest.git"
+    targetRevision: HEAD
+    path: 952133486861/uptime-kuma/templates
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: uptime-kuma
