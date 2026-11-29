@@ -11,6 +11,9 @@ resource "aws_launch_template" "eks_node" {
       volume_type           = "gp3"
     }
   }
+  lifecycle {
+    ignore_changes = [update_default_version]
+  }
   metadata_options {
     http_endpoint               = "enabled"
     http_put_response_hop_limit = 1
