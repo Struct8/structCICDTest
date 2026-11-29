@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "platform": "eks",
+  "cluster": "aula10-dev-eks",
+  "region": "us-east-2",
+  "namespace": "uptime-kuma",
+  "requestId": "2513d112-825f-4530-a47e-a673503e2c5c",
+  "objects": [
+    {
+      "file": "templates/configmap-uptime-kuma-db-connection.yaml",
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "name": "uptime-kuma-db-connection",
+      "namespace": "uptime-kuma",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": true,
+      "changes": [
+        {
+          "path": "metadata.annotations",
+          "change": "added",
+          "after": {
+            "argocd.argoproj.io/sync-wave": "-5"
+          }
+        },
+        {
+          "path": "metadata.labels",
+          "change": "added",
+          "after": {
+            "app.kubernetes.io/instance": "uptime-kuma",
+            "app.kubernetes.io/managed-by": "struct8",
+            "app.kubernetes.io/name": "uptime-kuma-db-connection",
+            "cloudman.io/creator": "rmay-struct"
+          }
+        }
+      ]
+    },
+    {
+      "file": "templates/deployment-uptime-kuma.yaml",
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "uptime-kuma",
+      "namespace": "uptime-kuma",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": false,
+      "changes": [
+        {
+          "path": "metadata.annotations[\"argocd.argoproj.io/sync-wave\"]",
+          "change": "added",
+          "after": "0"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "uptime-kuma"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "added",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        },
+        {
+          "path": "spec.strategy.type",
+          "change": "changed",
+          "before": "Recreate",
+          "after": "RollingUpdate"
+        },
+        {
+          "path": "spec.strategy.rollingUpdate",
+          "change": "added",
+          "after": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          }
+        }
+      ]
+    },
+    {
+      "file": "templates/service-uptime-kuma.yaml",
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "uptime-kuma",
+      "namespace": "uptime-kuma",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": true,
+      "changes": [
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "uptime-kuma"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "added",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        },
+        {
+          "path": "metadata.annotations",
+          "change": "added",
+          "after": {
+            "argocd.argoproj.io/sync-wave": "0"
+          }
+        }
+      ]
+    },
+    {
+      "file": "templates/serviceaccount-uptime-kuma.yaml",
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "name": "uptime-kuma",
+      "namespace": "uptime-kuma",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": true,
+      "changes": [
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "uptime-kuma"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "added",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        },
+        {
+          "path": "metadata.annotations",
+          "change": "added",
+          "after": {
+            "argocd.argoproj.io/sync-wave": "-10"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
