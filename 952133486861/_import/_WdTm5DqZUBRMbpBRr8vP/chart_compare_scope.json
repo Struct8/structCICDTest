@@ -1,0 +1,8 @@
+{
+  "platform": "eks",
+  "cluster": "aula10-dev-eks",
+  "region": "us-east-2",
+  "requestId": "2513d112-825f-4530-a47e-a673503e2c5c",
+  "namespace": "uptime-kuma",
+  "manifests": "manifests"
+}

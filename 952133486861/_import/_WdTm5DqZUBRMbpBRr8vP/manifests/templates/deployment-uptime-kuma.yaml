@@ -1,0 +1,183 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uptime-kuma
+  labels:
+    app.kubernetes.io/name: uptime-kuma
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: uptime-kuma
+    cloudman.io/creator: rmay-struct
+  namespace: uptime-kuma
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: uptime-kuma
+      app.kubernetes.io/part-of: aula10
+  strategy:
+    type: RollingUpdate
+  template:
+    spec:
+      automountServiceAccountToken: false
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: false
+      initContainers:
+        - command:
+            - /bin/sh
+            - "-c"
+            - |
+              set -eu
+              DB_DIR="/etc/db"
+              export MYSQL_PWD="$(cat "$DB_DIR/password")"
+              set -- --host="$(cat "$DB_DIR/host")" --port="$(cat "$DB_DIR/port")" \
+                --user="$(cat "$DB_DIR/username")" \
+                --ssl-ca="$DB_DIR/rds-ca.pem" --ssl-verify-server-cert
+              until mariadb-admin "$@" --connect-timeout=5 ping; do
+                echo "Aguardando o RDS..."
+                sleep 5
+              done
+              mariadb "$@" --database="$(cat "$DB_DIR/dbname")" --table \
+                -e "SELECT CURRENT_USER() AS usuario, DATABASE() AS banco, VERSION() AS versao; SHOW SESSION STATUS LIKE 'Ssl_version';"
+          image: "mariadb:11.4"
+          imagePullPolicy: IfNotPresent
+          name: check-database
+          resources:
+            limits:
+              memory: "128Mi"
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsGroup: 999
+            runAsNonRoot: true
+            runAsUser: 999
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+            - mountPath: /etc/db
+              mountPropagation: None
+              name: database
+              readOnly: true
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: uptime-kuma
+      shareProcessNamespace: false
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: database
+          projected:
+            defaultMode: 292
+            sources:
+              - configMap:
+                  name: uptime-kuma-db-connection
+                  optional: false
+              - secret:
+                  name: uptime-kuma-db-credentials
+                  optional: false
+        - name: data
+          emptyDir:
+            sizeLimit: 1Gi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi
+      containers:
+        - image: "louislam/uptime-kuma:2.5.12-slim-rootless"
+          imagePullPolicy: IfNotPresent
+          name: uptime-kuma
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          env:
+            - name: UPTIME_KUMA_DB_TYPE
+              value: "mariadb"
+            - name: UPTIME_KUMA_DB_HOSTNAME
+              value: "aula10-dev-mariadb.cxwwgouik8rz.us-east-2.rds.amazonaws.com"
+            - name: UPTIME_KUMA_DB_PORT
+              value: "0"
+            - name: UPTIME_KUMA_DB_NAME
+              value: "uptimekuma"
+            - name: UPTIME_KUMA_DB_USERNAME_FILE
+              value: "/etc/db/username"
+            - name: UPTIME_KUMA_DB_PASSWORD_FILE
+              value: "/etc/db/password"
+            - name: UPTIME_KUMA_DB_SSL
+              value: "true"
+            - name: UPTIME_KUMA_DB_CA_FILE
+              value: "/etc/db/rds-ca.pem"
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /api/entry-page
+              port: http
+              scheme: HTTP
+            periodSeconds: 30
+            successThreshold: 1
+            timeoutSeconds: 10
+          ports:
+            - containerPort: 3001
+              name: http
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /api/entry-page
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            limits:
+              memory: "768Mi"
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+          volumeMounts:
+            - mountPath: /etc/db
+              mountPropagation: None
+              name: database
+              readOnly: true
+            - name: data
+              mountPath: /app/data
+            - name: tmp
+              mountPath: /tmp
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /api/entry-page
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+      serviceAccountName: uptime-kuma
+    metadata:
+      labels:
+        app.kubernetes.io/name: uptime-kuma
+        app.kubernetes.io/part-of: aula10
