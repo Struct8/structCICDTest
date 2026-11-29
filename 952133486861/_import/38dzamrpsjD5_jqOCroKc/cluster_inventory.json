@@ -1,0 +1,148 @@
+{
+  "version": 2,
+  "platform": "eks",
+  "cluster": "aula10-dev-eks",
+  "region": "us-east-2",
+  "requestId": "92ae3776-0667-447d-9533-d785b7781986",
+  "releases": [
+    {
+      "name": "argocd",
+      "namespace": "argocd",
+      "chart": "argo-cd",
+      "version": "10.20.0",
+      "appVersion": "v3.6.3",
+      "status": "deployed"
+    },
+    {
+      "name": "external-secrets",
+      "namespace": "external-secrets",
+      "chart": "external-secrets",
+      "version": "2.15.0",
+      "appVersion": "v2.15.0",
+      "status": "deployed"
+    },
+    {
+      "name": "kong",
+      "namespace": "kong",
+      "chart": "ingress",
+      "version": "0.24.0",
+      "appVersion": "3.9",
+      "status": "deployed"
+    },
+    {
+      "name": "reloader",
+      "namespace": "reloader",
+      "chart": "reloader",
+      "version": "2.2.21",
+      "appVersion": "v1.4.25",
+      "status": "deployed"
+    }
+  ],
+  "namespaces": [
+    {
+      "metadata": {
+        "name": "argocd",
+        "labels": {
+          "kubernetes.io/metadata.name": "argocd"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "default",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-secrets",
+        "labels": {
+          "kubernetes.io/metadata.name": "external-secrets",
+          "name": "external-secrets"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kong",
+        "labels": {
+          "kubernetes.io/metadata.name": "kong",
+          "name": "kong"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-node-lease",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-public",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "reloader",
+        "labels": {
+          "kubernetes.io/metadata.name": "reloader",
+          "name": "reloader"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "uptime-kuma",
+        "labels": {
+          "gateway.aula10.io/access": "kong",
+          "kubernetes.io/metadata.name": "uptime-kuma",
+          "pod-security.kubernetes.io/enforce": "restricted"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    }
+  ],
+  "errors": []
+}
