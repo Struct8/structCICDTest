@@ -1,0 +1,504 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "kubernetes_namespace.uptime-kuma",
+          "mode": "managed",
+          "type": "kubernetes_namespace",
+          "name": "uptime-kuma",
+          "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+          "schema_version": 0,
+          "values": {
+            "id": "uptime-kuma",
+            "metadata": [
+              {
+                "annotations": {},
+                "generate_name": "",
+                "generation": 0,
+                "labels": {
+                  "gateway.aula10.io/access": "kong"
+                },
+                "name": "uptime-kuma",
+                "resource_version": "2872",
+                "uid": "c81707c0-995b-4478-ab3f-dd85862ef6a0"
+              }
+            ],
+            "timeouts": {
+              "delete": null
+            },
+            "wait_for_default_service_account": null
+          },
+          "sensitive_values": {
+            "metadata": [
+              {
+                "annotations": {},
+                "labels": {}
+              }
+            ],
+            "timeouts": {}
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "kubernetes_namespace.uptime-kuma",
+      "mode": "managed",
+      "type": "kubernetes_namespace",
+      "name": "uptime-kuma",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "uptime-kuma",
+          "metadata": [
+            {
+              "annotations": {},
+              "generate_name": "",
+              "generation": 0,
+              "labels": {
+                "gateway.aula10.io/access": "kong"
+              },
+              "name": "uptime-kuma",
+              "resource_version": "2872",
+              "uid": "c81707c0-995b-4478-ab3f-dd85862ef6a0"
+            }
+          ],
+          "timeouts": {
+            "delete": null
+          },
+          "wait_for_default_service_account": null
+        },
+        "after": {
+          "id": "uptime-kuma",
+          "metadata": [
+            {
+              "annotations": {},
+              "generate_name": "",
+              "generation": 0,
+              "labels": {
+                "gateway.aula10.io/access": "kong"
+              },
+              "name": "uptime-kuma",
+              "resource_version": "2872",
+              "uid": "c81707c0-995b-4478-ab3f-dd85862ef6a0"
+            }
+          ],
+          "timeouts": {
+            "delete": null
+          },
+          "wait_for_default_service_account": null
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "metadata": [
+            {
+              "annotations": {},
+              "labels": {}
+            }
+          ],
+          "timeouts": {}
+        },
+        "after_sensitive": {
+          "metadata": [
+            {
+              "annotations": {},
+              "labels": {}
+            }
+          ],
+          "timeouts": {}
+        },
+        "importing": {
+          "id": "uptime-kuma"
+        },
+        "generated_config": "resource \"kubernetes_namespace\" \"uptime-kuma\" {\n  wait_for_default_service_account = null\n  metadata {\n    annotations   = {}\n    generate_name = null\n    labels = {\n      \"gateway.aula10.io/access\" = \"kong\"\n    }\n    name = \"uptime-kuma\"\n  }\n  timeouts {\n    delete = null\n  }\n}"
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.5.7",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "data.aws_eks_cluster.struct8_read_cluster",
+            "mode": "data",
+            "type": "aws_eks_cluster",
+            "name": "struct8_read_cluster",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "access_config": [
+                {
+                  "authentication_mode": "API",
+                  "bootstrap_cluster_creator_admin_permissions": true
+                }
+              ],
+              "arn": "arn:aws:eks:us-east-2:952133486861:cluster/aula10-dev-eks",
+              "certificate_authority": [
+                {
+                  "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRUHVJdlpwYzA4akxWVGlJaStlR1RtREFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRFeQpPVEl6TURBMU1sb1hEVE14TVRFeU9ESXpNREExTWxvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUtnanZWeDc5ZEYvN2pPcHBWM0dhNGk1UzZGZ2VVRndUTENhSGxDRkxpR2RCYm5aZGxQOHg1UjB2ZTZBbnRQNwp6djhYOUJTZDFRRnFFYkRIUS9BOHpIQ1F3bUJvZHdWSzJsc1RpYXQ0dExIaUtkYXFZOG9QcjhBd0k5b05ObFVSCkQzb0QycUNQMk9VendpbzNkeGJJL2hTcThSeUhCUS9NVTMwK2dFMUZkbUZTOVpnMlFjYzJhZk9TQWxJZUhwMUoKYUdTUmIvV21XRXZqZEdsTGhwYlpYNGZjd01sWE0va1hrVzJJTlhVWC9jNElVMU5Oa21wc2dNcHBGZTNwbjBLWAp5dEthSnY0aW5HTm5ycXR2eFc3KzRDR21aY1BOZXZJdCtVYTFOTCtGbjVmSEpIRk5rVHQyY3VWZ21FWVBDdGNNCnNxaUJCR0dDZWFuNEw3Wk0ycGQvVHprQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZDWnp2ejdLVXJnSXVBVm1kTDZtZzZyNGJuV2FNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBQjZsZE02R0lhYk9TTytSCjFuamI3dDB2ZkxvSHVKVUh1bUNsOU1TYndxTGdjbzhkQ29tRm0vRVdnZUZuazRaeUoxTXFYOVJlTGF0L0prU08KQmxtQ1hJYy9hWFNBY0tUd0o1ejFiSHVtQS95MnlLNmJseHc5bEZnQnhBYVJQZDlWWkk0R0RjWXNKVHRGcEFQeAplVzU3bTl4YS9Qa1p3YzE5elBoQy9oWDkwR2J2UTdXWjFxajBlTU1UNngwZlc4SHRNUFJhbk91MlFsOVUvbzc5CkFTVSsycGFLUVZjVm9zQWtSc2h6a3VKOVNVbjNYbXFvRDJhRE85SENBeExQWkk1N2FsQ2xYSk1UVDhBczA0N0gKQTRxeEdGdnZFbzNpVjEzUkk5ZW5NWXVTNndUUUdubE5XeXlsa3M2aFVpa3hIeG53cVpqVXFkR0MxcTQwVUZIMwplbTJjR1NvPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+                }
+              ],
+              "cluster_id": null,
+              "compute_config": [
+                {
+                  "enabled": false,
+                  "node_pools": [],
+                  "node_role_arn": ""
+                }
+              ],
+              "control_plane_scaling_config": [
+                {
+                  "tier": "standard"
+                }
+              ],
+              "created_at": "2026-11-29T23:00:33Z",
+              "deletion_protection": false,
+              "enabled_cluster_log_types": [
+                "api",
+                "audit",
+                "authenticator"
+              ],
+              "endpoint": "https://6C79AF9963C38AE06C2742FDB2BC406B.gr7.us-east-2.eks.amazonaws.com",
+              "id": "aula10-dev-eks",
+              "identity": [
+                {
+                  "oidc": [
+                    {
+                      "issuer": "https://oidc.eks.us-east-2.amazonaws.com/id/6C79AF9963C38AE06C2742FDB2BC406B"
+                    }
+                  ]
+                }
+              ],
+              "kube_api_server_config": [
+                {
+                  "event_ttl": "60m",
+                  "service_node_port_range": [
+                    {
+                      "max_port": 32767,
+                      "min_port": 30000
+                    }
+                  ]
+                }
+              ],
+              "kube_controller_manager_config": [
+                {
+                  "horizontal_pod_autoscaler_controller_config": [
+                    {
+                      "horizontal_pod_autoscaler_sync_period": "15s"
+                    }
+                  ],
+                  "pod_gc_controller_config": [
+                    {
+                      "terminated_pod_gc_threshold": 12500
+                    }
+                  ]
+                }
+              ],
+              "kube_scheduler_config": [
+                {
+                  "node_resources_fit": [
+                    {
+                      "scoring_strategy": [
+                        {
+                          "resource": [
+                            {
+                              "name": "cpu",
+                              "weight": 1
+                            },
+                            {
+                              "name": "memory",
+                              "weight": 1
+                            }
+                          ],
+                          "type": "LeastAllocated"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "kubernetes_network_config": [
+                {
+                  "elastic_load_balancing": [
+                    {
+                      "enabled": false
+                    }
+                  ],
+                  "ip_family": "ipv4",
+                  "service_ipv4_cidr": "172.20.0.0/16",
+                  "service_ipv6_cidr": ""
+                }
+              ],
+              "name": "aula10-dev-eks",
+              "outpost_config": [],
+              "platform_version": "eks.19",
+              "region": "us-east-2",
+              "remote_network_config": [],
+              "role_arn": "arn:aws:iam::952133486861:role/aula10-dev-eks-cluster",
+              "status": "ACTIVE",
+              "storage_config": [
+                {
+                  "block_storage": [
+                    {
+                      "enabled": false
+                    }
+                  ]
+                }
+              ],
+              "tags": {
+                "Environment": "dev",
+                "ManagedBy": "Terraform",
+                "Name": "aula10-dev-eks",
+                "Project": "aula10",
+                "State": "aula10",
+                "Struct8Creator": "rmay struct"
+              },
+              "upgrade_policy": [
+                {
+                  "support_type": "STANDARD"
+                }
+              ],
+              "version": "1.36",
+              "vpc_config": [
+                {
+                  "cluster_security_group_id": "sg-02c4a2963a7e53384",
+                  "control_plane_egress_mode": "AWS_MANAGED",
+                  "endpoint_private_access": true,
+                  "endpoint_public_access": true,
+                  "public_access_cidrs": [
+                    "0.0.0.0/0"
+                  ],
+                  "security_group_ids": [],
+                  "subnet_ids": [
+                    "subnet-05e3e7586adaf1be9",
+                    "subnet-0b14d52f0f83de7b7",
+                    "subnet-0c7096db428e33885"
+                  ],
+                  "vpc_id": "vpc-093df592dc6ff2b89"
+                }
+              ],
+              "zonal_shift_config": []
+            },
+            "sensitive_values": {
+              "access_config": [
+                {}
+              ],
+              "certificate_authority": [
+                {}
+              ],
+              "compute_config": [
+                {
+                  "node_pools": []
+                }
+              ],
+              "control_plane_scaling_config": [
+                {}
+              ],
+              "enabled_cluster_log_types": [
+                false,
+                false,
+                false
+              ],
+              "identity": [
+                {
+                  "oidc": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_api_server_config": [
+                {
+                  "service_node_port_range": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_controller_manager_config": [
+                {
+                  "horizontal_pod_autoscaler_controller_config": [
+                    {}
+                  ],
+                  "pod_gc_controller_config": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_scheduler_config": [
+                {
+                  "node_resources_fit": [
+                    {
+                      "scoring_strategy": [
+                        {
+                          "resource": [
+                            {},
+                            {}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "kubernetes_network_config": [
+                {
+                  "elastic_load_balancing": [
+                    {}
+                  ]
+                }
+              ],
+              "outpost_config": [],
+              "remote_network_config": [],
+              "storage_config": [
+                {
+                  "block_storage": [
+                    {}
+                  ]
+                }
+              ],
+              "tags": {},
+              "upgrade_policy": [
+                {}
+              ],
+              "vpc_config": [
+                {
+                  "public_access_cidrs": [
+                    false
+                  ],
+                  "security_group_ids": [],
+                  "subnet_ids": [
+                    false,
+                    false,
+                    false
+                  ]
+                }
+              ],
+              "zonal_shift_config": []
+            }
+          },
+          {
+            "address": "kubernetes_namespace.uptime-kuma",
+            "mode": "managed",
+            "type": "kubernetes_namespace",
+            "name": "uptime-kuma",
+            "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+            "schema_version": 0,
+            "values": {
+              "id": "uptime-kuma",
+              "metadata": [
+                {
+                  "annotations": {},
+                  "generate_name": "",
+                  "generation": 0,
+                  "labels": {
+                    "gateway.aula10.io/access": "kong"
+                  },
+                  "name": "uptime-kuma",
+                  "resource_version": "2872",
+                  "uid": "c81707c0-995b-4478-ab3f-dd85862ef6a0"
+                }
+              ],
+              "timeouts": {
+                "delete": null
+              },
+              "wait_for_default_service_account": null
+            },
+            "sensitive_values": {
+              "metadata": [
+                {
+                  "annotations": {},
+                  "labels": {}
+                }
+              ],
+              "timeouts": {}
+            },
+            "depends_on": [
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-2"
+          }
+        }
+      },
+      "kubernetes": {
+        "name": "kubernetes",
+        "full_name": "registry.terraform.io/hashicorp/kubernetes",
+        "version_constraint": "~> 2.24.0",
+        "expressions": {
+          "cluster_ca_certificate": {
+            "references": [
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority[0].data",
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority[0]",
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority",
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          },
+          "exec": [
+            {
+              "api_version": {
+                "constant_value": "client.authentication.k8s.io/v1beta1"
+              },
+              "args": {
+                "constant_value": [
+                  "eks",
+                  "get-token",
+                  "--cluster-name",
+                  "aula10-dev-eks",
+                  "--region",
+                  "us-east-2"
+                ]
+              },
+              "command": {
+                "constant_value": "aws"
+              }
+            }
+          ],
+          "host": {
+            "references": [
+              "data.aws_eks_cluster.struct8_read_cluster.endpoint",
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "data.aws_eks_cluster.struct8_read_cluster",
+          "mode": "data",
+          "type": "aws_eks_cluster",
+          "name": "struct8_read_cluster",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "aula10-dev-eks"
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-11-30T01:20:10Z",
+  "redacted_attributes": []
+}
