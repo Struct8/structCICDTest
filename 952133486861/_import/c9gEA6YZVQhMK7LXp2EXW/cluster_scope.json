@@ -1,0 +1,6 @@
+{
+  "platform": "eks",
+  "cluster": "aula10-dev-eks",
+  "region": "us-east-2",
+  "requestId": "a79a0918-dfc5-465d-b02f-d57936a9d771"
+}
