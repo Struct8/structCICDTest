@@ -1,0 +1,752 @@
+{
+  "version": 2,
+  "platform": "eks",
+  "cluster": "aula10-dev-eks",
+  "region": "us-east-2",
+  "requestId": "734f923a-ade6-436a-bb67-c369d5510003",
+  "releases": [
+    {
+      "name": "argocd",
+      "namespace": "argocd",
+      "chart": "argo-cd",
+      "version": "10.20.0",
+      "appVersion": "v3.6.3",
+      "status": "deployed"
+    },
+    {
+      "name": "external-secrets",
+      "namespace": "external-secrets",
+      "chart": "external-secrets",
+      "version": "2.15.0",
+      "appVersion": "v2.15.0",
+      "status": "deployed"
+    },
+    {
+      "name": "kong",
+      "namespace": "kong",
+      "chart": "ingress",
+      "version": "0.24.0",
+      "appVersion": "3.9",
+      "status": "deployed"
+    },
+    {
+      "name": "reloader",
+      "namespace": "reloader",
+      "chart": "reloader",
+      "version": "2.2.21",
+      "appVersion": "v1.4.25",
+      "status": "deployed"
+    }
+  ],
+  "namespaces": [
+    {
+      "metadata": {
+        "name": "argocd",
+        "labels": {
+          "kubernetes.io/metadata.name": "argocd"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "default",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-secrets",
+        "labels": {
+          "kubernetes.io/metadata.name": "external-secrets",
+          "name": "external-secrets"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kong",
+        "labels": {
+          "kubernetes.io/metadata.name": "kong",
+          "name": "kong"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-node-lease",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-public",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "reloader",
+        "labels": {
+          "kubernetes.io/metadata.name": "reloader",
+          "name": "reloader"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "uptime-kuma",
+        "labels": {
+          "gateway.aula10.io/access": "kong",
+          "kubernetes.io/metadata.name": "uptime-kuma",
+          "pod-security.kubernetes.io/enforce": "restricted"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    }
+  ],
+  "kinds": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "autoscaling/v2",
+      "kind": "HorizontalPodAutoscaler",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "configuration.konghq.com/v1",
+      "kind": "KongClusterPlugin",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "gateway-operator.konghq.com/v1beta1",
+      "kind": "GatewayConfiguration",
+      "served": false
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "Gateway",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "grafana.integreatly.org/v1beta1",
+      "kind": "Grafana",
+      "served": false
+    },
+    {
+      "apiVersion": "k8s.keycloak.org/v2beta1",
+      "kind": "Keycloak",
+      "served": false
+    },
+    {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "Prometheus",
+      "served": false
+    },
+    {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "ServiceMonitor",
+      "served": false
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "rabbitmq.com/v1beta1",
+      "kind": "Queue",
+      "served": false
+    },
+    {
+      "apiVersion": "storage.k8s.io/v1",
+      "kind": "StorageClass",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "LimitRange",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ResourceQuota",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "served": true,
+      "namespaced": true
+    }
+  ],
+  "objects": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "uptime-kuma",
+        "namespace": "uptime-kuma",
+        "labels": {
+          "app.kubernetes.io/name": "uptime-kuma",
+          "app.kubernetes.io/part-of": "aula10"
+        },
+        "annotations": {
+          "configmap.reloader.stakater.com/reload": "uptime-kuma-db-connection",
+          "deployment.kubernetes.io/revision": "1",
+          "secret.reloader.stakater.com/reload": "uptime-kuma-db-credentials"
+        }
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "uptime-kuma",
+            "app.kubernetes.io/part-of": "aula10"
+          }
+        },
+        "strategy": {
+          "type": "Recreate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/name": "uptime-kuma",
+              "app.kubernetes.io/part-of": "aula10"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "UPTIME_KUMA_DB_TYPE",
+                    "value": "mariadb"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_HOSTNAME",
+                    "value": "aula10-dev-mariadb.cxwwgouik8rz.us-east-2.rds.amazonaws.com"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_PORT",
+                    "value": "0"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_NAME",
+                    "value": "uptimekuma"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_USERNAME_FILE",
+                    "value": "/etc/db/username"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_PASSWORD_FILE",
+                    "value": "/etc/db/password"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_SSL",
+                    "value": "true"
+                  },
+                  {
+                    "name": "UPTIME_KUMA_DB_CA_FILE",
+                    "value": "/etc/db/rds-ca.pem"
+                  }
+                ],
+                "image": "louislam/uptime-kuma:2.5.12-slim-rootless",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/api/entry-page",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 30,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 10
+                },
+                "name": "uptime-kuma",
+                "ports": [
+                  {
+                    "containerPort": 3001,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/api/entry-page",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 5
+                },
+                "resources": {
+                  "limits": {
+                    "memory": "768Mi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsNonRoot": true
+                },
+                "startupProbe": {
+                  "failureThreshold": 30,
+                  "httpGet": {
+                    "path": "/api/entry-page",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 5
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/etc/db",
+                    "mountPropagation": "None",
+                    "name": "database",
+                    "readOnly": true
+                  },
+                  {
+                    "mountPath": "/app/data",
+                    "mountPropagation": "None",
+                    "name": "data"
+                  },
+                  {
+                    "mountPath": "/tmp",
+                    "mountPropagation": "None",
+                    "name": "tmp"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "enableServiceLinks": false,
+            "initContainers": [
+              {
+                "command": [
+                  "/bin/sh",
+                  "-c",
+                  "set -eu\nDB_DIR=\"/etc/db\"\nexport MYSQL_PWD=\"$(cat \"$DB_DIR/password\")\"\nset -- --host=\"$(cat \"$DB_DIR/host\")\" --port=\"$(cat \"$DB_DIR/port\")\" \\\n  --user=\"$(cat \"$DB_DIR/username\")\" \\\n  --ssl-ca=\"$DB_DIR/rds-ca.pem\" --ssl-verify-server-cert\nuntil mariadb-admin \"$@\" --connect-timeout=5 ping; do\n  echo \"Aguardando o RDS...\"\n  sleep 5\ndone\nmariadb \"$@\" --database=\"$(cat \"$DB_DIR/dbname\")\" --table \\\n  -e \"SELECT CURRENT_USER() AS usuario, DATABASE() AS banco, VERSION() AS versao; SHOW SESSION STATUS LIKE 'Ssl_version';\"\n"
+                ],
+                "image": "mariadb:11.4",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "check-database",
+                "resources": {
+                  "limits": {
+                    "memory": "128Mi"
+                  },
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "32Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "privileged": false,
+                  "readOnlyRootFilesystem": true,
+                  "runAsGroup": 999,
+                  "runAsNonRoot": true,
+                  "runAsUser": 999
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/etc/db",
+                    "mountPropagation": "None",
+                    "name": "database",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "nodeSelector": {
+              "kubernetes.io/arch": "arm64"
+            },
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {
+              "fsGroup": 1000,
+              "runAsGroup": 1000,
+              "runAsNonRoot": true,
+              "runAsUser": 1000,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccount": "uptime-kuma",
+            "serviceAccountName": "uptime-kuma",
+            "shareProcessNamespace": false,
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "name": "database",
+                "projected": {
+                  "defaultMode": 292,
+                  "sources": [
+                    {
+                      "configMap": {
+                        "name": "uptime-kuma-db-connection",
+                        "optional": false
+                      }
+                    },
+                    {
+                      "secret": {
+                        "name": "uptime-kuma-db-credentials",
+                        "optional": false
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "emptyDir": {
+                  "sizeLimit": "1Gi"
+                },
+                "name": "data"
+              },
+              {
+                "emptyDir": {
+                  "sizeLimit": "256Mi"
+                },
+                "name": "tmp"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {
+        "name": "uptime-kuma",
+        "namespace": "uptime-kuma"
+      },
+      "spec": {
+        "parentRefs": [
+          {
+            "group": "gateway.networking.k8s.io",
+            "kind": "Gateway",
+            "name": "kong",
+            "namespace": "kong"
+          }
+        ],
+        "rules": [
+          {
+            "backendRefs": [
+              {
+                "group": "",
+                "kind": "Service",
+                "name": "uptime-kuma",
+                "port": 80,
+                "weight": 1
+              }
+            ],
+            "matches": [
+              {
+                "path": {
+                  "type": "PathPrefix",
+                  "value": "/"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "uptime-kuma-allow-from-kong",
+        "namespace": "uptime-kuma"
+      },
+      "spec": {
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kong"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "port": 3001,
+                "protocol": "TCP"
+              }
+            ]
+          }
+        ],
+        "podSelector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "uptime-kuma",
+            "app.kubernetes.io/part-of": "aula10"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "storage.k8s.io/v1",
+      "kind": "StorageClass",
+      "metadata": {
+        "name": "gp2"
+      },
+      "parameters": {
+        "fsType": "ext4",
+        "type": "gp2"
+      },
+      "provisioner": "kubernetes.io/aws-ebs",
+      "reclaimPolicy": "Delete",
+      "volumeBindingMode": "WaitForFirstConsumer"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kube-root-ca.crt",
+        "namespace": "uptime-kuma",
+        "annotations": {
+          "kubernetes.io/description": "Contains a CA bundle that can be used to verify the kube-apiserver when using internal endpoints such as the internal service IP or kubernetes.default.svc. No other usage is guaranteed across distributions of Kubernetes clusters."
+        }
+      },
+      "data": {
+        "ca.crt": "-----BEGIN CERTIFICATE-----\nMIIDMTCCAhmgAwIBAgIQPuIvZpc08jLVTiIi+eGTmDANBgkqhkiG9w0BAQsFADAn\nMRAwDgYDVQQKEwdBV1MgRUtTMRMwEQYDVQQDEwprdWJlcm5ldGVzMB4XDTI2MTEy\nOTIzMDA1MloXDTMxMTEyODIzMDA1MlowJzEQMA4GA1UEChMHQVdTIEVLUzETMBEG\nA1UEAxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB\nAKgjvVx79dF/7jOppV3Ga4i5S6FgeUFwTLCaHlCFLiGdBbnZdlP8x5R0ve6AntP7\nzv8X9BSd1QFqEbDHQ/A8zHCQwmBodwVK2lsTiat4tLHiKdaqY8oPr8AwI9oNNlUR\nD3oD2qCP2OUzwio3dxbI/hSq8RyHBQ/MU30+gE1FdmFS9Zg2Qcc2afOSAlIeHp1J\naGSRb/WmWEvjdGlLhpbZX4fcwMlXM/kXkW2INXUX/c4IU1NNkmpsgMppFe3pn0KX\nytKaJv4inGNnrqtvxW7+4CGmZcPNevIt+Ua1NL+Fn5fHJHFNkTt2cuVgmEYPCtcM\nsqiBBGGCean4L7ZM2pd/TzkCAwEAAaNZMFcwDgYDVR0PAQH/BAQDAgKkMA8GA1Ud\nEwEB/wQFMAMBAf8wHQYDVR0OBBYEFCZzvz7KUrgIuAVmdL6mg6r4bnWaMBUGA1Ud\nEQQOMAyCCmt1YmVybmV0ZXMwDQYJKoZIhvcNAQELBQADggEBAB6ldM6GIabOSO+R\n1njb7t0vfLoHuJUHumCl9MSbwqLgco8dComFm/EWgeFnk4ZyJ1MqX9ReLat/JkSO\nBlmCXIc/aXSAcKTwJ5z1bHumA/y2yK6blxw9lFgBxAaRPd9VZI4GDcYsJTtFpAPx\neW57m9xa/PkZwc19zPhC/hX90GbvQ7WZ1qj0eMMT6x0fW8HtMPRanOu2Ql9U/o79\nASU+2paKQVcVosAkRshzkuJ9SUn3XmqoD2aDO9HCAxLPZI57alClXJMTT8As047H\nA4qxGFvvEo3iV13RI9enMYuS6wTQGnlNWyylks6hUikxHxnwqZjUqdGC1q40UFH3\nem2cGSo=\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "uptime-kuma-db-connection",
+        "namespace": "uptime-kuma"
+      },
+      "data": {
+        "dbname": "uptimekuma",
+        "host": "aula10-dev-mariadb.cxwwgouik8rz.us-east-2.rds.amazonaws.com",
+        "port": "0",
+        "rds-ca.pem": "-----BEGIN CERTIFICATE-----\nMIID/zCCAuegAwIBAgIRAJYlnmkGRj4ju/2jBQsnXJYwDQYJKoZIhvcNAQELBQAw\ngZcxCzAJBgNVBAYTAlVTMSIwIAYDVQQKDBlBbWF6b24gV2ViIFNlcnZpY2VzLCBJ\nbmMuMRMwEQYDVQQLDApBbWF6b24gUkRTMQswCQYDVQQIDAJXQTEwMC4GA1UEAwwn\nQW1hem9uIFJEUyB1cy1lYXN0LTIgUm9vdCBDQSBSU0EyMDQ4IEcxMRAwDgYDVQQH\nDAdTZWF0dGxlMCAXDTIxMDUyMTIzMDQ0NFoYDzIwNjEwNTIyMDAwNDQ0WjCBlzEL\nMAkGA1UEBhMCVVMxIjAgBgNVBAoMGUFtYXpvbiBXZWIgU2VydmljZXMsIEluYy4x\nEzARBgNVBAsMCkFtYXpvbiBSRFMxCzAJBgNVBAgMAldBMTAwLgYDVQQDDCdBbWF6\nb24gUkRTIHVzLWVhc3QtMiBSb290IENBIFJTQTIwNDggRzExEDAOBgNVBAcMB1Nl\nYXR0bGUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC74V3eigv+pCj5\nnqDBqplY0Jp16pTeNB06IKbzb4MOTvNde6QjsZxrE1xUmprT8LxQqN9tI3aDYEYk\nb9v4F99WtQVgCv3Y34tYKX9NwWQgwS1vQwnIR8zOFBYqsAsHEkeJuSqAB12AYUSd\nZv2RVFjiFmYJho2X30IrSLQfS/IE3KV7fCyMMm154+/K1Z2IJlcissydEAwgsUHw\nedrE6CxJVkkJ3EvIgG4ugK/suxd8eEMztaQYJwSdN8TdfT59LFuSPl7zmF3fIBdJ\n//WexcQmGabaJ7Xnx+6o2HTfkP8Zzzzaq8fvjAcvA7gyFH5EP26G2ZqMG+0y4pTx\nSPVTrQEXAgMBAAGjQjBAMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFIWWuNEF\nsUMOC82XlfJeqazzrkPDMA4GA1UdDwEB/wQEAwIBhjANBgkqhkiG9w0BAQsFAAOC\nAQEAgClmxcJaQTGpEZmjElL8G2Zc8lGc+ylGjiNlSIw8X25/bcLRptbDA90nuP+q\nzXAMhEf0ccbdpwxG/P5a8JipmHgqQLHfpkvaXx+0CuP++3k+chAJ3Gk5XtY587jX\n+MJfrPgjFt7vmMaKmynndf+NaIJAYczjhJj6xjPWmGrjM3MlTa9XesmelMwP3jep\nbApIWAvCYVjGndbK9byyMq1nyj0TUzB8oJZQooaR3MMjHTmADuVBylWzkRMxbKPl\n4Nlsk4Ef1JvIWBCzsMt+X17nuKfEatRfp3c9tbpGlAE/DSP0W2/Lnayxr4RpE9ds\nICF35uSis/7ZlsftODUe8wtpkQ==\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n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\nPqj2\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIICrDCCAjOgAwIBAgIQGcztRyV40pyMKbNeSN+vXTAKBggqhkjOPQQDAzCBljEL\nMAkGA1UEBhMCVVMxIjAgBgNVBAoMGUFtYXpvbiBXZWIgU2VydmljZXMsIEluYy4x\nEzARBgNVBAsMCkFtYXpvbiBSRFMxCzAJBgNVBAgMAldBMS8wLQYDVQQDDCZBbWF6\nb24gUkRTIHVzLWVhc3QtMiBSb290IENBIEVDQzM4NCBHMTEQMA4GA1UEBwwHU2Vh\ndHRsZTAgFw0yMTA1MjEyMzE1NTZaGA8yMTIxMDUyMjAwMTU1NlowgZYxCzAJBgNV\nBAYTAlVTMSIwIAYDVQQKDBlBbWF6b24gV2ViIFNlcnZpY2VzLCBJbmMuMRMwEQYD\nVQQLDApBbWF6b24gUkRTMQswCQYDVQQIDAJXQTEvMC0GA1UEAwwmQW1hem9uIFJE\nUyB1cy1lYXN0LTIgUm9vdCBDQSBFQ0MzODQgRzExEDAOBgNVBAcMB1NlYXR0bGUw\ndjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQfDcv+GGRESD9wT+I5YIPRsD3L+/jsiIis\nTr7t9RSbFl+gYpO7ZbDXvNbV5UGOC5lMJo/SnqFRTC6vL06NF7qOHfig3XO8QnQz\n6T5uhhrhnX2RSY3/10d2kTyHq3ZZg3+jQjBAMA8GA1UdEwEB/wQFMAMBAf8wHQYD\nVR0OBBYEFLDyD3PRyNXpvKHPYYxjHXWOgfPnMA4GA1UdDwEB/wQEAwIBhjAKBggq\nhkjOPQQDAwNnADBkAjB20HQp6YL7CqYD82KaLGzgw305aUKw2aMrdkBR29J183jY\n6Ocj9+Wcif9xnRMS+7oCMAvrt03rbh4SU9BohpRUcQ2Pjkh7RoY0jDR4Xq4qzjNr\n5UFr3BXpFvACxXF51BksGQ==\n-----END CERTIFICATE-----\n"
+      },
+      "immutable": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "uptime-kuma-db-credentials",
+        "namespace": "uptime-kuma",
+        "labels": {
+          "reconcile.external-secrets.io/created-by": "3f6e38aec39e113078c2cdb1b659723030ee6cd56e38b1fd26bb1f52",
+          "reconcile.external-secrets.io/managed": "true"
+        },
+        "annotations": {
+          "reconcile.external-secrets.io/data-hash": "42c692ab0a780255a6ac5b6f4250aa72e2d4dc18bf15b3ccb89f6c82"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "external-secrets.io/v1",
+            "kind": "ExternalSecret",
+            "name": "uptime-kuma-db-credentials",
+            "controller": true
+          }
+        ]
+      },
+      "type": "Opaque",
+      "keys": [
+        "password",
+        "username"
+      ]
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "uptime-kuma",
+        "namespace": "uptime-kuma",
+        "labels": {
+          "app.kubernetes.io/name": "uptime-kuma",
+          "app.kubernetes.io/part-of": "aula10"
+        }
+      },
+      "spec": {
+        "clusterIP": "172.20.39.99",
+        "clusterIPs": [
+          "172.20.39.99"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/name": "uptime-kuma",
+          "app.kubernetes.io/part-of": "aula10"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "default",
+        "namespace": "uptime-kuma"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "uptime-kuma",
+        "namespace": "uptime-kuma",
+        "labels": {
+          "app.kubernetes.io/name": "uptime-kuma",
+          "app.kubernetes.io/part-of": "aula10"
+        }
+      },
+      "automountServiceAccountToken": false
+    }
+  ],
+  "applications": [],
+  "errors": []
+}
