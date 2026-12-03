@@ -301,6 +301,16 @@ resource "aws_security_group_rule" "node_ingress_cluster_4443_webhook" {
   type                     = "ingress"
 }
 
+resource "aws_security_group_rule" "node_ingress_cluster_5443_webhook" {
+  security_group_id        = aws_security_group.node.id
+  source_security_group_id = aws_security_group.cluster.id
+  description              = "Cluster API to node 5443/tcp Kong operator webhook"
+  from_port                = 5443
+  protocol                 = "tcp"
+  to_port                  = 5443
+  type                     = "ingress"
+}
+
 resource "aws_security_group_rule" "node_ingress_cluster_6443_webhook" {
   security_group_id        = aws_security_group.node.id
   source_security_group_id = aws_security_group.cluster.id
