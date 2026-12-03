@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "platform": "eks",
+  "cluster": "modlab-dev-eks",
+  "region": "us-east-2",
+  "namespace": "app",
+  "requestId": "b6bb3fa7-f2f2-4fc5-a291-0eca3cab6aaf",
+  "objects": [
+    {
+      "file": "templates/deployment-app.yaml",
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "app",
+      "namespace": "app",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": false,
+      "changes": [
+        {
+          "path": "metadata.annotations[\"argocd.argoproj.io/sync-wave\"]",
+          "change": "added",
+          "after": "0"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "changed",
+          "before": "terraform",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "app"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        }
+      ]
+    },
+    {
+      "file": "templates/service-app.yaml",
+      "apiVersion": "v1",
+      "kind": "Service",
+      "name": "app",
+      "namespace": "app",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": false,
+      "changes": [
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "changed",
+          "before": "terraform",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "app"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        },
+        {
+          "path": "metadata.annotations",
+          "change": "added",
+          "after": {
+            "argocd.argoproj.io/sync-wave": "0"
+          }
+        }
+      ]
+    },
+    {
+      "file": "templates/serviceaccount-app-sa.yaml",
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "name": "app-sa",
+      "namespace": "app",
+      "status": "different",
+      "restartsPods": false,
+      "onlyAddsLabels": false,
+      "changes": [
+        {
+          "path": "metadata.annotations[\"argocd.argoproj.io/sync-wave\"]",
+          "change": "added",
+          "after": "-10"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/managed-by\"]",
+          "change": "changed",
+          "before": "terraform",
+          "after": "struct8"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/name\"]",
+          "change": "changed",
+          "before": "app",
+          "after": "app-sa"
+        },
+        {
+          "path": "metadata.labels[\"app.kubernetes.io/instance\"]",
+          "change": "added",
+          "after": "app"
+        },
+        {
+          "path": "metadata.labels[\"cloudman.io/creator\"]",
+          "change": "added",
+          "after": "rmay-struct"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
