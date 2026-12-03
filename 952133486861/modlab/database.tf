@@ -52,10 +52,14 @@ resource "aws_db_parameter_group" "this" {
 }
 
 resource "aws_db_subnet_group" "subnet_group_this" {
-  name       = "modlab-dev"
-  subnet_ids = [aws_subnet.database_1.id, aws_subnet.database_0.id]
+  name        = "modlab-dev"
+  description = "Database subnet group for modlab-dev"
+  subnet_ids  = [aws_subnet.database_1.id, aws_subnet.database_0.id]
   tags = {
-    Name           = "subnet_group_this"
+    Name           = "modlab-dev"
+    Environment    = "dev"
+    ManagedBy      = "terraform"
+    Project        = "modlab"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

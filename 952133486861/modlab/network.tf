@@ -52,14 +52,14 @@ resource "aws_subnet" "private_0" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
-    Environment                       = "dev"
-    ManagedBy                         = "terraform"
-    Project                           = "modlab"
-    "kubernetes.io/role/internal-elb" = "1"
-    "kubernetes.io/cluster/this"      = "shared"
-    Name                              = "modlab-dev-private-us-east-2a"
-    State                             = "modlab"
-    Struct8Creator                    = "rmay struct"
+    Environment                            = "dev"
+    ManagedBy                              = "terraform"
+    Project                                = "modlab"
+    "kubernetes.io/role/internal-elb"      = "1"
+    "kubernetes.io/cluster/modlab-dev-eks" = "shared"
+    Name                                   = "modlab-dev-private-us-east-2a"
+    State                                  = "modlab"
+    Struct8Creator                         = "rmay struct"
   }
 }
 
@@ -70,14 +70,14 @@ resource "aws_subnet" "private_1" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
-    Environment                       = "dev"
-    ManagedBy                         = "terraform"
-    Project                           = "modlab"
-    "kubernetes.io/role/internal-elb" = "1"
-    "kubernetes.io/cluster/this"      = "shared"
-    Name                              = "modlab-dev-private-us-east-2b"
-    State                             = "modlab"
-    Struct8Creator                    = "rmay struct"
+    Environment                            = "dev"
+    ManagedBy                              = "terraform"
+    Project                                = "modlab"
+    "kubernetes.io/role/internal-elb"      = "1"
+    "kubernetes.io/cluster/modlab-dev-eks" = "shared"
+    Name                                   = "modlab-dev-private-us-east-2b"
+    State                                  = "modlab"
+    Struct8Creator                         = "rmay struct"
   }
 }
 
@@ -389,56 +389,6 @@ resource "aws_security_group_rule" "rule_node_ingress_udp_53" {
   self              = true
   to_port           = 53
   type              = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_this_ingress_cluster_to_node_dns_tcp" {
-  security_group_id        = aws_security_group.node.id
-  source_security_group_id = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
-  description              = "Allow Control Plane to DNS pods (TCP)"
-  from_port                = 53
-  protocol                 = "tcp"
-  to_port                  = 53
-  type                     = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_this_ingress_cluster_to_node_dns_udp" {
-  security_group_id        = aws_security_group.node.id
-  source_security_group_id = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
-  description              = "Allow Control Plane to DNS pods (UDP)"
-  from_port                = 53
-  protocol                 = "udp"
-  to_port                  = 53
-  type                     = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_this_ingress_cluster_to_node_kubelet" {
-  security_group_id        = aws_security_group.node.id
-  source_security_group_id = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
-  description              = "Allow Control Plane to Kubelet (logs/exec)"
-  from_port                = 10250
-  protocol                 = "tcp"
-  to_port                  = 10250
-  type                     = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_this_ingress_cluster_to_node_webhooks" {
-  security_group_id        = aws_security_group.node.id
-  source_security_group_id = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
-  description              = "Allow Control Plane to Node Webhooks (LB Controller, etc)"
-  from_port                = 9443
-  protocol                 = "tcp"
-  to_port                  = 9443
-  type                     = "ingress"
-}
-
-resource "aws_security_group_rule" "rule_this_ingress_node_to_node_all" {
-  security_group_id        = aws_security_group.node.id
-  source_security_group_id = aws_security_group.node.id
-  description              = "Allow Nodes to communicate with each other"
-  from_port                = 0
-  protocol                 = "-1"
-  to_port                  = 0
-  type                     = "ingress"
 }
 
 resource "aws_security_group_rule" "this" {
