@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    app.kubernetes.io/name: monitoring
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: monitoring
+    cloudman.io/creator: rmay-struct
+  annotations:
+    argocd.argoproj.io/sync-wave: "-10"
+spec:
+  project: modlab
+  source:
+    repoURL: "https://github.com/Struct8/structCICDTest.git"
+    targetRevision: HEAD
+    path: 952133486861/monitoring/templates
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

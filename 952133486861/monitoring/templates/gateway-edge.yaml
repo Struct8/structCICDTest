@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: edge
+  labels:
+    app.kubernetes.io/name: edge
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: monitoring
+    cloudman.io/creator: rmay-struct
+  namespace: monitoring
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  gatewayClassName: kong-class
+  listeners:
+    - name: https
+      port: 443
+      protocol: HTTP
+      hostname: modlab-agent.cloudman.pro
+      allowedRoutes:
+        kinds:
+          - group: gateway.networking.k8s.io
+            kind: HTTPRoute

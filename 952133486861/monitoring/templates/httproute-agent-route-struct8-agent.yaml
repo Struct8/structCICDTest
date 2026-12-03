@@ -1,0 +1,29 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: agent-route-struct8-agent
+  namespace: monitoring
+  labels:
+    struct8.io/origin: agent-route
+    app.kubernetes.io/name: agent-route-struct8-agent
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: monitoring
+    cloudman.io/creator: rmay-struct
+  annotations:
+    argocd.argoproj.io/sync-wave: "5"
+spec:
+  parentRefs:
+    - name: edge
+      namespace: monitoring
+      sectionName: https
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: struct8-agent-svc
+          namespace: monitoring
+          port: 80
+  hostnames:
+    - modlab-agent.cloudman.pro
