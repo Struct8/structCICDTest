@@ -2,10 +2,7 @@ resource "aws_launch_template" "this" {
   name                   = "default-a6fbbc1984e87e8beee1eb8997"
   description            = "Custom launch template for default EKS managed node group"
   update_default_version = true
-  vpc_security_group_ids = [aws_security_group.node.id]
-  lifecycle {
-    ignore_changes = [update_default_version]
-  }
+  vpc_security_group_ids = [aws_security_group.node.id, aws_eks_cluster.this.vpc_config[0].cluster_security_group_id]
   metadata_options {
     http_endpoint               = "enabled"
     http_put_response_hop_limit = 1
@@ -14,7 +11,12 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "instance"
     tags = {
-      Name = "default"
+      Name           = "default"
+      Environment    = "dev"
+      ManagedBy      = "terraform"
+      Project        = "modlab"
+      State          = "modlab"
+      Struct8Creator = "rmay struct"
     }
   }
   tag_specifications {
@@ -26,7 +28,12 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "volume"
     tags = {
-      Name = "default"
+      Name           = "default"
+      Environment    = "dev"
+      ManagedBy      = "terraform"
+      Project        = "modlab"
+      State          = "modlab"
+      Struct8Creator = "rmay struct"
     }
   }
   tags = {
