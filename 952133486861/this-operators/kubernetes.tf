@@ -37,7 +37,7 @@ resource "helm_release" "argocd_applications" {
         }
       })
   ]
-  depends_on = [helm_release.argocd_projects, helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
+  depends_on = [helm_release.argocd_projects, helm_release.helm_argocd, kubernetes_namespace.argocd, kubernetes_namespace.monitoring, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
 
 resource "helm_release" "argocd_projects" {
@@ -71,7 +71,7 @@ resource "helm_release" "argocd_projects" {
         }
       })
   ]
-  depends_on = [helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
+  depends_on = [helm_release.helm_argocd, kubernetes_namespace.argocd, kubernetes_namespace.monitoring, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
 
 resource "helm_release" "helm_argocd" {
@@ -105,6 +105,13 @@ resource "helm_release" "helm_argocd" {
 resource "kubernetes_namespace" "argocd" {
   metadata {
     name = "argocd"
+  }
+  depends_on = [helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
+}
+
+resource "kubernetes_namespace" "monitoring" {
+  metadata {
+    name = "monitoring"
   }
   depends_on = [helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
