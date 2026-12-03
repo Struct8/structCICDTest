@@ -37,7 +37,7 @@ resource "helm_release" "argocd_applications" {
         }
       })
   ]
-  depends_on = [helm_release.argocd_projects, helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets]
+  depends_on = [helm_release.argocd_projects, helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
 
 resource "helm_release" "argocd_projects" {
@@ -71,7 +71,7 @@ resource "helm_release" "argocd_projects" {
         }
       })
   ]
-  depends_on = [helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets]
+  depends_on = [helm_release.helm_argocd, kubernetes_namespace.argocd, helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
 
 resource "helm_release" "helm_argocd" {
@@ -106,11 +106,20 @@ resource "kubernetes_namespace" "argocd" {
   metadata {
     name = "argocd"
   }
-  depends_on = [helm_release.app_external_secrets]
+  depends_on = [helm_release.app_external_secrets, helm_release.app_kong_operator, helm_release.app_kube_prometheus_stack]
 }
 
 
 
+
+resource "terraform_data" "gateway_api_crds" {
+  provisioner "local-exec" {
+    command = <<EOT
+      aws eks update-kubeconfig --name ${data.aws_eks_cluster.this.name} --region us-east-2
+      kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.5.1/standard-install.yaml
+    EOT
+  }
+}
 
 resource "helm_release" "app_external_secrets" {
   name             = "external-secrets"
@@ -124,4 +133,59 @@ resource "helm_release" "app_external_secrets" {
   wait             = true
   cleanup_on_fail  = false
   timeout          = 300
+
+  depends_on = [terraform_data.gateway_api_crds]
+}
+
+resource "helm_release" "app_kong_operator" {
+  name             = "kong-operator"
+  chart            = "kong-operator"
+  repository       = "https://charts.konghq.com"
+  version          = "1.3.1"
+  namespace        = "kong-operator-system"
+  create_namespace = true
+  atomic           = true
+  wait             = true
+  cleanup_on_fail  = true
+  timeout          = 600
+
+  depends_on = [terraform_data.gateway_api_crds, helm_release.app_external_secrets]
+}
+
+resource "helm_release" "app_kube_prometheus_stack" {
+  name             = "kube-prometheus-stack"
+  chart            = "kube-prometheus-stack"
+  repository       = "https://prometheus-community.github.io/helm-charts"
+  version          = "65.2.0"
+  namespace        = "kube-prometheus-stack-system"
+  create_namespace = true
+  atomic           = true
+  wait             = true
+  cleanup_on_fail  = true
+  timeout          = 600
+
+  values = [
+    yamlencode({
+        "prometheusOperator" = {
+          "enabled" = true
+        }
+        "prometheus" = {
+          "enabled" = false
+        }
+        "alertmanager" = {
+          "enabled" = false
+        }
+        "grafana" = {
+          "enabled" = false
+        }
+        "kubeStateMetrics" = {
+          "enabled" = true
+        }
+        "nodeExporter" = {
+          "enabled" = false
+        }
+    })
+  ]
+
+  depends_on = [helm_release.app_kong_operator]
 }
