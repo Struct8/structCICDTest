@@ -1,0 +1,168 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  labels:
+    app.kubernetes.io/name: app
+    app.kubernetes.io/managed-by: struct8
+    app.kubernetes.io/instance: app
+    cloudman.io/creator: rmay-struct
+  namespace: app
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: app
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    spec:
+      automountServiceAccountToken: true
+      dnsPolicy: ClusterFirst
+      enableServiceLinks: true
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      serviceAccount: app-sa
+      shareProcessNamespace: false
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - emptyDir: {}
+          name: www
+      containers:
+        - command:
+            - /bin/sh
+            - "-c"
+            - |
+              set -u
+              while true; do
+                now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+                key="healthcheck/$HOSTNAME.txt"
+                echo "$now $HOSTNAME" > /tmp/healthcheck.txt
+                if ! identity=$(aws sts get-caller-identity --query Arn --output text 2>&1); then
+                  printf 'S3 FAIL %s\nsts: %s\n' "$now" "$identity" > /www/s3.txt.tmp
+                elif ! out=$(aws s3 cp /tmp/healthcheck.txt "s3://$BUCKET_NAME/$key" --only-show-errors 2>&1); then
+                  printf 'S3 FAIL %s\nidentity: %s\nput: %s\n' "$now" "$identity" "$out" > /www/s3.txt.tmp
+                elif ! content=$(aws s3 cp "s3://$BUCKET_NAME/$key" - 2>&1); then
+                  printf 'S3 FAIL %s\nidentity: %s\nget: %s\n' "$now" "$identity" "$content" > /www/s3.txt.tmp
+                else
+                  printf 'S3 OK %s\nidentity: %s\nobject: s3://%s/%s\ncontent: %s\n' "$now" "$identity" "$BUCKET_NAME" "$key" "$content" > /www/s3.txt.tmp
+                fi
+                mv /www/s3.txt.tmp /www/s3.txt
+                sleep "$CHECK_INTERVAL"
+              done
+          image: "public.ecr.aws/aws-cli/aws-cli:2.37.0"
+          imagePullPolicy: IfNotPresent
+          name: s3-check
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          env:
+            - name: AWS_REGION
+              value: "us-east-2"
+            - name: BUCKET_NAME
+              value: "modlab-dev-app-952133486861"
+            - name: CHECK_INTERVAL
+              value: "60"
+          resources:
+            limits:
+              memory: "256Mi"
+            requests:
+              cpu: "25m"
+              memory: "96Mi"
+          volumeMounts:
+            - mountPath: /www
+              mountPropagation: None
+              name: www
+        - command:
+            - /bin/sh
+            - "-c"
+            - |
+              set -u
+              while true; do
+                now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+                if result=$(psql -tA -c "select current_user || ' @ ' || current_database() || ' | ' || version()" 2>&1); then
+                  printf 'DB OK %s\nhost: %s\nresult: %s\n' "$now" "$PGHOST" "$result" > /www/db.txt.tmp
+                else
+                  printf 'DB FAIL %s\nhost: %s\n%s\n' "$now" "$PGHOST" "$result" > /www/db.txt.tmp
+                fi
+                mv /www/db.txt.tmp /www/db.txt
+                sleep "$CHECK_INTERVAL"
+              done
+          image: "public.ecr.aws/docker/library/postgres:17-alpine"
+          imagePullPolicy: IfNotPresent
+          name: db-check
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          env:
+            - name: PGHOST
+              value: "modlab-dev-pg.cxwwgouik8rz.us-east-2.rds.amazonaws.com"
+            - name: PGDATABASE
+              value: "app"
+            - name: PGSSLMODE
+              value: "require"
+            - name: PGCONNECT_TIMEOUT
+              value: "10"
+            - name: CHECK_INTERVAL
+              value: "60"
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: db-credentials
+                  optional: false
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: db-credentials
+                  optional: false
+          resources:
+            limits:
+              memory: "128Mi"
+            requests:
+              cpu: "10m"
+              memory: "32Mi"
+          volumeMounts:
+            - mountPath: /www
+              mountPropagation: None
+              name: www
+        - command:
+            - /bin/sh
+            - "-c"
+            - |
+              while true; do
+                cat /www/s3.txt /www/db.txt > /www/index.html.tmp 2>/dev/null
+                mv /www/index.html.tmp /www/index.html
+                sleep 5
+              done &
+              exec httpd -f -v -p 8080 -h /www
+          image: "public.ecr.aws/docker/library/busybox:1.37"
+          imagePullPolicy: IfNotPresent
+          name: web
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          ports:
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+          resources:
+            limits:
+              memory: "32Mi"
+            requests:
+              cpu: "5m"
+              memory: "8Mi"
+          volumeMounts:
+            - mountPath: /www
+              mountPropagation: None
+              name: www
+      serviceAccountName: app-sa
+    metadata:
+      labels:
+        app.kubernetes.io/managed-by: terraform
+        app.kubernetes.io/name: app

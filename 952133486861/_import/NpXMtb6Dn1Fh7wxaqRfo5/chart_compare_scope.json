@@ -1,0 +1,8 @@
+{
+  "platform": "eks",
+  "cluster": "modlab-dev-eks",
+  "region": "us-east-2",
+  "requestId": "b6bb3fa7-f2f2-4fc5-a291-0eca3cab6aaf",
+  "namespace": "app",
+  "manifests": "manifests"
+}
