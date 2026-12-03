@@ -23,6 +23,9 @@ resource "aws_db_instance" "this" {
   storage_type                = "gp3"
   username                    = "app_admin"
   vpc_security_group_ids      = [aws_security_group.this.id]
+  lifecycle {
+    ignore_changes = [manage_master_user_password]
+  }
   tags = {
     Environment    = "dev"
     ManagedBy      = "terraform"

@@ -3,6 +3,9 @@ resource "aws_launch_template" "this" {
   description            = "Custom launch template for default EKS managed node group"
   update_default_version = true
   vpc_security_group_ids = [aws_security_group.node.id]
+  lifecycle {
+    ignore_changes = [update_default_version]
+  }
   metadata_options {
     http_endpoint               = "enabled"
     http_put_response_hop_limit = 1
