@@ -1,0 +1,510 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "kubernetes_namespace.app",
+          "mode": "managed",
+          "type": "kubernetes_namespace",
+          "name": "app",
+          "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+          "schema_version": 0,
+          "values": {
+            "id": "app",
+            "metadata": [
+              {
+                "annotations": {},
+                "generate_name": "",
+                "generation": 0,
+                "labels": {
+                  "app.kubernetes.io/managed-by": "terraform",
+                  "app.kubernetes.io/name": "app"
+                },
+                "name": "app",
+                "resource_version": "2166",
+                "uid": "4b9cef86-d0bc-45b5-a2cf-b8c442192511"
+              }
+            ],
+            "timeouts": {
+              "delete": null
+            },
+            "wait_for_default_service_account": null
+          },
+          "sensitive_values": {
+            "metadata": [
+              {
+                "annotations": {},
+                "labels": {}
+              }
+            ],
+            "timeouts": {}
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "kubernetes_namespace.app",
+      "mode": "managed",
+      "type": "kubernetes_namespace",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "app",
+          "metadata": [
+            {
+              "annotations": {},
+              "generate_name": "",
+              "generation": 0,
+              "labels": {
+                "app.kubernetes.io/managed-by": "terraform",
+                "app.kubernetes.io/name": "app"
+              },
+              "name": "app",
+              "resource_version": "2166",
+              "uid": "4b9cef86-d0bc-45b5-a2cf-b8c442192511"
+            }
+          ],
+          "timeouts": {
+            "delete": null
+          },
+          "wait_for_default_service_account": null
+        },
+        "after": {
+          "id": "app",
+          "metadata": [
+            {
+              "annotations": {},
+              "generate_name": "",
+              "generation": 0,
+              "labels": {
+                "app.kubernetes.io/managed-by": "terraform",
+                "app.kubernetes.io/name": "app"
+              },
+              "name": "app",
+              "resource_version": "2166",
+              "uid": "4b9cef86-d0bc-45b5-a2cf-b8c442192511"
+            }
+          ],
+          "timeouts": {
+            "delete": null
+          },
+          "wait_for_default_service_account": null
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "metadata": [
+            {
+              "annotations": {},
+              "labels": {}
+            }
+          ],
+          "timeouts": {}
+        },
+        "after_sensitive": {
+          "metadata": [
+            {
+              "annotations": {},
+              "labels": {}
+            }
+          ],
+          "timeouts": {}
+        },
+        "importing": {
+          "id": "app"
+        },
+        "generated_config": "resource \"kubernetes_namespace\" \"app\" {\n  wait_for_default_service_account = null\n  metadata {\n    annotations   = {}\n    generate_name = null\n    labels = {\n      \"app.kubernetes.io/managed-by\" = \"terraform\"\n      \"app.kubernetes.io/name\"       = \"app\"\n    }\n    name = \"app\"\n  }\n  timeouts {\n    delete = null\n  }\n}"
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.5.7",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "data.aws_eks_cluster.struct8_read_cluster",
+            "mode": "data",
+            "type": "aws_eks_cluster",
+            "name": "struct8_read_cluster",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "access_config": [
+                {
+                  "authentication_mode": "API_AND_CONFIG_MAP",
+                  "bootstrap_cluster_creator_admin_permissions": true
+                }
+              ],
+              "arn": "arn:aws:eks:us-east-2:952133486861:cluster/modlab-dev-eks",
+              "certificate_authority": [
+                {
+                  "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRR09XVlBUMDdaMURmL3lIczlibzl4VEFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJdwpNakl4TkRnMU0xb1hEVE14TVRJd01USXhORGcxTTFvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUpjU0N1ZE9adURaU3NlV3gwWWI0UVN4aTdmd0ZzUXdGLy9MeE5STXc3WU1MaytwNDdFOUcxMGk5N3ExaUdzOAp2ZENRZXZjMmNCTEVnMDI5WDE4TkFjeXpHZVg4L3JqdG9DR1RyYUFmaGdhKzFaK0xNZVB3T3ZSQU1XNEhhRFN5CmltdVpndDNvTWtlVStUQjVJbWcxOThsN3VVb01PNHl1TmxkR0RSekVLR1dYRXJneldVNnk5T3hodDc2Tm9zWWoKUWpyREt1YjFhM05YU0k2WE1HbDI2UzhZQWJxV3hOV2ROYWx4ejVUN0daZm9kVWQrdGt3OVByM2htV09ERW9KaApqalZnZEZhb2NjdXpnSlA5UmcyNGgyeEhJYWpMYzRZR1JmMnIyVURqZm5WUUpFbEswN0RDS1lNdVVzdzg5MFJCCmpWQS9YaXpHdkFZZ1NlWUlzRkw2RnhFQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZBNHcwcmdHR0g4VWNvNkZydlhUTVNvcll2VERNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBRUQvUG9melUvU1UxS1E5CnB1V3hwWEJJY0lSSW1YTE5HSGl1d1M3TjdsdmppVkpOV2tZYVd1VGR3UDlmeklzUGZ5NFp4S3BzN05ValVqS0YKM1pYWmhNNHA4RVpFNWtlclRORXRGUHVRSmZJREppWmpFL2ZoVWRjeU9OYzNZS0ZYMWZnaGVOeHRaaTJXaHZpUApMVFcvY0Vwcm5iSkZRZFVoU3grbkdoRW9NVWoxL2F4cHYrZU9FdjNQWTROckRDVE5PRXhGTkpaOE9Xb1FjYnBECklxajhpSHJWandiMnVYVEF0Vm9OWlJWMEJYSXU5ZVNYbG4wc0U5elB4WDd2VGJ1dTNaK3I5RURxK1d2RTM4ckEKR2FWeks0c0huNDFYNytVZXBGM3Q3UUNLZnFrUGVza0hxeW0zNWpLd0hqeUV6U3A5RWF2UmtJNzJEdUc4Ym5HTgpiV2dhaFBBPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+                }
+              ],
+              "cluster_id": null,
+              "compute_config": [
+                {
+                  "enabled": false,
+                  "node_pools": [],
+                  "node_role_arn": ""
+                }
+              ],
+              "control_plane_scaling_config": [
+                {
+                  "tier": "standard"
+                }
+              ],
+              "created_at": "2026-12-02T21:48:46Z",
+              "deletion_protection": false,
+              "enabled_cluster_log_types": [
+                "api",
+                "audit",
+                "authenticator"
+              ],
+              "endpoint": "https://27C10BECE1F51544E7F143EB5247EDF5.gr7.us-east-2.eks.amazonaws.com",
+              "id": "modlab-dev-eks",
+              "identity": [
+                {
+                  "oidc": [
+                    {
+                      "issuer": "https://oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5"
+                    }
+                  ]
+                }
+              ],
+              "kube_api_server_config": [
+                {
+                  "event_ttl": "60m",
+                  "service_node_port_range": [
+                    {
+                      "max_port": 32767,
+                      "min_port": 30000
+                    }
+                  ]
+                }
+              ],
+              "kube_controller_manager_config": [
+                {
+                  "horizontal_pod_autoscaler_controller_config": [
+                    {
+                      "horizontal_pod_autoscaler_sync_period": "15s"
+                    }
+                  ],
+                  "pod_gc_controller_config": [
+                    {
+                      "terminated_pod_gc_threshold": 12500
+                    }
+                  ]
+                }
+              ],
+              "kube_scheduler_config": [
+                {
+                  "node_resources_fit": [
+                    {
+                      "scoring_strategy": [
+                        {
+                          "resource": [
+                            {
+                              "name": "cpu",
+                              "weight": 1
+                            },
+                            {
+                              "name": "memory",
+                              "weight": 1
+                            }
+                          ],
+                          "type": "LeastAllocated"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "kubernetes_network_config": [
+                {
+                  "elastic_load_balancing": [
+                    {
+                      "enabled": false
+                    }
+                  ],
+                  "ip_family": "ipv4",
+                  "service_ipv4_cidr": "172.20.0.0/16",
+                  "service_ipv6_cidr": ""
+                }
+              ],
+              "name": "modlab-dev-eks",
+              "outpost_config": [],
+              "platform_version": "eks.19",
+              "region": "us-east-2",
+              "remote_network_config": [],
+              "role_arn": "arn:aws:iam::952133486861:role/modlab-dev-eks-cluster-38162b23e45578eeb9866a8fb2",
+              "status": "ACTIVE",
+              "storage_config": [
+                {
+                  "block_storage": [
+                    {
+                      "enabled": false
+                    }
+                  ]
+                }
+              ],
+              "tags": {
+                "Environment": "dev",
+                "ManagedBy": "terraform",
+                "Name": "modlab-dev-eks",
+                "Project": "modlab",
+                "State": "modlab",
+                "Struct8Creator": "rmay struct"
+              },
+              "upgrade_policy": [
+                {
+                  "support_type": "EXTENDED"
+                }
+              ],
+              "version": "1.36",
+              "vpc_config": [
+                {
+                  "cluster_security_group_id": "sg-03fe06fdf112c6542",
+                  "control_plane_egress_mode": "AWS_MANAGED",
+                  "endpoint_private_access": true,
+                  "endpoint_public_access": true,
+                  "public_access_cidrs": [
+                    "0.0.0.0/0"
+                  ],
+                  "security_group_ids": [
+                    "sg-0e5cf82902f8c8338"
+                  ],
+                  "subnet_ids": [
+                    "subnet-0906f02188bbca1c2",
+                    "subnet-0c278b1675cee364b"
+                  ],
+                  "vpc_id": "vpc-0806b9e7644126a33"
+                }
+              ],
+              "zonal_shift_config": []
+            },
+            "sensitive_values": {
+              "access_config": [
+                {}
+              ],
+              "certificate_authority": [
+                {}
+              ],
+              "compute_config": [
+                {
+                  "node_pools": []
+                }
+              ],
+              "control_plane_scaling_config": [
+                {}
+              ],
+              "enabled_cluster_log_types": [
+                false,
+                false,
+                false
+              ],
+              "identity": [
+                {
+                  "oidc": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_api_server_config": [
+                {
+                  "service_node_port_range": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_controller_manager_config": [
+                {
+                  "horizontal_pod_autoscaler_controller_config": [
+                    {}
+                  ],
+                  "pod_gc_controller_config": [
+                    {}
+                  ]
+                }
+              ],
+              "kube_scheduler_config": [
+                {
+                  "node_resources_fit": [
+                    {
+                      "scoring_strategy": [
+                        {
+                          "resource": [
+                            {},
+                            {}
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "kubernetes_network_config": [
+                {
+                  "elastic_load_balancing": [
+                    {}
+                  ]
+                }
+              ],
+              "outpost_config": [],
+              "remote_network_config": [],
+              "storage_config": [
+                {
+                  "block_storage": [
+                    {}
+                  ]
+                }
+              ],
+              "tags": {},
+              "upgrade_policy": [
+                {}
+              ],
+              "vpc_config": [
+                {
+                  "public_access_cidrs": [
+                    false
+                  ],
+                  "security_group_ids": [
+                    false
+                  ],
+                  "subnet_ids": [
+                    false,
+                    false
+                  ]
+                }
+              ],
+              "zonal_shift_config": []
+            }
+          },
+          {
+            "address": "kubernetes_namespace.app",
+            "mode": "managed",
+            "type": "kubernetes_namespace",
+            "name": "app",
+            "provider_name": "registry.terraform.io/hashicorp/kubernetes",
+            "schema_version": 0,
+            "values": {
+              "id": "app",
+              "metadata": [
+                {
+                  "annotations": {},
+                  "generate_name": "",
+                  "generation": 0,
+                  "labels": {
+                    "app.kubernetes.io/managed-by": "terraform",
+                    "app.kubernetes.io/name": "app"
+                  },
+                  "name": "app",
+                  "resource_version": "2166",
+                  "uid": "4b9cef86-d0bc-45b5-a2cf-b8c442192511"
+                }
+              ],
+              "timeouts": {
+                "delete": null
+              },
+              "wait_for_default_service_account": null
+            },
+            "sensitive_values": {
+              "metadata": [
+                {
+                  "annotations": {},
+                  "labels": {}
+                }
+              ],
+              "timeouts": {}
+            },
+            "depends_on": [
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-2"
+          }
+        }
+      },
+      "kubernetes": {
+        "name": "kubernetes",
+        "full_name": "registry.terraform.io/hashicorp/kubernetes",
+        "version_constraint": "~> 2.24.0",
+        "expressions": {
+          "cluster_ca_certificate": {
+            "references": [
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority[0].data",
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority[0]",
+              "data.aws_eks_cluster.struct8_read_cluster.certificate_authority",
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          },
+          "exec": [
+            {
+              "api_version": {
+                "constant_value": "client.authentication.k8s.io/v1beta1"
+              },
+              "args": {
+                "constant_value": [
+                  "eks",
+                  "get-token",
+                  "--cluster-name",
+                  "modlab-dev-eks",
+                  "--region",
+                  "us-east-2"
+                ]
+              },
+              "command": {
+                "constant_value": "aws"
+              }
+            }
+          ],
+          "host": {
+            "references": [
+              "data.aws_eks_cluster.struct8_read_cluster.endpoint",
+              "data.aws_eks_cluster.struct8_read_cluster"
+            ]
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "data.aws_eks_cluster.struct8_read_cluster",
+          "mode": "data",
+          "type": "aws_eks_cluster",
+          "name": "struct8_read_cluster",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "modlab-dev-eks"
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-12-03T01:21:27Z",
+  "redacted_attributes": []
+}
