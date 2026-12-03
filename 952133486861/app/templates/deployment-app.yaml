@@ -69,6 +69,8 @@ spec:
               value: "modlab-dev-app-952133486861"
             - name: CHECK_INTERVAL
               value: "60"
+            - name: JOBS_QUEUE_URL
+              value: "https://sqs.us-east-2.amazonaws.com/952133486861/modlab-dev-app-jobs"
           resources:
             limits:
               memory: "256Mi"
