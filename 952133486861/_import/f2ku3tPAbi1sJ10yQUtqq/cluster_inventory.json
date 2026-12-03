@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "platform": "eks",
+  "cluster": "modlab-dev-eks",
+  "region": "us-east-2",
+  "requestId": "72a2744e-6999-40e7-b7f4-a63c9eb4a7d4",
+  "releases": [
+    {
+      "name": "external-secrets",
+      "namespace": "external-secrets",
+      "chart": "external-secrets",
+      "version": "2.15.0",
+      "appVersion": "v2.15.0",
+      "status": "deployed"
+    }
+  ],
+  "namespaces": [
+    {
+      "metadata": {
+        "name": "app",
+        "labels": {
+          "app.kubernetes.io/managed-by": "terraform",
+          "app.kubernetes.io/name": "app",
+          "kubernetes.io/metadata.name": "app"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "default",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-secrets",
+        "labels": {
+          "kubernetes.io/metadata.name": "external-secrets",
+          "name": "external-secrets"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-node-lease",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-public",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    }
+  ],
+  "errors": []
+}
