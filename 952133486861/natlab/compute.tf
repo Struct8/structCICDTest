@@ -17,7 +17,7 @@ resource "aws_instance" "app_instance_this" {
     enabled = false
   }
   lifecycle {
-    ignore_changes = [user_data, user_data_replace_on_change]
+    ignore_changes = [user_data]
   }
   metadata_options {
     http_endpoint = "enabled"
@@ -42,10 +42,10 @@ resource "aws_instance" "app_instance_this" {
     }
   }
   tags = {
-    Name           = "natlab-dev-app"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-app"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -102,9 +102,6 @@ EOFUData
   enclave_options {
     enabled = false
   }
-  lifecycle {
-    ignore_changes = [user_data_replace_on_change]
-  }
   metadata_options {
     http_endpoint               = "enabled"
     http_put_response_hop_limit = 2
@@ -129,10 +126,10 @@ EOFUData
     }
   }
   tags = {
-    Name           = "natlab-dev-nat"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-nat"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }

@@ -4,10 +4,10 @@ resource "aws_vpc" "this_2" {
   enable_dns_support   = true
   instance_tenancy     = "default"
   tags = {
-    Name           = "natlab-dev"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -20,10 +20,10 @@ resource "aws_subnet" "private" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
-    Name           = "natlab-dev-private-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-private-us-east-2a"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -36,10 +36,10 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
-    Name           = "natlab-dev-public-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-public-us-east-2a"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -48,10 +48,10 @@ resource "aws_subnet" "public" {
 resource "aws_internet_gateway" "this_2" {
   vpc_id = aws_vpc.this_2.id
   tags = {
-    Name           = "natlab-dev"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -75,10 +75,10 @@ resource "aws_route" "route_public_2_to_this_2_ipv4" {
 resource "aws_route_table" "private_2" {
   vpc_id = aws_vpc.this_2.id
   tags = {
-    Name           = "natlab-dev-private-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-private-us-east-2a"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -87,10 +87,10 @@ resource "aws_route_table" "private_2" {
 resource "aws_route_table" "public_2" {
   vpc_id = aws_vpc.this_2.id
   tags = {
-    Name           = "natlab-dev-public"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "natlab-dev-public"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -112,9 +112,9 @@ resource "aws_security_group" "app_instance_this" {
   description            = "Managed by Terraform"
   revoke_rules_on_delete = false
   tags = {
-    Name           = "natlab-dev-app"
     Environment    = "dev"
     ManagedBy      = "terraform"
+    Name           = "natlab-dev-app"
     Project        = "natlab"
     State          = "natlab"
     Struct8Creator = "rmay struct"
@@ -127,9 +127,9 @@ resource "aws_security_group" "nat_instance_this" {
   description            = "NAT instance: forwards traffic from the VPC to the internet"
   revoke_rules_on_delete = false
   tags = {
-    Name           = "natlab-dev-nat"
     Environment    = "dev"
     ManagedBy      = "terraform"
+    Name           = "natlab-dev-nat"
     Project        = "natlab"
     State          = "natlab"
     Struct8Creator = "rmay struct"

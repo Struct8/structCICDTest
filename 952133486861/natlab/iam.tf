@@ -3,10 +3,10 @@ resource "aws_iam_instance_profile" "app_instance_this" {
   path = "/"
   role = aws_iam_role.app_instance_this.name
   tags = {
-    Name           = "app_instance_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "app_instance_this"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -17,10 +17,10 @@ resource "aws_iam_instance_profile" "nat_instance_this" {
   path = "/"
   role = aws_iam_role.nat_instance_this.name
   tags = {
-    Name           = "nat_instance_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "nat_instance_this"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -34,10 +34,10 @@ resource "aws_iam_role" "app_instance_this" {
   max_session_duration  = 3600
   path                  = "/"
   tags = {
-    Name           = "app_instance_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "app_instance_this"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
@@ -50,10 +50,10 @@ resource "aws_iam_role" "nat_instance_this" {
   max_session_duration  = 3600
   path                  = "/"
   tags = {
-    Name           = "nat_instance_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "natlab"
+    Name           = "nat_instance_this"
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
