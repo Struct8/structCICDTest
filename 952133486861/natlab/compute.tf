@@ -34,9 +34,6 @@ resource "aws_instance" "app_instance_this" {
     throughput  = 125
     volume_size = 8
     volume_type = "gp3"
-    tags = {
-      Name = "natlab-dev-app"
-    }
   }
   tags = {
     Name           = "natlab-dev-app"
