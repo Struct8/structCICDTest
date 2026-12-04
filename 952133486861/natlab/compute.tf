@@ -44,7 +44,10 @@ resource "aws_instance" "app_instance_this" {
     Struct8Creator = "rmay struct"
   }
   volume_tags = {
-    Name = "natlab-dev-app"
+    Environment = "dev"
+    ManagedBy   = "terraform"
+    Project     = "natlab"
+    Name        = "natlab-dev-app"
   }
   depends_on = [aws_route_table_association.aws_route_table_association_private_private_2, aws_route.route_private_2_to_nat_instance_this_ipv4]
 }
