@@ -70,10 +70,10 @@ resource "aws_iam_role" "eks_eks_managed_node_group_default_this" {
   max_session_duration  = 3600
   path                  = "/"
   tags = {
-    Name           = "eks_eks_managed_node_group_default_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
+    Name           = "eks_eks_managed_node_group_default_this"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

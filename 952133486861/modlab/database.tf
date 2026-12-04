@@ -23,9 +23,6 @@ resource "aws_db_instance" "this" {
   storage_type                = "gp3"
   username                    = "app_admin"
   vpc_security_group_ids      = [aws_security_group.this.id]
-  lifecycle {
-    ignore_changes = [manage_master_user_password]
-  }
   tags = {
     Environment    = "dev"
     ManagedBy      = "terraform"
@@ -45,10 +42,10 @@ resource "aws_db_parameter_group" "this" {
     create_before_destroy = true
   }
   tags = {
-    Name           = "modlab-dev-pg"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
+    Name           = "modlab-dev-pg"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
