@@ -3,8 +3,30 @@
   "platform": "eks",
   "cluster": "modlab-dev-eks",
   "region": "us-east-2",
-  "requestId": "561de969-7dae-43ac-82e8-9cc032306fe7",
+  "requestId": "cf626782-e2f2-4459-a476-aaad68f74d94",
   "releases": [
+    {
+      "name": "argocd",
+      "namespace": "argocd",
+      "chart": "argo-cd",
+      "version": "10.20.4",
+      "appVersion": "v3.6.4",
+      "status": "deployed"
+    },
+    {
+      "name": "argocd-apps",
+      "namespace": "argocd",
+      "chart": "argocd-apps",
+      "version": "1.4.1",
+      "status": "deployed"
+    },
+    {
+      "name": "argocd-projects",
+      "namespace": "argocd",
+      "chart": "argocd-apps",
+      "version": "1.4.1",
+      "status": "deployed"
+    },
     {
       "name": "external-secrets",
       "namespace": "external-secrets",
@@ -22,6 +44,17 @@
           "app.kubernetes.io/managed-by": "terraform",
           "app.kubernetes.io/name": "app",
           "kubernetes.io/metadata.name": "app"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "argocd",
+        "labels": {
+          "kubernetes.io/metadata.name": "argocd"
         }
       },
       "status": {
@@ -108,6 +141,24 @@
       "apiVersion": "configuration.konghq.com/v1",
       "kind": "KongClusterPlugin",
       "served": false
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ClusterSecretStore",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ExternalSecret",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "SecretStore",
+      "served": true,
+      "namespaced": true
     },
     {
       "apiVersion": "gateway-operator.konghq.com/v1beta1",
@@ -212,7 +263,8 @@
     {
       "apiVersion": "argoproj.io/v1alpha1",
       "kind": "Application",
-      "served": false
+      "served": true,
+      "namespaced": true
     }
   ],
   "objects": [
@@ -223,11 +275,27 @@
         "name": "app",
         "namespace": "app",
         "labels": {
-          "app.kubernetes.io/managed-by": "terraform",
-          "app.kubernetes.io/name": "app"
+          "app.kubernetes.io/instance": "app",
+          "app.kubernetes.io/managed-by": "struct8",
+          "app.kubernetes.io/name": "app",
+          "cloudman.io/creator": "rmay-struct"
         },
         "annotations": {
+          "argocd.argoproj.io/sync-wave": "0",
+          "argocd.argoproj.io/tracking-id": "app:apps/Deployment:app/app",
           "deployment.kubernetes.io/revision": "1"
+        },
+        "appliedKeys": {
+          "labels": [
+            "app.kubernetes.io/instance",
+            "app.kubernetes.io/managed-by",
+            "app.kubernetes.io/name",
+            "cloudman.io/creator"
+          ],
+          "annotations": [
+            "argocd.argoproj.io/sync-wave",
+            "argocd.argoproj.io/tracking-id"
+          ]
         }
       },
       "spec": {
@@ -424,6 +492,52 @@
       }
     },
     {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ClusterSecretStore",
+      "metadata": {
+        "name": "aws-secrets-manager"
+      },
+      "spec": {
+        "provider": {
+          "aws": {
+            "region": "us-east-2",
+            "service": "SecretsManager",
+            "sessionTagsPolicy": "None"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ExternalSecret",
+      "metadata": {
+        "name": "db-credentials",
+        "namespace": "app"
+      },
+      "spec": {
+        "dataFrom": [
+          {
+            "extract": {
+              "conversionStrategy": "Default",
+              "decodingStrategy": "None",
+              "key": "arn:aws:secretsmanager:us-east-2:952133486861:secret:rds!db-91be1b2a-d2ab-41bc-8987-05cd53cacca6-AQxt3N",
+              "metadataPolicy": "None"
+            }
+          }
+        ],
+        "refreshInterval": "1h",
+        "secretStoreRef": {
+          "kind": "ClusterSecretStore",
+          "name": "aws-secrets-manager"
+        },
+        "target": {
+          "creationPolicy": "Owner",
+          "deletionPolicy": "Retain",
+          "name": "db-credentials"
+        }
+      }
+    },
+    {
       "apiVersion": "storage.k8s.io/v1",
       "kind": "StorageClass",
       "metadata": {
@@ -486,8 +600,26 @@
         "name": "app",
         "namespace": "app",
         "labels": {
-          "app.kubernetes.io/managed-by": "terraform",
-          "app.kubernetes.io/name": "app"
+          "app.kubernetes.io/instance": "app",
+          "app.kubernetes.io/managed-by": "struct8",
+          "app.kubernetes.io/name": "app",
+          "cloudman.io/creator": "rmay-struct"
+        },
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "0",
+          "argocd.argoproj.io/tracking-id": "app:/Service:app/app"
+        },
+        "appliedKeys": {
+          "labels": [
+            "app.kubernetes.io/instance",
+            "app.kubernetes.io/managed-by",
+            "app.kubernetes.io/name",
+            "cloudman.io/creator"
+          ],
+          "annotations": [
+            "argocd.argoproj.io/sync-wave",
+            "argocd.argoproj.io/tracking-id"
+          ]
         }
       },
       "spec": {
@@ -522,11 +654,28 @@
         "name": "app-sa",
         "namespace": "app",
         "labels": {
-          "app.kubernetes.io/managed-by": "terraform",
-          "app.kubernetes.io/name": "app"
+          "app.kubernetes.io/instance": "app",
+          "app.kubernetes.io/managed-by": "struct8",
+          "app.kubernetes.io/name": "app-sa",
+          "cloudman.io/creator": "rmay-struct"
         },
         "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10",
+          "argocd.argoproj.io/tracking-id": "app:/ServiceAccount:app/app-sa",
           "eks.amazonaws.com/role-arn": "arn:aws:iam::952133486861:role/modlab-dev-app"
+        },
+        "appliedKeys": {
+          "labels": [
+            "app.kubernetes.io/instance",
+            "app.kubernetes.io/managed-by",
+            "app.kubernetes.io/name",
+            "cloudman.io/creator"
+          ],
+          "annotations": [
+            "argocd.argoproj.io/sync-wave",
+            "argocd.argoproj.io/tracking-id",
+            "eks.amazonaws.com/role-arn"
+          ]
         }
       },
       "automountServiceAccountToken": true
@@ -540,6 +689,117 @@
       }
     }
   ],
-  "applications": [],
+  "applications": [
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "app",
+        "namespace": "argocd",
+        "labels": {
+          "app.kubernetes.io/instance": "app",
+          "app.kubernetes.io/managed-by": "struct8",
+          "app.kubernetes.io/name": "app",
+          "cloudman.io/creator": "rmay-struct"
+        },
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10",
+          "argocd.argoproj.io/tracking-id": "argocd-root-struct8-structcicdtest:argoproj.io/Application:argocd/app"
+        },
+        "appliedKeys": {
+          "labels": [
+            "app.kubernetes.io/instance",
+            "app.kubernetes.io/managed-by",
+            "app.kubernetes.io/name",
+            "cloudman.io/creator"
+          ],
+          "annotations": [
+            "argocd.argoproj.io/sync-wave",
+            "argocd.argoproj.io/tracking-id"
+          ]
+        }
+      },
+      "spec": {
+        "project": "modlab",
+        "destination": {
+          "namespace": "app",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "repoURL": "https://github.com/Struct8/structCICDTest.git",
+          "path": "952133486861/app/templates",
+          "targetRevision": "HEAD"
+        }
+      },
+      "status": {
+        "resources": [
+          {
+            "version": "v1",
+            "kind": "Service",
+            "namespace": "app",
+            "name": "app"
+          },
+          {
+            "version": "v1",
+            "kind": "ServiceAccount",
+            "namespace": "app",
+            "name": "app-sa"
+          },
+          {
+            "group": "apps",
+            "version": "v1",
+            "kind": "Deployment",
+            "namespace": "app",
+            "name": "app"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "metadata": {
+        "name": "argocd-root-struct8-structcicdtest",
+        "namespace": "argocd",
+        "labels": {
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "meta.helm.sh/release-name": "argocd-apps",
+          "meta.helm.sh/release-namespace": "argocd"
+        }
+      },
+      "spec": {
+        "project": "default",
+        "destination": {
+          "namespace": "argocd",
+          "server": "https://kubernetes.default.svc"
+        },
+        "source": {
+          "repoURL": "https://github.com/Struct8/structCICDTest.git",
+          "path": ".",
+          "targetRevision": "HEAD"
+        },
+        "syncPolicy": {
+          "automated": {
+            "allowEmpty": true,
+            "prune": true,
+            "selfHeal": true
+          }
+        }
+      },
+      "status": {
+        "resources": [
+          {
+            "group": "argoproj.io",
+            "version": "v1alpha1",
+            "kind": "Application",
+            "namespace": "argocd",
+            "name": "app"
+          }
+        ]
+      }
+    }
+  ],
   "errors": []
 }
