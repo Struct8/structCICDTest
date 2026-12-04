@@ -67,21 +67,9 @@ resource "aws_route" "route_public_2_to_this_2_ipv4" {
   gateway_id             = aws_internet_gateway.this_2.id
   route_table_id         = aws_route_table.public_2.id
   destination_cidr_block = "0.0.0.0/0"
-}
-
-resource "aws_route" "route_public_2_to_this_2_ipv4" {
-  gateway_id             = aws_internet_gateway.this_2.id
-  route_table_id         = aws_route_table.public_2.id
-  destination_cidr_block = "0.0.0.0/0"
   timeouts {
     create = "5m"
   }
-}
-
-resource "aws_route" "route_public_2_to_this_2_ipv6" {
-  gateway_id                  = aws_internet_gateway.this_2.id
-  route_table_id              = aws_route_table.public_2.id
-  destination_ipv6_cidr_block = "::/0"
 }
 
 resource "aws_route_table" "private_2" {

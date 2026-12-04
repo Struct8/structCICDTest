@@ -77,16 +77,6 @@ import {
 }
 
 import {
-  to = aws_iam_role_policy_attachment.AmazonSSMManagedInstanceCore_to_app_instance_this_attach
-  id = "natlab-dev-app-3dc3451274a3a00a0c71328275/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-}
-
-import {
-  to = aws_iam_role_policy_attachment.AmazonSSMManagedInstanceCore_to_nat_instance_this_attach
-  id = "natlab-dev-nat/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-}
-
-import {
   to = aws_iam_role_policy_attachment.AmazonSSMManagedInstanceCore_to_nat_instance_this_attach
   id = "natlab-dev-nat/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
@@ -99,16 +89,6 @@ import {
 import {
   to = aws_route.route_public_2_to_this_2_ipv4
   id = "rtb-096763e8dfb62a6ee_0.0.0.0/0"
-}
-
-import {
-  to = aws_route.route_public_2_to_this_2_ipv4
-  id = "rtb-096763e8dfb62a6ee_0.0.0.0/0"
-}
-
-import {
-  to = aws_route.route_public_2_to_this_2_ipv6
-  id = "rtb-096763e8dfb62a6ee_::/0"
 }
 
 import {

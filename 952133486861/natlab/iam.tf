@@ -64,16 +64,6 @@ resource "aws_iam_role_policy_attachment" "AmazonSSMManagedInstanceCore_to_app_i
   role       = aws_iam_role.app_instance_this_1.name
 }
 
-resource "aws_iam_role_policy_attachment" "AmazonSSMManagedInstanceCore_to_app_instance_this_attach" {
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-  role       = aws_iam_role.app_instance_this_1.name
-}
-
-resource "aws_iam_role_policy_attachment" "AmazonSSMManagedInstanceCore_to_nat_instance_this_attach" {
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
-  role       = aws_iam_role.nat_instance_this_1.name
-}
-
 resource "aws_iam_role_policy_attachment" "AmazonSSMManagedInstanceCore_to_nat_instance_this_attach" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   role       = aws_iam_role.nat_instance_this_1.name

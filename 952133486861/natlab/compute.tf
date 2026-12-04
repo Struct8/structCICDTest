@@ -136,5 +136,5 @@ EOFUData
     State          = "natlab"
     Struct8Creator = "rmay struct"
   }
-  depends_on = [aws_route_table_association.aws_route_table_association_public_public_2, aws_route.route_public_2_to_this_2_ipv4, aws_route.route_public_2_to_this_2_ipv6]
+  depends_on = [aws_route_table_association.aws_route_table_association_public_public_2, aws_route.route_public_2_to_this_2_ipv4]
 }
