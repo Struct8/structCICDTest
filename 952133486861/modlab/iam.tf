@@ -2,7 +2,7 @@ resource "aws_iam_policy" "app_s3" {
   name        = "modlab-dev-app-s3"
   description = "Read and write access of the application to its bucket"
   policy = <<EOF
-{"Statement":[{"Action":"s3:ListBucket","Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}","Sid":"ListBucket"},{"Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}/*","Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
+{"Statement":[{"Effect":"Allow","Action":["s3:ListBucket"],"Resource":["${aws_s3_bucket.this.arn}"],"Sid":"ListBucket"},{"Effect":"Allow","Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Resource":["${aws_s3_bucket.this.arn}/*"],"Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
   EOF
   tags = {
     Environment    = "dev"

@@ -11,12 +11,7 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "instance"
     tags = {
-      Name           = "default"
-      Environment    = "dev"
-      ManagedBy      = "terraform"
-      Project        = "modlab"
-      State          = "modlab"
-      Struct8Creator = "rmay struct"
+      Name = "default"
     }
   }
   tag_specifications {
@@ -28,12 +23,7 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "volume"
     tags = {
-      Name           = "default"
-      Environment    = "dev"
-      ManagedBy      = "terraform"
-      Project        = "modlab"
-      State          = "modlab"
-      Struct8Creator = "rmay struct"
+      Name = "default"
     }
   }
   tags = {
