@@ -1,8 +1,8 @@
 {
   "external_repositories": [],
-  "action": "state_rm",
-  "trigger_id": "1796410159909",
-  "triggered_by": "assistant.rmay_struct",
+  "action": "plan",
+  "trigger_id": "1796413370421",
+  "triggered_by": "rmay struct",
   "engine_ref": "devlocal",
   "progress_url": "https://dev.collab.cf.struct8.com/webhooks/engine-progress",
   "backend_global_config": {
@@ -13,7 +13,7 @@
   },
   "pipeline_stages": [
     {
-      "stage_name": "Manual Trigger: modlab",
+      "stage_name": "Import: plan us-east-2",
       "parallel_execution": false,
       "states": [
         {
@@ -21,78 +21,14 @@
           "provider": "aws",
           "target_auth": {
             "role_arn": "arn:aws:iam::952133486861:role/Struct8-Gitops-Struct8-structCICDTest",
-            "region": "us-east-2",
-            "secret_name": "AUTH_AWS_952133486861"
-          },
-          "state_rm": {
-            "addresses": [
-              "aws_cloudwatch_log_group.this",
-              "aws_db_instance.this",
-              "aws_db_parameter_group.this",
-              "aws_db_subnet_group.subnet_group_this",
-              "aws_eip.nat",
-              "aws_eks_cluster.this",
-              "aws_eks_node_group.this",
-              "aws_iam_policy.app_s3",
-              "aws_iam_policy.cluster_encryption",
-              "aws_iam_policy.this",
-              "aws_iam_role.app_irsa_this",
-              "aws_iam_role.eks_eks_managed_node_group_default_this",
-              "aws_iam_role.eks_this",
-              "aws_iam_role.external_secrets_irsa_this",
-              "aws_iam_role_policy_attachment.AmazonEC2ContainerRegistryReadOnly_to_this_attach",
-              "aws_iam_role_policy_attachment.AmazonEKSClusterPolicy_to_this_attach",
-              "aws_iam_role_policy_attachment.AmazonEKSWorkerNodePolicy_to_this_attach",
-              "aws_iam_role_policy_attachment.AmazonEKS_CNI_Policy_to_this_attach",
-              "aws_iam_role_policy_attachment.app_s3_to_app_irsa_this_attach",
-              "aws_iam_role_policy_attachment.cluster_encryption_to_eks_this_attach",
-              "aws_iam_role_policy_attachment.this_to_external_secrets_irsa_this_attach",
-              "aws_internet_gateway.this",
-              "aws_kms_alias.this",
-              "aws_kms_key.this",
-              "aws_launch_template.this",
-              "aws_nat_gateway.this",
-              "aws_route.route_private_to_this_ipv4",
-              "aws_route.route_public_to_this_ipv4",
-              "aws_route_table.private",
-              "aws_route_table.public",
-              "aws_route_table_association.aws_route_table_association_database_0_private",
-              "aws_route_table_association.aws_route_table_association_database_1_private",
-              "aws_route_table_association.aws_route_table_association_private_0_private",
-              "aws_route_table_association.aws_route_table_association_private_1_private",
-              "aws_route_table_association.aws_route_table_association_public_0_public",
-              "aws_route_table_association.aws_route_table_association_public_1_public",
-              "aws_s3_bucket.this",
-              "aws_s3_bucket_public_access_block.this",
-              "aws_s3_bucket_versioning.this",
-              "aws_security_group.cluster",
-              "aws_security_group.node",
-              "aws_security_group.this",
-              "aws_security_group_rule.cluster",
-              "aws_security_group_rule.node_ingress_cluster_10251_webhook",
-              "aws_security_group_rule.node_ingress_cluster_443",
-              "aws_security_group_rule.node_ingress_cluster_4443_webhook",
-              "aws_security_group_rule.node_ingress_cluster_6443_webhook",
-              "aws_security_group_rule.node_ingress_cluster_8443_webhook",
-              "aws_security_group_rule.node_ingress_cluster_9443_webhook",
-              "aws_security_group_rule.node_ingress_cluster_app_http",
-              "aws_security_group_rule.node_ingress_cluster_kubelet",
-              "aws_security_group_rule.rule_node_egress_all_protocols",
-              "aws_security_group_rule.rule_node_ingress_tcp_1025_65535",
-              "aws_security_group_rule.rule_node_ingress_tcp_53",
-              "aws_security_group_rule.rule_node_ingress_udp_53",
-              "aws_security_group_rule.this",
-              "aws_subnet.database_0",
-              "aws_subnet.database_1",
-              "aws_subnet.private_0",
-              "aws_subnet.private_1",
-              "aws_subnet.public_0",
-              "aws_subnet.public_1",
-              "aws_vpc.this"
-            ]
+            "region": "us-east-2"
           }
         }
       ]
     }
-  ]
+  ],
+  "import_scope": {
+    "region": "us-east-2",
+    "accountId": "952133486861"
+  }
 }

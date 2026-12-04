@@ -4,10 +4,10 @@ resource "aws_vpc" "this" {
   enable_dns_support   = true
   instance_tenancy     = "default"
   tags = {
+    Name           = "modlab-dev"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -20,10 +20,10 @@ resource "aws_subnet" "database_0" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name           = "modlab-dev-db-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-db-us-east-2a"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -36,10 +36,10 @@ resource "aws_subnet" "database_1" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name           = "modlab-dev-db-us-east-2b"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-db-us-east-2b"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -52,12 +52,12 @@ resource "aws_subnet" "private_0" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name                                   = "modlab-dev-private-us-east-2a"
     Environment                            = "dev"
     ManagedBy                              = "terraform"
     Project                                = "modlab"
-    "kubernetes.io/role/internal-elb"      = "1"
     "kubernetes.io/cluster/modlab-dev-eks" = "shared"
-    Name                                   = "modlab-dev-private-us-east-2a"
+    "kubernetes.io/role/internal-elb"      = "1"
     State                                  = "modlab"
     Struct8Creator                         = "rmay struct"
   }
@@ -70,12 +70,12 @@ resource "aws_subnet" "private_1" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name                                   = "modlab-dev-private-us-east-2b"
     Environment                            = "dev"
     ManagedBy                              = "terraform"
     Project                                = "modlab"
-    "kubernetes.io/role/internal-elb"      = "1"
     "kubernetes.io/cluster/modlab-dev-eks" = "shared"
-    Name                                   = "modlab-dev-private-us-east-2b"
+    "kubernetes.io/role/internal-elb"      = "1"
     State                                  = "modlab"
     Struct8Creator                         = "rmay struct"
   }
@@ -88,11 +88,11 @@ resource "aws_subnet" "public_0" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name                     = "modlab-dev-public-us-east-2a"
     Environment              = "dev"
     ManagedBy                = "terraform"
     Project                  = "modlab"
     "kubernetes.io/role/elb" = "1"
-    Name                     = "modlab-dev-public-us-east-2a"
     State                    = "modlab"
     Struct8Creator           = "rmay struct"
   }
@@ -105,11 +105,11 @@ resource "aws_subnet" "public_1" {
   map_public_ip_on_launch             = false
   private_dns_hostname_type_on_launch = "ip-name"
   tags = {
+    Name                     = "modlab-dev-public-us-east-2b"
     Environment              = "dev"
     ManagedBy                = "terraform"
     Project                  = "modlab"
     "kubernetes.io/role/elb" = "1"
-    Name                     = "modlab-dev-public-us-east-2b"
     State                    = "modlab"
     Struct8Creator           = "rmay struct"
   }
@@ -118,10 +118,10 @@ resource "aws_subnet" "public_1" {
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id
   tags = {
+    Name           = "modlab-dev"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -133,10 +133,10 @@ resource "aws_nat_gateway" "this" {
   availability_mode = "zonal"
   private_ip        = "10.40.48.180"
   tags = {
+    Name           = "modlab-dev-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-us-east-2a"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -147,27 +147,21 @@ resource "aws_route" "route_private_to_this_ipv4" {
   nat_gateway_id         = aws_nat_gateway.this.id
   route_table_id         = aws_route_table.private.id
   destination_cidr_block = "0.0.0.0/0"
-  timeouts {
-    create = "5m"
-  }
 }
 
 resource "aws_route" "route_public_to_this_ipv4" {
   gateway_id             = aws_internet_gateway.this.id
   route_table_id         = aws_route_table.public.id
   destination_cidr_block = "0.0.0.0/0"
-  timeouts {
-    create = "5m"
-  }
 }
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.this.id
   tags = {
+    Name           = "modlab-dev-private"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-private"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -176,10 +170,10 @@ resource "aws_route_table" "private" {
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.this.id
   tags = {
+    Name           = "modlab-dev-public"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-public"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -221,10 +215,10 @@ resource "aws_security_group" "cluster" {
   description            = "EKS cluster security group"
   revoke_rules_on_delete = false
   tags = {
+    Name           = "modlab-dev-eks-cluster"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-eks-cluster"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -236,9 +230,9 @@ resource "aws_security_group" "node" {
   description            = "EKS node shared security group"
   revoke_rules_on_delete = false
   tags = {
+    Name                                   = "modlab-dev-eks-node"
     Environment                            = "dev"
     ManagedBy                              = "terraform"
-    Name                                   = "modlab-dev-eks-node"
     Project                                = "modlab"
     "kubernetes.io/cluster/modlab-dev-eks" = "owned"
     State                                  = "modlab"
@@ -405,10 +399,10 @@ resource "aws_eip" "nat" {
   network_border_group = "us-east-2"
   public_ipv4_pool     = "amazon"
   tags = {
+    Name           = "modlab-dev-us-east-2a"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-us-east-2a"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

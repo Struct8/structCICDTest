@@ -42,10 +42,10 @@ resource "aws_db_parameter_group" "this" {
     create_before_destroy = true
   }
   tags = {
+    Name           = "modlab-dev-pg"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-pg"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

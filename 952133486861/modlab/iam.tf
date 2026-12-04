@@ -2,7 +2,7 @@ resource "aws_iam_policy" "app_s3" {
   name        = "modlab-dev-app-s3"
   description = "Read and write access of the application to its bucket"
   policy = <<EOF
-{"Statement":[{"Effect":"Allow","Action":["s3:ListBucket"],"Resource":["${aws_s3_bucket.this.arn}"],"Sid":"ListBucket"},{"Effect":"Allow","Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Resource":["${aws_s3_bucket.this.arn}/*"],"Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
+{"Statement":[{"Action":"s3:ListBucket","Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}","Sid":"ListBucket"},{"Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}/*","Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
   EOF
   tags = {
     Environment    = "dev"
@@ -70,10 +70,10 @@ resource "aws_iam_role" "eks_eks_managed_node_group_default_this" {
   max_session_duration  = 3600
   path                  = "/"
   tags = {
+    Name           = "eks_eks_managed_node_group_default_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "eks_eks_managed_node_group_default_this"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

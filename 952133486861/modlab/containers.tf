@@ -1,13 +1,13 @@
 resource "aws_eks_cluster" "this" {
   version                       = "1.36"
   name                          = "modlab-dev-eks"
-  bootstrap_self_managed_addons = false
+  bootstrap_self_managed_addons = true
   deletion_protection           = false
   enabled_cluster_log_types     = ["api", "audit", "authenticator"]
   role_arn                      = aws_iam_role.eks_this.arn
   access_config {
     authentication_mode                         = "API_AND_CONFIG_MAP"
-    bootstrap_cluster_creator_admin_permissions = false
+    bootstrap_cluster_creator_admin_permissions = true
   }
   compute_config {
     enabled = false
@@ -21,17 +21,9 @@ resource "aws_eks_cluster" "this" {
   kubernetes_network_config {
     ip_family         = "ipv4"
     service_ipv4_cidr = "172.20.0.0/16"
-    elastic_load_balancing {
-      enabled = false
-    }
   }
   lifecycle {
     ignore_changes = [bootstrap_self_managed_addons, access_config[0].bootstrap_cluster_creator_admin_permissions]
-  }
-  storage_config {
-    block_storage {
-      enabled = false
-    }
   }
   tags = {
     Environment    = "dev"
@@ -72,10 +64,10 @@ resource "aws_eks_node_group" "this" {
     min_size     = 2
   }
   tags = {
+    Name           = "default"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "default"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
