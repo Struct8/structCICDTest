@@ -52,6 +52,11 @@ import {
 }
 
 import {
+  to = aws_iam_role.app_instance_this
+  id = "natlab-dev-app-3dc3451274a3a00a0c71328275"
+}
+
+import {
   to = aws_iam_instance_profile.app_instance_this
   id = "natlab-dev-app-b0c22fedf608159b07a609fb11"
 }
@@ -59,6 +64,11 @@ import {
 import {
   to = aws_security_group.nat_instance_this
   id = "sg-0a8945f323d774ef1"
+}
+
+import {
+  to = aws_iam_role.nat_instance_this
+  id = "natlab-dev-nat"
 }
 
 import {
