@@ -42,6 +42,11 @@ import {
 }
 
 import {
+  to = aws_vpc.this_2
+  id = "vpc-0b924c08be6342bbc"
+}
+
+import {
   to = aws_security_group.app_instance_this
   id = "sg-0a9dc2a16586291db"
 }
