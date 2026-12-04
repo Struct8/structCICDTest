@@ -1,0 +1,6 @@
+{
+  "platform": "eks",
+  "cluster": "modlab-dev-eks",
+  "region": "us-east-2",
+  "requestId": "770c9776-37ce-466e-9a79-bcdbe4bc7546"
+}
