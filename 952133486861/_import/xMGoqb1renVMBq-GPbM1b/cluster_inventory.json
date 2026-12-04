@@ -1,0 +1,545 @@
+{
+  "version": 2,
+  "platform": "eks",
+  "cluster": "modlab-dev-eks",
+  "region": "us-east-2",
+  "requestId": "561de969-7dae-43ac-82e8-9cc032306fe7",
+  "releases": [
+    {
+      "name": "external-secrets",
+      "namespace": "external-secrets",
+      "chart": "external-secrets",
+      "version": "2.15.0",
+      "appVersion": "v2.15.0",
+      "status": "deployed"
+    }
+  ],
+  "namespaces": [
+    {
+      "metadata": {
+        "name": "app",
+        "labels": {
+          "app.kubernetes.io/managed-by": "terraform",
+          "app.kubernetes.io/name": "app",
+          "kubernetes.io/metadata.name": "app"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "default",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-secrets",
+        "labels": {
+          "kubernetes.io/metadata.name": "external-secrets",
+          "name": "external-secrets"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-node-lease",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-public",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    }
+  ],
+  "kinds": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "autoscaling/v2",
+      "kind": "HorizontalPodAutoscaler",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "configuration.konghq.com/v1",
+      "kind": "KongClusterPlugin",
+      "served": false
+    },
+    {
+      "apiVersion": "gateway-operator.konghq.com/v1beta1",
+      "kind": "GatewayConfiguration",
+      "served": false
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "Gateway",
+      "served": false
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "served": false
+    },
+    {
+      "apiVersion": "grafana.integreatly.org/v1beta1",
+      "kind": "Grafana",
+      "served": false
+    },
+    {
+      "apiVersion": "k8s.keycloak.org/v2beta1",
+      "kind": "Keycloak",
+      "served": false
+    },
+    {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "Prometheus",
+      "served": false
+    },
+    {
+      "apiVersion": "monitoring.coreos.com/v1",
+      "kind": "ServiceMonitor",
+      "served": false
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "rabbitmq.com/v1beta1",
+      "kind": "Queue",
+      "served": false
+    },
+    {
+      "apiVersion": "storage.k8s.io/v1",
+      "kind": "StorageClass",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "LimitRange",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "served": true,
+      "namespaced": false
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ResourceQuota",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "served": true,
+      "namespaced": true
+    },
+    {
+      "apiVersion": "argoproj.io/v1alpha1",
+      "kind": "Application",
+      "served": false
+    }
+  ],
+  "objects": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "app",
+        "namespace": "app",
+        "labels": {
+          "app.kubernetes.io/managed-by": "terraform",
+          "app.kubernetes.io/name": "app"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1"
+        }
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": "app"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app.kubernetes.io/managed-by": "terraform",
+              "app.kubernetes.io/name": "app"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": true,
+            "containers": [
+              {
+                "command": [
+                  "/bin/sh",
+                  "-c",
+                  "set -u\nwhile true; do\n  now=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n  key=\"healthcheck/$HOSTNAME.txt\"\n  echo \"$now $HOSTNAME\" > /tmp/healthcheck.txt\n  if ! identity=$(aws sts get-caller-identity --query Arn --output text 2>&1); then\n    printf 'S3 FAIL %s\\nsts: %s\\n' \"$now\" \"$identity\" > /www/s3.txt.tmp\n  elif ! out=$(aws s3 cp /tmp/healthcheck.txt \"s3://$BUCKET_NAME/$key\" --only-show-errors 2>&1); then\n    printf 'S3 FAIL %s\\nidentity: %s\\nput: %s\\n' \"$now\" \"$identity\" \"$out\" > /www/s3.txt.tmp\n  elif ! content=$(aws s3 cp \"s3://$BUCKET_NAME/$key\" - 2>&1); then\n    printf 'S3 FAIL %s\\nidentity: %s\\nget: %s\\n' \"$now\" \"$identity\" \"$content\" > /www/s3.txt.tmp\n  else\n    printf 'S3 OK %s\\nidentity: %s\\nobject: s3://%s/%s\\ncontent: %s\\n' \"$now\" \"$identity\" \"$BUCKET_NAME\" \"$key\" \"$content\" > /www/s3.txt.tmp\n  fi\n  mv /www/s3.txt.tmp /www/s3.txt\n  sleep \"$CHECK_INTERVAL\"\ndone\n"
+                ],
+                "env": [
+                  {
+                    "name": "AWS_REGION",
+                    "value": "us-east-2"
+                  },
+                  {
+                    "name": "BUCKET_NAME",
+                    "value": "modlab-dev-app-952133486861"
+                  },
+                  {
+                    "name": "CHECK_INTERVAL",
+                    "value": "60"
+                  }
+                ],
+                "image": "public.ecr.aws/aws-cli/aws-cli:2.37.0",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "s3-check",
+                "resources": {
+                  "limits": {
+                    "memory": "256Mi"
+                  },
+                  "requests": {
+                    "cpu": "25m",
+                    "memory": "96Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/www",
+                    "mountPropagation": "None",
+                    "name": "www"
+                  }
+                ]
+              },
+              {
+                "command": [
+                  "/bin/sh",
+                  "-c",
+                  "set -u\nwhile true; do\n  now=$(date -u +%Y-%m-%dT%H:%M:%SZ)\n  if result=$(psql -tA -c \"select current_user || ' @ ' || current_database() || ' | ' || version()\" 2>&1); then\n    printf 'DB OK %s\\nhost: %s\\nresult: %s\\n' \"$now\" \"$PGHOST\" \"$result\" > /www/db.txt.tmp\n  else\n    printf 'DB FAIL %s\\nhost: %s\\n%s\\n' \"$now\" \"$PGHOST\" \"$result\" > /www/db.txt.tmp\n  fi\n  mv /www/db.txt.tmp /www/db.txt\n  sleep \"$CHECK_INTERVAL\"\ndone\n"
+                ],
+                "env": [
+                  {
+                    "name": "PGHOST",
+                    "value": "modlab-dev-pg.cxwwgouik8rz.us-east-2.rds.amazonaws.com"
+                  },
+                  {
+                    "name": "PGDATABASE",
+                    "value": "app"
+                  },
+                  {
+                    "name": "PGSSLMODE",
+                    "value": "require"
+                  },
+                  {
+                    "name": "PGCONNECT_TIMEOUT",
+                    "value": "10"
+                  },
+                  {
+                    "name": "CHECK_INTERVAL",
+                    "value": "60"
+                  },
+                  {
+                    "name": "PGUSER",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "username",
+                        "name": "db-credentials",
+                        "optional": false
+                      }
+                    }
+                  },
+                  {
+                    "name": "PGPASSWORD",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "password",
+                        "name": "db-credentials",
+                        "optional": false
+                      }
+                    }
+                  }
+                ],
+                "image": "public.ecr.aws/docker/library/postgres:17-alpine",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "db-check",
+                "resources": {
+                  "limits": {
+                    "memory": "128Mi"
+                  },
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "32Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/www",
+                    "mountPropagation": "None",
+                    "name": "www"
+                  }
+                ]
+              },
+              {
+                "command": [
+                  "/bin/sh",
+                  "-c",
+                  "while true; do\n  cat /www/s3.txt /www/db.txt > /www/index.html.tmp 2>/dev/null\n  mv /www/index.html.tmp /www/index.html\n  sleep 5\ndone &\nexec httpd -f -v -p 8080 -h /www\n"
+                ],
+                "image": "public.ecr.aws/docker/library/busybox:1.37",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "web",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "memory": "32Mi"
+                  },
+                  "requests": {
+                    "cpu": "5m",
+                    "memory": "8Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File",
+                "volumeMounts": [
+                  {
+                    "mountPath": "/www",
+                    "mountPropagation": "None",
+                    "name": "www"
+                  }
+                ]
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "enableServiceLinks": true,
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "app-sa",
+            "serviceAccountName": "app-sa",
+            "shareProcessNamespace": false,
+            "terminationGracePeriodSeconds": 30,
+            "volumes": [
+              {
+                "emptyDir": {},
+                "name": "www"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "storage.k8s.io/v1",
+      "kind": "StorageClass",
+      "metadata": {
+        "name": "gp2"
+      },
+      "parameters": {
+        "fsType": "ext4",
+        "type": "gp2"
+      },
+      "provisioner": "kubernetes.io/aws-ebs",
+      "reclaimPolicy": "Delete",
+      "volumeBindingMode": "WaitForFirstConsumer"
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "kube-root-ca.crt",
+        "namespace": "app",
+        "annotations": {
+          "kubernetes.io/description": "Contains a CA bundle that can be used to verify the kube-apiserver when using internal endpoints such as the internal service IP or kubernetes.default.svc. No other usage is guaranteed across distributions of Kubernetes clusters."
+        }
+      },
+      "data": {
+        "ca.crt": "-----BEGIN CERTIFICATE-----\nMIIDMTCCAhmgAwIBAgIQf3McDZ5xnM/ZbnO6zUTHkDANBgkqhkiG9w0BAQsFADAn\nMRAwDgYDVQQKEwdBV1MgRUtTMRMwEQYDVQQDEwprdWJlcm5ldGVzMB4XDTI2MTIw\nNDEzNDk1OVoXDTMxMTIwMzEzNDk1OVowJzEQMA4GA1UEChMHQVdTIEVLUzETMBEG\nA1UEAxMKa3ViZXJuZXRlczCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEB\nAMEarxfRDUBHudY/Gw5VPSJVZeddcBA/G25/oNItUF4FuHSUOxjM/u0rYuJ+v0mF\nUS6dIkIp5cFthrgtfOllcX8pUF+Xi5iN2hnfIAX0KJNj/kX1cFwukhvNTtoGZJbt\nhvHvBMa4XPnYwG2RjhRoWLDANCj0m02VaIlXr1sxpW8TyTHPM467oy+g+HcHYOUq\nbxX7O/C9hkofmhZLqfZ6AjXVsUi61IAurT9+HzOm5EyeVuHHwg2PBXYHamRTrHs8\netck8ffiFUafB71mObViCLBPAYmBgnxymHIuzSHBvMMbWkb6VglTOrTsVRDzFjke\nYlgRgEm2bVKo3wjOr+A2msECAwEAAaNZMFcwDgYDVR0PAQH/BAQDAgKkMA8GA1Ud\nEwEB/wQFMAMBAf8wHQYDVR0OBBYEFE35vR9Q/VIu+KN4FNt4Qf49QSoSMBUGA1Ud\nEQQOMAyCCmt1YmVybmV0ZXMwDQYJKoZIhvcNAQELBQADggEBABTWTkaYYyFbjMs2\nvH665qB4Dqw/ca6DEVetBG5TALDttSpoeqahhcpxXstJa5BaN5dxWk8pDOhHcGOT\npODnnYOPslk5FylbJdOCzxm4lnfBfz1SUbZ12I5yU4sOfriYLSPkBtKdLcAEM9UW\n5GRVDour7jkys1E90tljmKsgdML7Nq+DqZOBVsB9h0V3TfXQUGcD48EFGZFviJyu\nFFwT9LpwidlA682oKNPXqShD2WmwhuLkUl+oW/roSaVQGeuxd6/lTe65uOYLWm3S\nw8jbF9oLPA0MF9gwHdRIFCMenM9QunPrksMWbvERtf9/JhSRbjtMm+yPMEd6vE77\nO8eTwDc=\n-----END CERTIFICATE-----\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "db-credentials",
+        "namespace": "app",
+        "labels": {
+          "reconcile.external-secrets.io/created-by": "f761cbbc7c3f1970fd4305717b6adc6b87110d84cda6c626f5f2d481",
+          "reconcile.external-secrets.io/managed": "true"
+        },
+        "annotations": {
+          "reconcile.external-secrets.io/data-hash": "4fdfeb546ed98c8c3ab61130cc33616ac4e8641cbf3ba7b58ad4e9cb"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "external-secrets.io/v1",
+            "kind": "ExternalSecret",
+            "name": "db-credentials",
+            "controller": true
+          }
+        ]
+      },
+      "type": "Opaque",
+      "keys": [
+        "password",
+        "username"
+      ]
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "app",
+        "namespace": "app",
+        "labels": {
+          "app.kubernetes.io/managed-by": "terraform",
+          "app.kubernetes.io/name": "app"
+        }
+      },
+      "spec": {
+        "clusterIP": "172.20.202.129",
+        "clusterIPs": [
+          "172.20.202.129"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app.kubernetes.io/name": "app"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "app-sa",
+        "namespace": "app",
+        "labels": {
+          "app.kubernetes.io/managed-by": "terraform",
+          "app.kubernetes.io/name": "app"
+        },
+        "annotations": {
+          "eks.amazonaws.com/role-arn": "arn:aws:iam::952133486861:role/modlab-dev-app"
+        }
+      },
+      "automountServiceAccountToken": true
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "default",
+        "namespace": "app"
+      }
+    }
+  ],
+  "applications": [],
+  "errors": []
+}
