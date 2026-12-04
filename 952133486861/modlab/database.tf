@@ -7,7 +7,7 @@ resource "aws_db_instance" "this" {
   allocated_storage           = 20
   availability_zone           = aws_subnet.database_1.availability_zone
   backup_retention_period     = 1
-  backup_window               = "03:23-03:53"
+  backup_window               = "08:48-09:18"
   ca_cert_identifier          = "rds-ca-rsa2048-g1"
   copy_tags_to_snapshot       = true
   database_insights_mode      = "standard"
@@ -15,7 +15,7 @@ resource "aws_db_instance" "this" {
   engine_version              = "17"
   identifier                  = "modlab-dev-pg"
   instance_class              = "db.t4g.micro"
-  maintenance_window          = "wed:10:04-wed:10:34"
+  maintenance_window          = "wed:03:19-wed:03:49"
   manage_master_user_password = true
   port                        = 5432
   skip_final_snapshot         = true
@@ -42,10 +42,10 @@ resource "aws_db_parameter_group" "this" {
     create_before_destroy = true
   }
   tags = {
+    Name           = "modlab-dev-pg"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-pg"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

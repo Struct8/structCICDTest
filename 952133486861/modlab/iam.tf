@@ -2,7 +2,7 @@ resource "aws_iam_policy" "app_s3" {
   name        = "modlab-dev-app-s3"
   description = "Read and write access of the application to its bucket"
   policy = <<EOF
-{"Statement":[{"Effect":"Allow","Action":["s3:ListBucket"],"Resource":["${aws_s3_bucket.this.arn}"],"Sid":"ListBucket"},{"Effect":"Allow","Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Resource":["${aws_s3_bucket.this.arn}/*"],"Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
+{"Statement":[{"Action":"s3:ListBucket","Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}","Sid":"ListBucket"},{"Action":["s3:PutObject","s3:GetObject","s3:DeleteObject"],"Effect":"Allow","Resource":"${aws_s3_bucket.this.arn}/*","Sid":"ReadWriteObjects"}],"Version":"2012-10-17"}
   EOF
   tags = {
     Environment    = "dev"
@@ -15,7 +15,7 @@ resource "aws_iam_policy" "app_s3" {
 }
 
 resource "aws_iam_policy" "cluster_encryption" {
-  name        = "modlab-dev-eks-cluster-ClusterEncryption13ba305177bd62cb3079ef4ce2"
+  name        = "modlab-dev-eks-cluster-ClusterEncryption182c377887ee22ed61376fa01a"
   description = "Cluster encryption policy to allow cluster role to utilize CMK provided"
   policy = <<EOF
 {"Statement":[{"Action":["kms:Encrypt","kms:Decrypt","kms:ListGrants","kms:DescribeKey"],"Effect":"Allow","Resource":"${aws_kms_key.this.arn}"}],"Version":"2012-10-17"}
@@ -24,7 +24,7 @@ resource "aws_iam_policy" "cluster_encryption" {
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "modlab-dev-eks-cluster-ClusterEncryption13ba305177bd62cb3079ef4ce2"
+    Name           = "modlab-dev-eks-cluster-ClusterEncryption182c377887ee22ed61376fa01a"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
@@ -48,7 +48,7 @@ resource "aws_iam_policy" "this" {
 
 resource "aws_iam_role" "app_irsa_this" {
   name                  = "modlab-dev-app"
-  assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5:aud\":\"sts.amazonaws.com\",\"oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5:sub\":\"system:serviceaccount:app:app-sa\"}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::952133486861:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5\"}}],\"Version\":\"2012-10-17\"}"
+  assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C:aud\":\"sts.amazonaws.com\",\"oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C:sub\":\"system:serviceaccount:app:app-sa\"}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::952133486861:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C\"}}],\"Version\":\"2012-10-17\"}"
   force_detach_policies = true
   max_session_duration  = 3600
   path                  = "/"
@@ -63,24 +63,24 @@ resource "aws_iam_role" "app_irsa_this" {
 }
 
 resource "aws_iam_role" "eks_eks_managed_node_group_default_this" {
-  name                  = "default-eks-node-group-06f5f758f7e82933f8583fd2d3"
+  name                  = "default-eks-node-group-d76fd477ebd90a57635da7fb39"
   assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Sid\":\"EKSNodeAssumeRole\"}],\"Version\":\"2012-10-17\"}"
   description           = "EKS managed node group IAM role"
   force_detach_policies = true
   max_session_duration  = 3600
   path                  = "/"
   tags = {
+    Name           = "eks_eks_managed_node_group_default_this"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "eks_eks_managed_node_group_default_this"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }
 }
 
 resource "aws_iam_role" "eks_this" {
-  name                  = "modlab-dev-eks-cluster-38162b23e45578eeb9866a8fb2"
+  name                  = "modlab-dev-eks-cluster-87daaf6e4343dcf4cc1d0c7eb7"
   assume_role_policy    = "{\"Statement\":[{\"Action\":[\"sts:TagSession\",\"sts:AssumeRole\"],\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"eks.amazonaws.com\"},\"Sid\":\"EKSClusterAssumeRole\"}],\"Version\":\"2012-10-17\"}"
   force_detach_policies = true
   max_session_duration  = 3600
@@ -97,7 +97,7 @@ resource "aws_iam_role" "eks_this" {
 
 resource "aws_iam_role" "external_secrets_irsa_this" {
   name                  = "modlab-dev-external-secrets"
-  assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5:aud\":\"sts.amazonaws.com\",\"oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5:sub\":\"system:serviceaccount:external-secrets:external-secrets\"}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::952133486861:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/27C10BECE1F51544E7F143EB5247EDF5\"}}],\"Version\":\"2012-10-17\"}"
+  assume_role_policy    = "{\"Statement\":[{\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C:aud\":\"sts.amazonaws.com\",\"oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C:sub\":\"system:serviceaccount:external-secrets:external-secrets\"}},\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::952133486861:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/EC0BF1F3B6245F379A8DFF72E787A76C\"}}],\"Version\":\"2012-10-17\"}"
   force_detach_policies = true
   max_session_duration  = 3600
   path                  = "/"
@@ -159,7 +159,7 @@ resource "aws_kms_key" "this" {
   is_enabled                         = true
   key_usage                          = "ENCRYPT_DECRYPT"
   multi_region                       = false
-  policy                             = "{\"Statement\":[{\"Action\":\"kms:*\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:root\"},\"Resource\":\"*\",\"Sid\":\"Default\"},{\"Action\":[\"kms:Update*\",\"kms:UntagResource\",\"kms:TagResource\",\"kms:ScheduleKeyDeletion\",\"kms:Revoke*\",\"kms:ReplicateKey\",\"kms:Put*\",\"kms:List*\",\"kms:ImportKeyMaterial\",\"kms:Get*\",\"kms:Enable*\",\"kms:Disable*\",\"kms:Describe*\",\"kms:Delete*\",\"kms:Create*\",\"kms:CancelKeyDeletion\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:user/CloudMan\"},\"Resource\":\"*\",\"Sid\":\"KeyAdministration\"},{\"Action\":[\"kms:ReEncrypt*\",\"kms:GenerateDataKey*\",\"kms:Encrypt\",\"kms:DescribeKey\",\"kms:Decrypt\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:role/modlab-dev-eks-cluster-38162b23e45578eeb9866a8fb2\"},\"Resource\":\"*\",\"Sid\":\"KeyUsage\"}],\"Version\":\"2012-10-17\"}"
+  policy                             = "{\"Statement\":[{\"Action\":\"kms:*\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:root\"},\"Resource\":\"*\",\"Sid\":\"Default\"},{\"Action\":[\"kms:Update*\",\"kms:UntagResource\",\"kms:TagResource\",\"kms:ScheduleKeyDeletion\",\"kms:Revoke*\",\"kms:ReplicateKey\",\"kms:Put*\",\"kms:List*\",\"kms:ImportKeyMaterial\",\"kms:Get*\",\"kms:Enable*\",\"kms:Disable*\",\"kms:Describe*\",\"kms:Delete*\",\"kms:Create*\",\"kms:CancelKeyDeletion\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:user/CloudMan\"},\"Resource\":\"*\",\"Sid\":\"KeyAdministration\"},{\"Action\":[\"kms:ReEncrypt*\",\"kms:GenerateDataKey*\",\"kms:Encrypt\",\"kms:DescribeKey\",\"kms:Decrypt\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::952133486861:role/modlab-dev-eks-cluster-87daaf6e4343dcf4cc1d0c7eb7\"},\"Resource\":\"*\",\"Sid\":\"KeyUsage\"}],\"Version\":\"2012-10-17\"}"
   rotation_period_in_days            = 365
   tags = {
     Environment    = "dev"

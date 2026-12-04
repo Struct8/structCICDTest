@@ -21,17 +21,9 @@ resource "aws_eks_cluster" "this" {
   kubernetes_network_config {
     ip_family         = "ipv4"
     service_ipv4_cidr = "172.20.0.0/16"
-    elastic_load_balancing {
-      enabled = false
-    }
   }
   lifecycle {
     ignore_changes = [bootstrap_self_managed_addons, access_config[0].bootstrap_cluster_creator_admin_permissions]
-  }
-  storage_config {
-    block_storage {
-      enabled = false
-    }
   }
   tags = {
     Environment    = "dev"
@@ -56,7 +48,7 @@ resource "aws_eks_cluster" "this" {
 
 resource "aws_eks_node_group" "this" {
   cluster_name    = aws_eks_cluster.this.name
-  node_group_name = "default-dc7fb84c2ae9bdeecf262e7c59"
+  node_group_name = "default-c036f93b94188f499f867d78a5"
   ami_type        = "AL2023_ARM_64_STANDARD"
   capacity_type   = "ON_DEMAND"
   instance_types  = ["t4g.medium"]
@@ -72,10 +64,10 @@ resource "aws_eks_node_group" "this" {
     min_size     = 2
   }
   tags = {
+    Name           = "default"
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "default"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

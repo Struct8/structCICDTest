@@ -1,5 +1,5 @@
 resource "aws_launch_template" "this" {
-  name                   = "default-a6fbbc1984e87e8beee1eb8997"
+  name                   = "default-44b1f2852a940140c451d4be94"
   description            = "Custom launch template for default EKS managed node group"
   update_default_version = true
   vpc_security_group_ids = [aws_security_group.node.id]
@@ -11,12 +11,7 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "instance"
     tags = {
-      Name           = "default"
-      Environment    = "dev"
-      ManagedBy      = "terraform"
-      Project        = "modlab"
-      State          = "modlab"
-      Struct8Creator = "rmay struct"
+      Name = "default"
     }
   }
   tag_specifications {
@@ -28,19 +23,14 @@ resource "aws_launch_template" "this" {
   tag_specifications {
     resource_type = "volume"
     tags = {
-      Name           = "default"
-      Environment    = "dev"
-      ManagedBy      = "terraform"
-      Project        = "modlab"
-      State          = "modlab"
-      Struct8Creator = "rmay struct"
+      Name = "default"
     }
   }
   tags = {
     Environment    = "dev"
     ManagedBy      = "terraform"
     Project        = "modlab"
-    Name           = "default-a6fbbc1984e87e8beee1eb8997"
+    Name           = "default-44b1f2852a940140c451d4be94"
     State          = "modlab"
     Struct8Creator = "rmay struct"
   }

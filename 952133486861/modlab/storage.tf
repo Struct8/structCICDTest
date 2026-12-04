@@ -12,24 +12,6 @@ resource "aws_s3_bucket" "this" {
   }
 }
 
-resource "aws_s3_bucket_lifecycle_configuration" "this_lifecycle" {
-  bucket = aws_s3_bucket.this.id
-  rule {
-    id     = "abort-incomplete-uploads"
-    status = "Enabled"
-    abort_incomplete_multipart_upload {
-      days_after_initiation = 7
-    }
-  }
-  rule {
-    id     = "expire-noncurrent-versions"
-    status = "Enabled"
-    noncurrent_version_expiration {
-      noncurrent_days = 30
-    }
-  }
-}
-
 resource "aws_s3_bucket_public_access_block" "this" {
   block_public_acls       = true
   block_public_policy     = true
