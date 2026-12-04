@@ -2,7 +2,7 @@
   "platform": "eks",
   "cluster": "modlab-dev-eks",
   "region": "us-east-2",
-  "requestId": "561de969-7dae-43ac-82e8-9cc032306fe7",
+  "requestId": "cf626782-e2f2-4459-a476-aaad68f74d94",
   "namespaces": [
     "app"
   ],
@@ -22,6 +22,18 @@
     {
       "apiVersion": "configuration.konghq.com/v1",
       "kind": "KongClusterPlugin"
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ClusterSecretStore"
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "ExternalSecret"
+    },
+    {
+      "apiVersion": "external-secrets.io/v1",
+      "kind": "SecretStore"
     },
     {
       "apiVersion": "gateway-operator.konghq.com/v1beta1",
