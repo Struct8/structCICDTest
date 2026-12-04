@@ -30,6 +30,27 @@ resource "aws_iam_policy" "cluster_encryption" {
   }
 }
 
+data "aws_iam_policy_document" "kubernetes_deployment_v1_app_app_st_modlab_doc" {
+  statement {
+    sid       = "AllowBucketLevelActions"
+    effect    = "Allow"
+    actions   = ["s3:GetBucketLocation", "s3:ListBucket"]
+    resources = [aws_s3_bucket.this.arn]
+  }
+  statement {
+    sid       = "AllowObjectCRUD"
+    effect    = "Allow"
+    actions   = ["s3:DeleteObject", "s3:GetObject", "s3:PutObject"]
+    resources = ["${aws_s3_bucket.this.arn}/*"]
+  }
+}
+
+resource "aws_iam_policy" "kubernetes_deployment_v1_app_app_st_modlab" {
+  name        = "kubernetes_deployment_v1_app_app_st_modlab"
+  description = "Access Policy for app"
+  policy      = data.aws_iam_policy_document.kubernetes_deployment_v1_app_app_st_modlab_doc.json
+}
+
 resource "aws_iam_policy" "this" {
   name        = "External_Secrets"
   description = "Provides permissions to for External Secrets to retrieve secrets from AWS SSM and AWS Secrets Manager"
@@ -139,6 +160,11 @@ resource "aws_iam_role_policy_attachment" "app_s3_to_app_irsa_this_attach" {
 resource "aws_iam_role_policy_attachment" "cluster_encryption_to_eks_this_attach" {
   policy_arn = aws_iam_policy.cluster_encryption.arn
   role       = aws_iam_role.eks_this.name
+}
+
+resource "aws_iam_role_policy_attachment" "kubernetes_deployment_v1_app_app_st_modlab_attach" {
+  policy_arn = aws_iam_policy.kubernetes_deployment_v1_app_app_st_modlab.arn
+  role       = aws_iam_role.app_irsa_this.name
 }
 
 resource "aws_iam_role_policy_attachment" "this_to_external_secrets_irsa_this_attach" {
