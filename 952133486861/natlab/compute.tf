@@ -35,7 +35,10 @@ resource "aws_instance" "app_instance_this" {
     volume_size = 8
     volume_type = "gp3"
     tags = {
-      Name = "natlab-dev-app"
+      Environment = "dev"
+      ManagedBy   = "terraform"
+      Project     = "natlab"
+      Name        = "natlab-dev-app"
     }
   }
   tags = {
