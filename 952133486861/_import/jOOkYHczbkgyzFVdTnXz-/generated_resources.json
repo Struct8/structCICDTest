@@ -1,0 +1,5192 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.5.7",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_autoscaling_group.boundary-lab-asg",
+          "mode": "managed",
+          "type": "aws_autoscaling_group",
+          "name": "boundary-lab-asg",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:autoscaling:us-east-1:952133486861:autoScalingGroup:c0975115-303c-4f59-811b-7623c5621da2:autoScalingGroupName/boundary-lab-asg",
+            "availability_zone_distribution": [
+              {
+                "capacity_distribution_strategy": "balanced-best-effort"
+              }
+            ],
+            "availability_zones": [
+              "us-east-1a"
+            ],
+            "capacity_rebalance": false,
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "default",
+                "capacity_reservation_target": []
+              }
+            ],
+            "context": "",
+            "default_cooldown": 300,
+            "default_instance_warmup": 300,
+            "desired_capacity": 0,
+            "desired_capacity_type": "",
+            "enabled_metrics": [],
+            "force_delete": false,
+            "force_delete_warm_pool": false,
+            "health_check_grace_period": 300,
+            "health_check_type": "EC2",
+            "id": "boundary-lab-asg",
+            "ignore_failed_scaling_activities": false,
+            "initial_lifecycle_hook": [],
+            "instance_lifecycle_policy": [
+              {
+                "retention_triggers": [
+                  {
+                    "terminate_hook_abandon": "terminate"
+                  }
+                ]
+              }
+            ],
+            "instance_maintenance_policy": [],
+            "instance_refresh": [],
+            "launch_configuration": "",
+            "launch_template": [
+              {
+                "id": "lt-084603863e60fb03f",
+                "name": "boundary-lab-lt",
+                "version": "1"
+              }
+            ],
+            "load_balancers": [],
+            "max_instance_lifetime": 0,
+            "max_size": 1,
+            "metrics_granularity": "1Minute",
+            "min_elb_capacity": null,
+            "min_size": 0,
+            "mixed_instances_policy": [],
+            "name": "boundary-lab-asg",
+            "name_prefix": "",
+            "placement_group": "",
+            "predicted_capacity": 0,
+            "protect_from_scale_in": false,
+            "region": "us-east-1",
+            "service_linked_role_arn": "arn:aws:iam::952133486861:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+            "suspended_processes": [],
+            "tag": [
+              {
+                "key": "Name",
+                "propagate_at_launch": true,
+                "value": "boundary-lab-asg"
+              },
+              {
+                "key": "State",
+                "propagate_at_launch": true,
+                "value": "boundary-lab"
+              },
+              {
+                "key": "Struct8Creator",
+                "propagate_at_launch": true,
+                "value": "Contato Struct"
+              }
+            ],
+            "target_group_arns": [],
+            "termination_policies": [],
+            "timeouts": null,
+            "traffic_source": [],
+            "vpc_zone_identifier": [
+              "subnet-08fe1ad79eec852b5"
+            ],
+            "wait_for_capacity_timeout": "10m",
+            "wait_for_elb_capacity": null,
+            "warm_pool": [],
+            "warm_pool_size": 0
+          },
+          "sensitive_values": {
+            "availability_zone_distribution": [
+              {}
+            ],
+            "availability_zones": [
+              false
+            ],
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_target": []
+              }
+            ],
+            "enabled_metrics": [],
+            "initial_lifecycle_hook": [],
+            "instance_lifecycle_policy": [
+              {
+                "retention_triggers": [
+                  {}
+                ]
+              }
+            ],
+            "instance_maintenance_policy": [],
+            "instance_refresh": [],
+            "launch_template": [
+              {}
+            ],
+            "load_balancers": [],
+            "mixed_instances_policy": [],
+            "suspended_processes": [],
+            "tag": [
+              {},
+              {},
+              {}
+            ],
+            "target_group_arns": [],
+            "termination_policies": [],
+            "traffic_source": [],
+            "vpc_zone_identifier": [
+              false
+            ],
+            "warm_pool": []
+          }
+        },
+        {
+          "address": "aws_dynamodb_table.rename-test-three",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "rename-test-three",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:dynamodb:us-east-1:952133486861:table/rename-test-three",
+            "attribute": [
+              {
+                "name": "id",
+                "type": "S"
+              }
+            ],
+            "billing_mode": "PROVISIONED",
+            "deletion_protection_enabled": false,
+            "global_secondary_index": [],
+            "global_table_witness": [],
+            "hash_key": "id",
+            "id": "rename-test-three",
+            "import_table": [],
+            "local_secondary_index": [],
+            "name": "rename-test-three",
+            "on_demand_throughput": [],
+            "point_in_time_recovery": [
+              {
+                "enabled": false,
+                "recovery_period_in_days": 0
+              }
+            ],
+            "range_key": null,
+            "read_capacity": 1,
+            "region": "us-east-1",
+            "replica": [],
+            "restore_backup_arn": null,
+            "restore_date_time": null,
+            "restore_source_name": null,
+            "restore_source_table_arn": null,
+            "restore_to_latest_time": null,
+            "server_side_encryption": [],
+            "stream_arn": "",
+            "stream_enabled": false,
+            "stream_label": "",
+            "stream_view_type": "",
+            "table_class": "STANDARD",
+            "tags": {
+              "Name": "rename-test-three",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "rename-test-three",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "timeouts": null,
+            "ttl": [
+              {
+                "attribute_name": "",
+                "enabled": false
+              }
+            ],
+            "warm_throughput": [],
+            "write_capacity": 1
+          },
+          "sensitive_values": {
+            "attribute": [
+              {}
+            ],
+            "global_secondary_index": [],
+            "global_table_witness": [],
+            "import_table": [],
+            "local_secondary_index": [],
+            "on_demand_throughput": [],
+            "point_in_time_recovery": [
+              {}
+            ],
+            "replica": [],
+            "server_side_encryption": [],
+            "tags": {},
+            "tags_all": {},
+            "ttl": [
+              {}
+            ],
+            "warm_throughput": []
+          }
+        },
+        {
+          "address": "aws_iam_instance_profile.boundary-lab-asg_profile",
+          "mode": "managed",
+          "type": "aws_iam_instance_profile",
+          "name": "boundary-lab-asg_profile",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:instance-profile/boundary-lab-asg_profile",
+            "create_date": "2026-12-11T01:25:33Z",
+            "id": "boundary-lab-asg_profile",
+            "name": "boundary-lab-asg_profile",
+            "name_prefix": "",
+            "path": "/",
+            "role": "boundary-lab-asg_role",
+            "tags": {
+              "Name": "boundary-lab-asg_profile",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-asg_profile",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "unique_id": "AIPA53L4UBEGVOENUQNUR"
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_policy.boundary-lab-fn-limit",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "boundary-lab-fn-limit",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+            "attachment_count": 0,
+            "delay_after_policy_creation_in_ms": null,
+            "description": "",
+            "id": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+            "name": "boundary-lab-fn-limit",
+            "name_prefix": "",
+            "path": "/",
+            "policy": "{\"Statement\":[{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"iam:GetPolicy\",\"iam:GetPolicyVersion\",\"iam:ListPolicyVersions\",\"iam:CreatePolicyVersion\",\"iam:DeletePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"FunctionLimit\"}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPA53L4UBEGSGK42LY7J",
+            "tags": {
+              "Name": "boundary-lab-fn-limit",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-fn-limit",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            }
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_policy.boundary-lab-quarantine",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "boundary-lab-quarantine",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+            "attachment_count": 0,
+            "delay_after_policy_creation_in_ms": null,
+            "description": "",
+            "id": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+            "name": "boundary-lab-quarantine",
+            "name_prefix": "",
+            "path": "/",
+            "policy": "{\"Statement\":[{\"Action\":[\"s3:GetObject\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"InstanceLimit\"}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPA53L4UBEGRXG5AQ76L",
+            "tags": {
+              "Name": "boundary-lab-quarantine",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-quarantine",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            }
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_policy.lambda_function_boundary-lab-response_st_boundary-lab",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+            "attachment_count": 1,
+            "delay_after_policy_creation_in_ms": null,
+            "description": "Access Policy for boundary-lab-response",
+            "id": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+            "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+            "name_prefix": "",
+            "path": "/",
+            "policy": "{\"Statement\":[{\"Action\":[\"iam:ListPolicyVersions\",\"iam:GetPolicyVersion\",\"iam:GetPolicy\",\"iam:DeletePolicyVersion\",\"iam:CreatePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::952133486861:policy/boundary-lab-quarantine\",\"Sid\":\"AllowEditPermissionsBoundary\"}],\"Version\":\"2012-10-17\"}",
+            "policy_id": "ANPA53L4UBEGVLHQ5NNCS",
+            "tags": {},
+            "tags_all": {}
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-asg_role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-asg_role",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:role/boundary-lab-asg_role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-11T01:25:32Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "boundary-lab-asg_role",
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "boundary-lab-asg_role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+            "tags": {
+              "Name": "boundary-lab-asg_role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-asg_role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "unique_id": "AROA53L4UBEGTTUOKKLFP"
+          },
+          "sensitive_values": {
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-response_role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-response_role",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-11T01:25:32Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "boundary-lab-response_role",
+            "inline_policy": [],
+            "managed_policy_arns": [
+              "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab"
+            ],
+            "max_session_duration": 3600,
+            "name": "boundary-lab-response_role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+            "tags": {
+              "Name": "boundary-lab-response_role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-response_role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "unique_id": "AROA53L4UBEGVOP56YMFT"
+          },
+          "sensitive_values": {
+            "inline_policy": [],
+            "managed_policy_arns": [
+              false
+            ],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-role",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:iam::952133486861:role/boundary-lab-role",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-12-11T01:25:32Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "boundary-lab-role",
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "boundary-lab-role",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess",
+            "tags": {
+              "Name": "boundary-lab-role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-role",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "unique_id": "AROA53L4UBEGSYKTQ6W5X"
+          },
+          "sensitive_values": {
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_lambda_function.boundary-lab-response",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "boundary-lab-response",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "accelerator_config": [],
+            "architectures": [
+              "arm64"
+            ],
+            "arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response",
+            "capacity_provider_config": [],
+            "code_sha256": "hvuf4V+bCFo6pDbojHM/HbjQ5GY+fl9irB056Dj4I/M=",
+            "code_signing_config_arn": "",
+            "dead_letter_config": [],
+            "description": "",
+            "durable_config": [],
+            "environment": [
+              {
+                "variables": {
+                  "ACCOUNT": "952133486861",
+                  "AWS_IAM_PERMISSIONS_BOUNDARY_NAME_0": "boundary-lab-quarantine",
+                  "NAME": "boundary-lab-response",
+                  "REGION": "us-east-1"
+                }
+              }
+            ],
+            "ephemeral_storage": [
+              {
+                "size": 512
+              }
+            ],
+            "file_system_config": [],
+            "filename": null,
+            "function_name": "boundary-lab-response",
+            "handler": "index.handler",
+            "id": "boundary-lab-response",
+            "image_config": [],
+            "image_uri": "",
+            "invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/invocations",
+            "kms_key_arn": "",
+            "last_modified": "2026-12-11T01:25:42.284+0000",
+            "layers": [],
+            "logging_config": [
+              {
+                "application_log_level": "",
+                "log_format": "Text",
+                "log_group": "/aws/lambda/boundary-lab-response",
+                "system_log_level": ""
+              }
+            ],
+            "memory_size": 128,
+            "package_type": "Zip",
+            "publish": null,
+            "publish_to": null,
+            "qualified_arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST",
+            "qualified_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST/invocations",
+            "region": "us-east-1",
+            "replace_security_groups_on_destroy": null,
+            "replacement_security_group_ids": null,
+            "reserved_concurrent_executions": -1,
+            "response_streaming_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/response-streaming-invocations",
+            "role": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+            "runtime": "nodejs22.x",
+            "s3_bucket": null,
+            "s3_key": null,
+            "s3_object_version": null,
+            "signing_job_arn": "",
+            "signing_profile_version_arn": "",
+            "skip_destroy": false,
+            "snap_start": [],
+            "source_code_hash": "",
+            "source_code_size": 1231,
+            "source_kms_key_arn": "",
+            "tags": {
+              "Name": "boundary-lab-response",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-response",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tenancy_config": [],
+            "timeout": 10,
+            "timeouts": null,
+            "tracing_config": [
+              {
+                "mode": "PassThrough"
+              }
+            ],
+            "use_resource_timeout_for_propagation": null,
+            "version": "$LATEST",
+            "vpc_config": []
+          },
+          "sensitive_values": {
+            "accelerator_config": [],
+            "architectures": [
+              false
+            ],
+            "capacity_provider_config": [],
+            "dead_letter_config": [],
+            "durable_config": [],
+            "environment": [
+              {
+                "variables": {}
+              }
+            ],
+            "ephemeral_storage": [
+              {}
+            ],
+            "file_system_config": [],
+            "image_config": [],
+            "layers": [],
+            "logging_config": [
+              {}
+            ],
+            "snap_start": [],
+            "tags": {},
+            "tags_all": {},
+            "tenancy_config": [],
+            "tracing_config": [
+              {}
+            ],
+            "vpc_config": []
+          }
+        },
+        {
+          "address": "aws_lambda_function_recursion_config.boundary-lab-response_recursion_config",
+          "mode": "managed",
+          "type": "aws_lambda_function_recursion_config",
+          "name": "boundary-lab-response_recursion_config",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "function_name": "boundary-lab-response",
+            "recursive_loop": "Terminate",
+            "region": "us-east-1"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_launch_template.boundary-lab-lt",
+          "mode": "managed",
+          "type": "aws_launch_template",
+          "name": "boundary-lab-lt",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:ec2:us-east-1:952133486861:launch-template/lt-084603863e60fb03f",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/xvda",
+                "ebs": [
+                  {
+                    "delete_on_termination": "true",
+                    "encrypted": "true",
+                    "iops": 3000,
+                    "kms_key_id": "",
+                    "snapshot_id": "",
+                    "throughput": 125,
+                    "volume_initialization_rate": 0,
+                    "volume_size": 8,
+                    "volume_type": "gp3"
+                  }
+                ],
+                "no_device": "",
+                "virtual_name": ""
+              }
+            ],
+            "capacity_reservation_specification": [],
+            "cpu_options": [],
+            "credit_specification": [],
+            "default_version": 1,
+            "description": "",
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_optimized": "",
+            "enclave_options": [],
+            "hibernation_options": [],
+            "iam_instance_profile": [
+              {
+                "arn": "",
+                "name": "boundary-lab-asg_profile"
+              }
+            ],
+            "id": "lt-084603863e60fb03f",
+            "image_id": "ami-0307fad821c5f3705",
+            "instance_initiated_shutdown_behavior": "",
+            "instance_market_options": [],
+            "instance_requirements": [],
+            "instance_type": "t3.micro",
+            "kernel_id": "",
+            "key_name": "",
+            "latest_version": 1,
+            "license_specification": [],
+            "maintenance_options": [],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "",
+                "http_put_response_hop_limit": 1,
+                "http_tokens": "required",
+                "instance_metadata_tags": ""
+              }
+            ],
+            "monitoring": [],
+            "name": "boundary-lab-lt",
+            "name_prefix": "",
+            "network_interfaces": [],
+            "network_performance_options": [],
+            "placement": [],
+            "private_dns_name_options": [],
+            "ram_disk_id": "",
+            "region": "us-east-1",
+            "secondary_interfaces": [],
+            "security_group_names": [],
+            "tag_specifications": [
+              {
+                "resource_type": "volume",
+                "tags": {
+                  "Name": "boundary-lab-asg",
+                  "State": "boundary-lab",
+                  "Struct8Creator": "Contato Struct"
+                }
+              }
+            ],
+            "tags": {
+              "Name": "boundary-lab-lt",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-lt",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "update_default_version": null,
+            "user_data": "IyEvYmluL2Jhc2gKCiMgLS0tIEJFR0lOIFNUUlVDVDggVkFSSUFCTEVTIC0tLQpjYXQgPDwgJ0VPRkVOVicgPiAvZXRjL3N0cnVjdDhfZW52Ck5BTUU9ImJvdW5kYXJ5LWxhYi1hc2ciClJFR0lPTj0idXMtZWFzdC0xIgpBQ0NPVU5UPSI5NTIxMzM0ODY4NjEiCkVPRkVOVgpjYXQgL2V0Yy9zdHJ1Y3Q4X2VudiA+PiAvZXRjL2Vudmlyb25tZW50CnNlZCAncy9eL2V4cG9ydCAvJyAvZXRjL3N0cnVjdDhfZW52ID4gL2V0Yy9wcm9maWxlLmQvc3RydWN0OF92YXJzLnNoCmNobW9kICt4IC9ldGMvcHJvZmlsZS5kL3N0cnVjdDhfdmFycy5zaApjaG1vZCA2NDQgL2V0Yy9zdHJ1Y3Q4X2VudgojIC0tLSBFTkQgU1RSVUNUOCBWQVJJQUJMRVMgLS0tCgoK",
+            "vpc_security_group_ids": [
+              "sg-0938bd2f3e21e505c"
+            ]
+          },
+          "sensitive_values": {
+            "block_device_mappings": [
+              {
+                "ebs": [
+                  {}
+                ]
+              }
+            ],
+            "capacity_reservation_specification": [],
+            "cpu_options": [],
+            "credit_specification": [],
+            "enclave_options": [],
+            "hibernation_options": [],
+            "iam_instance_profile": [
+              {}
+            ],
+            "instance_market_options": [],
+            "instance_requirements": [],
+            "license_specification": [],
+            "maintenance_options": [],
+            "metadata_options": [
+              {}
+            ],
+            "monitoring": [],
+            "network_interfaces": [],
+            "network_performance_options": [],
+            "placement": [],
+            "private_dns_name_options": [],
+            "secondary_interfaces": [],
+            "security_group_names": [],
+            "tag_specifications": [
+              {
+                "tags": {}
+              }
+            ],
+            "tags": {},
+            "tags_all": {},
+            "vpc_security_group_ids": [
+              false
+            ]
+          }
+        },
+        {
+          "address": "aws_security_group.autoscaling_group_boundary-lab-asg_group",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "autoscaling_group_boundary-lab-asg_group",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:ec2:us-east-1:952133486861:security-group/sg-0938bd2f3e21e505c",
+            "description": "Managed by Terraform",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0938bd2f3e21e505c",
+            "ingress": [],
+            "name": "autoscaling_group_boundary-lab-asg_group",
+            "name_prefix": "",
+            "owner_id": "952133486861",
+            "region": "us-east-1",
+            "revoke_rules_on_delete": null,
+            "tags": {
+              "Name": "autoscaling_group_boundary-lab-asg_group",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "autoscaling_group_boundary-lab-asg_group",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0ed8c60a37a82a8e0"
+          },
+          "sensitive_values": {
+            "egress": [
+              {
+                "cidr_blocks": [
+                  false
+                ],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "ingress": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_sqs_queue.rename-test-four",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "rename-test-four",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "arn": "arn:aws:sqs:us-east-1:952133486861:rename-test-four",
+            "content_based_deduplication": false,
+            "deduplication_scope": "",
+            "delay_seconds": 0,
+            "fifo_queue": false,
+            "fifo_throughput_limit": "",
+            "id": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+            "kms_data_key_reuse_period_seconds": 300,
+            "kms_master_key_id": "",
+            "max_message_size": 262144,
+            "message_retention_seconds": 345600,
+            "name": "rename-test-four",
+            "name_prefix": "",
+            "policy": "{\"Statement\":[{\"Action\":\"sqs:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":\"arn:aws:sqs:us-east-1:952133486861:rename-test-four\",\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+            "receive_wait_time_seconds": 0,
+            "redrive_allow_policy": "",
+            "redrive_policy": "",
+            "region": "us-east-1",
+            "sqs_managed_sse_enabled": true,
+            "tags": {
+              "Name": "rename-test-four",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "rename-test-four",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "timeouts": null,
+            "url": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+            "visibility_timeout_seconds": 30
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_subnet.boundary-lab-subnet",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "boundary-lab-subnet",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:ec2:us-east-1:952133486861:subnet/subnet-08fe1ad79eec852b5",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-1a",
+            "availability_zone_id": "use1-az4",
+            "cidr_block": "10.77.0.0/26",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-08fe1ad79eec852b5",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "network_firewall_connectivity_type": "",
+            "outpost_arn": "",
+            "owner_id": "952133486861",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "boundary-lab-subnet",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-subnet",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0ed8c60a37a82a8e0"
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_vpc.boundary-lab-vpc",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "boundary-lab-vpc",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "arn": "arn:aws:ec2:us-east-1:952133486861:vpc/vpc-0ed8c60a37a82a8e0",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.77.0.0/24",
+            "default_network_acl_id": "acl-0eec2f189c3006bb8",
+            "default_route_table_id": "rtb-0faa537dcc516c68b",
+            "default_security_group_id": "sg-08106f0641d5d68c0",
+            "dhcp_options_id": "dopt-081d9fc7223db0c95",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0ed8c60a37a82a8e0",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-0faa537dcc516c68b",
+            "network_firewall_association": [],
+            "owner_id": "952133486861",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "boundary-lab-vpc",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            },
+            "tags_all": {
+              "Name": "boundary-lab-vpc",
+              "State": "boundary-lab",
+              "Struct8Creator": "Contato Struct"
+            }
+          },
+          "sensitive_values": {
+            "network_firewall_association": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_autoscaling_group.boundary-lab-asg",
+      "mode": "managed",
+      "type": "aws_autoscaling_group",
+      "name": "boundary-lab-asg",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:autoscaling:us-east-1:952133486861:autoScalingGroup:c0975115-303c-4f59-811b-7623c5621da2:autoScalingGroupName/boundary-lab-asg",
+          "availability_zone_distribution": [
+            {
+              "capacity_distribution_strategy": "balanced-best-effort"
+            }
+          ],
+          "availability_zones": [
+            "us-east-1a"
+          ],
+          "capacity_rebalance": false,
+          "capacity_reservation_specification": [
+            {
+              "capacity_reservation_preference": "default",
+              "capacity_reservation_target": []
+            }
+          ],
+          "context": "",
+          "default_cooldown": 300,
+          "default_instance_warmup": 300,
+          "desired_capacity": 0,
+          "desired_capacity_type": "",
+          "enabled_metrics": [],
+          "force_delete": null,
+          "force_delete_warm_pool": null,
+          "health_check_grace_period": 300,
+          "health_check_type": "EC2",
+          "id": "boundary-lab-asg",
+          "ignore_failed_scaling_activities": null,
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": [
+            {
+              "retention_triggers": [
+                {
+                  "terminate_hook_abandon": "terminate"
+                }
+              ]
+            }
+          ],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_configuration": "",
+          "launch_template": [
+            {
+              "id": "lt-084603863e60fb03f",
+              "name": "boundary-lab-lt",
+              "version": "1"
+            }
+          ],
+          "load_balancers": [],
+          "max_instance_lifetime": 0,
+          "max_size": 1,
+          "metrics_granularity": "1Minute",
+          "min_elb_capacity": null,
+          "min_size": 0,
+          "mixed_instances_policy": [],
+          "name": "boundary-lab-asg",
+          "name_prefix": "",
+          "placement_group": "",
+          "predicted_capacity": 0,
+          "protect_from_scale_in": false,
+          "region": "us-east-1",
+          "service_linked_role_arn": "arn:aws:iam::952133486861:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+          "suspended_processes": [],
+          "tag": [
+            {
+              "key": "Name",
+              "propagate_at_launch": true,
+              "value": "boundary-lab-asg"
+            },
+            {
+              "key": "State",
+              "propagate_at_launch": true,
+              "value": "boundary-lab"
+            },
+            {
+              "key": "Struct8Creator",
+              "propagate_at_launch": true,
+              "value": "Contato Struct"
+            }
+          ],
+          "target_group_arns": [],
+          "termination_policies": [],
+          "timeouts": null,
+          "traffic_source": [],
+          "vpc_zone_identifier": [
+            "subnet-08fe1ad79eec852b5"
+          ],
+          "wait_for_capacity_timeout": null,
+          "wait_for_elb_capacity": null,
+          "warm_pool": [],
+          "warm_pool_size": 0
+        },
+        "after": {
+          "arn": "arn:aws:autoscaling:us-east-1:952133486861:autoScalingGroup:c0975115-303c-4f59-811b-7623c5621da2:autoScalingGroupName/boundary-lab-asg",
+          "availability_zone_distribution": [
+            {
+              "capacity_distribution_strategy": "balanced-best-effort"
+            }
+          ],
+          "availability_zones": [
+            "us-east-1a"
+          ],
+          "capacity_rebalance": false,
+          "capacity_reservation_specification": [
+            {
+              "capacity_reservation_preference": "default",
+              "capacity_reservation_target": []
+            }
+          ],
+          "context": "",
+          "default_cooldown": 300,
+          "default_instance_warmup": 300,
+          "desired_capacity": 0,
+          "desired_capacity_type": "",
+          "enabled_metrics": [],
+          "force_delete": false,
+          "force_delete_warm_pool": false,
+          "health_check_grace_period": 300,
+          "health_check_type": "EC2",
+          "id": "boundary-lab-asg",
+          "ignore_failed_scaling_activities": false,
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": [
+            {
+              "retention_triggers": [
+                {
+                  "terminate_hook_abandon": "terminate"
+                }
+              ]
+            }
+          ],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_configuration": "",
+          "launch_template": [
+            {
+              "id": "lt-084603863e60fb03f",
+              "name": "boundary-lab-lt",
+              "version": "1"
+            }
+          ],
+          "load_balancers": [],
+          "max_instance_lifetime": 0,
+          "max_size": 1,
+          "metrics_granularity": "1Minute",
+          "min_elb_capacity": null,
+          "min_size": 0,
+          "mixed_instances_policy": [],
+          "name": "boundary-lab-asg",
+          "name_prefix": "",
+          "placement_group": "",
+          "predicted_capacity": 0,
+          "protect_from_scale_in": false,
+          "region": "us-east-1",
+          "service_linked_role_arn": "arn:aws:iam::952133486861:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+          "suspended_processes": [],
+          "tag": [
+            {
+              "key": "Name",
+              "propagate_at_launch": true,
+              "value": "boundary-lab-asg"
+            },
+            {
+              "key": "State",
+              "propagate_at_launch": true,
+              "value": "boundary-lab"
+            },
+            {
+              "key": "Struct8Creator",
+              "propagate_at_launch": true,
+              "value": "Contato Struct"
+            }
+          ],
+          "target_group_arns": [],
+          "termination_policies": [],
+          "timeouts": null,
+          "traffic_source": [],
+          "vpc_zone_identifier": [
+            "subnet-08fe1ad79eec852b5"
+          ],
+          "wait_for_capacity_timeout": "10m",
+          "wait_for_elb_capacity": null,
+          "warm_pool": [],
+          "warm_pool_size": 0
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "availability_zone_distribution": [
+            {}
+          ],
+          "availability_zones": [
+            false
+          ],
+          "capacity_reservation_specification": [
+            {
+              "capacity_reservation_target": []
+            }
+          ],
+          "enabled_metrics": [],
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": [
+            {
+              "retention_triggers": [
+                {}
+              ]
+            }
+          ],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_template": [
+            {}
+          ],
+          "load_balancers": [],
+          "mixed_instances_policy": [],
+          "suspended_processes": [],
+          "tag": [
+            {},
+            {},
+            {}
+          ],
+          "target_group_arns": [],
+          "termination_policies": [],
+          "traffic_source": [],
+          "vpc_zone_identifier": [
+            false
+          ],
+          "warm_pool": []
+        },
+        "after_sensitive": {
+          "availability_zone_distribution": [
+            {}
+          ],
+          "availability_zones": [
+            false
+          ],
+          "capacity_reservation_specification": [
+            {
+              "capacity_reservation_target": []
+            }
+          ],
+          "enabled_metrics": [],
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": [
+            {
+              "retention_triggers": [
+                {}
+              ]
+            }
+          ],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_template": [
+            {}
+          ],
+          "load_balancers": [],
+          "mixed_instances_policy": [],
+          "suspended_processes": [],
+          "tag": [
+            {},
+            {},
+            {}
+          ],
+          "target_group_arns": [],
+          "termination_policies": [],
+          "traffic_source": [],
+          "vpc_zone_identifier": [
+            false
+          ],
+          "warm_pool": []
+        },
+        "importing": {
+          "id": "boundary-lab-asg"
+        }
+      }
+    },
+    {
+      "address": "aws_dynamodb_table.rename-test-three",
+      "mode": "managed",
+      "type": "aws_dynamodb_table",
+      "name": "rename-test-three",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:dynamodb:us-east-1:952133486861:table/rename-test-three",
+          "attribute": [
+            {
+              "name": "id",
+              "type": "S"
+            }
+          ],
+          "billing_mode": "PROVISIONED",
+          "deletion_protection_enabled": false,
+          "global_secondary_index": [],
+          "global_table_witness": [],
+          "hash_key": "id",
+          "id": "rename-test-three",
+          "import_table": [],
+          "local_secondary_index": [],
+          "name": "rename-test-three",
+          "on_demand_throughput": [],
+          "point_in_time_recovery": [
+            {
+              "enabled": false,
+              "recovery_period_in_days": 0
+            }
+          ],
+          "range_key": null,
+          "read_capacity": 1,
+          "region": "us-east-1",
+          "replica": [],
+          "restore_backup_arn": null,
+          "restore_date_time": null,
+          "restore_source_name": null,
+          "restore_source_table_arn": null,
+          "restore_to_latest_time": null,
+          "server_side_encryption": [],
+          "stream_arn": "",
+          "stream_enabled": false,
+          "stream_label": "",
+          "stream_view_type": "",
+          "table_class": "STANDARD",
+          "tags": {
+            "Name": "rename-test-three",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "rename-test-three",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "ttl": [
+            {
+              "attribute_name": "",
+              "enabled": false
+            }
+          ],
+          "warm_throughput": [],
+          "write_capacity": 1
+        },
+        "after": {
+          "arn": "arn:aws:dynamodb:us-east-1:952133486861:table/rename-test-three",
+          "attribute": [
+            {
+              "name": "id",
+              "type": "S"
+            }
+          ],
+          "billing_mode": "PROVISIONED",
+          "deletion_protection_enabled": false,
+          "global_secondary_index": [],
+          "global_table_witness": [],
+          "hash_key": "id",
+          "id": "rename-test-three",
+          "import_table": [],
+          "local_secondary_index": [],
+          "name": "rename-test-three",
+          "on_demand_throughput": [],
+          "point_in_time_recovery": [
+            {
+              "enabled": false,
+              "recovery_period_in_days": 0
+            }
+          ],
+          "range_key": null,
+          "read_capacity": 1,
+          "region": "us-east-1",
+          "replica": [],
+          "restore_backup_arn": null,
+          "restore_date_time": null,
+          "restore_source_name": null,
+          "restore_source_table_arn": null,
+          "restore_to_latest_time": null,
+          "server_side_encryption": [],
+          "stream_arn": "",
+          "stream_enabled": false,
+          "stream_label": "",
+          "stream_view_type": "",
+          "table_class": "STANDARD",
+          "tags": {
+            "Name": "rename-test-three",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "rename-test-three",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "ttl": [
+            {
+              "attribute_name": "",
+              "enabled": false
+            }
+          ],
+          "warm_throughput": [],
+          "write_capacity": 1
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "attribute": [
+            {}
+          ],
+          "global_secondary_index": [],
+          "global_table_witness": [],
+          "import_table": [],
+          "local_secondary_index": [],
+          "on_demand_throughput": [],
+          "point_in_time_recovery": [
+            {}
+          ],
+          "replica": [],
+          "server_side_encryption": [],
+          "tags": {},
+          "tags_all": {},
+          "ttl": [
+            {}
+          ],
+          "warm_throughput": []
+        },
+        "after_sensitive": {
+          "attribute": [
+            {}
+          ],
+          "global_secondary_index": [],
+          "global_table_witness": [],
+          "import_table": [],
+          "local_secondary_index": [],
+          "on_demand_throughput": [],
+          "point_in_time_recovery": [
+            {}
+          ],
+          "replica": [],
+          "server_side_encryption": [],
+          "tags": {},
+          "tags_all": {},
+          "ttl": [
+            {}
+          ],
+          "warm_throughput": []
+        },
+        "importing": {
+          "id": "rename-test-three"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_instance_profile.boundary-lab-asg_profile",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "boundary-lab-asg_profile",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:instance-profile/boundary-lab-asg_profile",
+          "create_date": "2026-12-11T01:25:33Z",
+          "id": "boundary-lab-asg_profile",
+          "name": "boundary-lab-asg_profile",
+          "name_prefix": "",
+          "path": "/",
+          "role": "boundary-lab-asg_role",
+          "tags": {
+            "Name": "boundary-lab-asg_profile",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-asg_profile",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AIPA53L4UBEGVOENUQNUR"
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:instance-profile/boundary-lab-asg_profile",
+          "create_date": "2026-12-11T01:25:33Z",
+          "id": "boundary-lab-asg_profile",
+          "name": "boundary-lab-asg_profile",
+          "name_prefix": "",
+          "path": "/",
+          "role": "boundary-lab-asg_role",
+          "tags": {
+            "Name": "boundary-lab-asg_profile",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-asg_profile",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AIPA53L4UBEGVOENUQNUR"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "boundary-lab-asg_profile"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.boundary-lab-fn-limit",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "boundary-lab-fn-limit",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "attachment_count": 0,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "",
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "name": "boundary-lab-fn-limit",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"iam:GetPolicy\",\"iam:GetPolicyVersion\",\"iam:ListPolicyVersions\",\"iam:CreatePolicyVersion\",\"iam:DeletePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"FunctionLimit\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGSGK42LY7J",
+          "tags": {
+            "Name": "boundary-lab-fn-limit",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-fn-limit",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "attachment_count": 0,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "",
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "name": "boundary-lab-fn-limit",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"iam:GetPolicy\",\"iam:GetPolicyVersion\",\"iam:ListPolicyVersions\",\"iam:CreatePolicyVersion\",\"iam:DeletePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"FunctionLimit\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGSGK42LY7J",
+          "tags": {
+            "Name": "boundary-lab-fn-limit",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-fn-limit",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.boundary-lab-quarantine",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "boundary-lab-quarantine",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "attachment_count": 0,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "",
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "name": "boundary-lab-quarantine",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"s3:GetObject\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"InstanceLimit\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGRXG5AQ76L",
+          "tags": {
+            "Name": "boundary-lab-quarantine",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-quarantine",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "attachment_count": 0,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "",
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "name": "boundary-lab-quarantine",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"s3:GetObject\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"InstanceLimit\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGRXG5AQ76L",
+          "tags": {
+            "Name": "boundary-lab-quarantine",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-quarantine",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.lambda_function_boundary-lab-response_st_boundary-lab",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+          "attachment_count": 1,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "Access Policy for boundary-lab-response",
+          "id": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+          "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"iam:ListPolicyVersions\",\"iam:GetPolicyVersion\",\"iam:GetPolicy\",\"iam:DeletePolicyVersion\",\"iam:CreatePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::952133486861:policy/boundary-lab-quarantine\",\"Sid\":\"AllowEditPermissionsBoundary\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGVLHQ5NNCS",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+          "attachment_count": 1,
+          "delay_after_policy_creation_in_ms": null,
+          "description": "Access Policy for boundary-lab-response",
+          "id": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+          "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Statement\":[{\"Action\":[\"iam:ListPolicyVersions\",\"iam:GetPolicyVersion\",\"iam:GetPolicy\",\"iam:DeletePolicyVersion\",\"iam:CreatePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::952133486861:policy/boundary-lab-quarantine\",\"Sid\":\"AllowEditPermissionsBoundary\"}],\"Version\":\"2012-10-17\"}",
+          "policy_id": "ANPA53L4UBEGVLHQ5NNCS",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.boundary-lab-asg_role",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "boundary-lab-asg_role",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-asg_role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-asg_role",
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-asg_role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "tags": {
+            "Name": "boundary-lab-asg_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-asg_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGTTUOKKLFP"
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-asg_role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-asg_role",
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-asg_role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+          "tags": {
+            "Name": "boundary-lab-asg_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-asg_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGTTUOKKLFP"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "boundary-lab-asg_role"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.boundary-lab-response_role",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "boundary-lab-response_role",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-response_role",
+          "inline_policy": [],
+          "managed_policy_arns": [
+            "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab"
+          ],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-response_role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "tags": {
+            "Name": "boundary-lab-response_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-response_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGVOP56YMFT"
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-response_role",
+          "inline_policy": [],
+          "managed_policy_arns": [
+            "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab"
+          ],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-response_role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+          "tags": {
+            "Name": "boundary-lab-response_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-response_role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGVOP56YMFT"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [
+            false
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [
+            false
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "boundary-lab-response_role"
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.boundary-lab-role",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "boundary-lab-role",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-role",
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess",
+          "tags": {
+            "Name": "boundary-lab-role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGSYKTQ6W5X"
+        },
+        "after": {
+          "arn": "arn:aws:iam::952133486861:role/boundary-lab-role",
+          "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+          "create_date": "2026-12-11T01:25:32Z",
+          "description": "",
+          "force_detach_policies": false,
+          "id": "boundary-lab-role",
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "max_session_duration": 3600,
+          "name": "boundary-lab-role",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess",
+          "tags": {
+            "Name": "boundary-lab-role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-role",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "unique_id": "AROA53L4UBEGSYKTQ6W5X"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "boundary-lab-role"
+        }
+      }
+    },
+    {
+      "address": "aws_lambda_function.boundary-lab-response",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "boundary-lab-response",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "accelerator_config": [],
+          "architectures": [
+            "arm64"
+          ],
+          "arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response",
+          "capacity_provider_config": [],
+          "code_sha256": "hvuf4V+bCFo6pDbojHM/HbjQ5GY+fl9irB056Dj4I/M=",
+          "code_signing_config_arn": "",
+          "dead_letter_config": [],
+          "description": "",
+          "durable_config": [],
+          "environment": [
+            {
+              "variables": {
+                "ACCOUNT": "952133486861",
+                "AWS_IAM_PERMISSIONS_BOUNDARY_NAME_0": "boundary-lab-quarantine",
+                "NAME": "boundary-lab-response",
+                "REGION": "us-east-1"
+              }
+            }
+          ],
+          "ephemeral_storage": [
+            {
+              "size": 512
+            }
+          ],
+          "file_system_config": [],
+          "filename": null,
+          "function_name": "boundary-lab-response",
+          "handler": "index.handler",
+          "id": "boundary-lab-response",
+          "image_config": [],
+          "image_uri": "",
+          "invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/invocations",
+          "kms_key_arn": "",
+          "last_modified": "2026-12-11T01:25:42.284+0000",
+          "layers": [],
+          "logging_config": [
+            {
+              "application_log_level": "",
+              "log_format": "Text",
+              "log_group": "/aws/lambda/boundary-lab-response",
+              "system_log_level": ""
+            }
+          ],
+          "memory_size": 128,
+          "package_type": "Zip",
+          "publish": null,
+          "publish_to": null,
+          "qualified_arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST",
+          "qualified_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST/invocations",
+          "region": "us-east-1",
+          "replace_security_groups_on_destroy": null,
+          "replacement_security_group_ids": null,
+          "reserved_concurrent_executions": -1,
+          "response_streaming_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/response-streaming-invocations",
+          "role": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+          "runtime": "nodejs22.x",
+          "s3_bucket": null,
+          "s3_key": null,
+          "s3_object_version": null,
+          "signing_job_arn": "",
+          "signing_profile_version_arn": "",
+          "skip_destroy": false,
+          "snap_start": [],
+          "source_code_hash": "",
+          "source_code_size": 1231,
+          "source_kms_key_arn": "",
+          "tags": {
+            "Name": "boundary-lab-response",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-response",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tenancy_config": [],
+          "timeout": 10,
+          "timeouts": null,
+          "tracing_config": [
+            {
+              "mode": "PassThrough"
+            }
+          ],
+          "use_resource_timeout_for_propagation": null,
+          "version": "$LATEST",
+          "vpc_config": []
+        },
+        "after": {
+          "accelerator_config": [],
+          "architectures": [
+            "arm64"
+          ],
+          "arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response",
+          "capacity_provider_config": [],
+          "code_sha256": "hvuf4V+bCFo6pDbojHM/HbjQ5GY+fl9irB056Dj4I/M=",
+          "code_signing_config_arn": "",
+          "dead_letter_config": [],
+          "description": "",
+          "durable_config": [],
+          "environment": [
+            {
+              "variables": {
+                "ACCOUNT": "952133486861",
+                "AWS_IAM_PERMISSIONS_BOUNDARY_NAME_0": "boundary-lab-quarantine",
+                "NAME": "boundary-lab-response",
+                "REGION": "us-east-1"
+              }
+            }
+          ],
+          "ephemeral_storage": [
+            {
+              "size": 512
+            }
+          ],
+          "file_system_config": [],
+          "filename": null,
+          "function_name": "boundary-lab-response",
+          "handler": "index.handler",
+          "id": "boundary-lab-response",
+          "image_config": [],
+          "image_uri": "",
+          "invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/invocations",
+          "kms_key_arn": "",
+          "last_modified": "2026-12-11T01:25:42.284+0000",
+          "layers": [],
+          "logging_config": [
+            {
+              "application_log_level": "",
+              "log_format": "Text",
+              "log_group": "/aws/lambda/boundary-lab-response",
+              "system_log_level": ""
+            }
+          ],
+          "memory_size": 128,
+          "package_type": "Zip",
+          "publish": null,
+          "publish_to": null,
+          "qualified_arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST",
+          "qualified_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST/invocations",
+          "region": "us-east-1",
+          "replace_security_groups_on_destroy": null,
+          "replacement_security_group_ids": null,
+          "reserved_concurrent_executions": -1,
+          "response_streaming_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/response-streaming-invocations",
+          "role": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+          "runtime": "nodejs22.x",
+          "s3_bucket": null,
+          "s3_key": null,
+          "s3_object_version": null,
+          "signing_job_arn": "",
+          "signing_profile_version_arn": "",
+          "skip_destroy": false,
+          "snap_start": [],
+          "source_code_hash": "",
+          "source_code_size": 1231,
+          "source_kms_key_arn": "",
+          "tags": {
+            "Name": "boundary-lab-response",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-response",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tenancy_config": [],
+          "timeout": 10,
+          "timeouts": null,
+          "tracing_config": [
+            {
+              "mode": "PassThrough"
+            }
+          ],
+          "use_resource_timeout_for_propagation": null,
+          "version": "$LATEST",
+          "vpc_config": []
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "accelerator_config": [],
+          "architectures": [
+            false
+          ],
+          "capacity_provider_config": [],
+          "dead_letter_config": [],
+          "durable_config": [],
+          "environment": [
+            {
+              "variables": {}
+            }
+          ],
+          "ephemeral_storage": [
+            {}
+          ],
+          "file_system_config": [],
+          "image_config": [],
+          "layers": [],
+          "logging_config": [
+            {}
+          ],
+          "snap_start": [],
+          "tags": {},
+          "tags_all": {},
+          "tenancy_config": [],
+          "tracing_config": [
+            {}
+          ],
+          "vpc_config": []
+        },
+        "after_sensitive": {
+          "accelerator_config": [],
+          "architectures": [
+            false
+          ],
+          "capacity_provider_config": [],
+          "dead_letter_config": [],
+          "durable_config": [],
+          "environment": [
+            {
+              "variables": {}
+            }
+          ],
+          "ephemeral_storage": [
+            {}
+          ],
+          "file_system_config": [],
+          "image_config": [],
+          "layers": [],
+          "logging_config": [
+            {}
+          ],
+          "snap_start": [],
+          "tags": {},
+          "tags_all": {},
+          "tenancy_config": [],
+          "tracing_config": [
+            {}
+          ],
+          "vpc_config": []
+        },
+        "importing": {
+          "id": "boundary-lab-response"
+        }
+      }
+    },
+    {
+      "address": "aws_lambda_function_recursion_config.boundary-lab-response_recursion_config",
+      "mode": "managed",
+      "type": "aws_lambda_function_recursion_config",
+      "name": "boundary-lab-response_recursion_config",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "function_name": "boundary-lab-response",
+          "recursive_loop": "Terminate",
+          "region": "us-east-1"
+        },
+        "after": {
+          "function_name": "boundary-lab-response",
+          "recursive_loop": "Terminate",
+          "region": "us-east-1"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "importing": {
+          "id": "boundary-lab-response"
+        }
+      }
+    },
+    {
+      "address": "aws_launch_template.boundary-lab-lt",
+      "mode": "managed",
+      "type": "aws_launch_template",
+      "name": "boundary-lab-lt",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:launch-template/lt-084603863e60fb03f",
+          "block_device_mappings": [
+            {
+              "device_name": "/dev/xvda",
+              "ebs": [
+                {
+                  "delete_on_termination": "true",
+                  "encrypted": "true",
+                  "iops": 3000,
+                  "kms_key_id": "",
+                  "snapshot_id": "",
+                  "throughput": 125,
+                  "volume_initialization_rate": 0,
+                  "volume_size": 8,
+                  "volume_type": "gp3"
+                }
+              ],
+              "no_device": "",
+              "virtual_name": ""
+            }
+          ],
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "default_version": 1,
+          "description": "",
+          "disable_api_stop": false,
+          "disable_api_termination": false,
+          "ebs_optimized": "",
+          "enclave_options": [],
+          "hibernation_options": [],
+          "iam_instance_profile": [
+            {
+              "arn": "",
+              "name": "boundary-lab-asg_profile"
+            }
+          ],
+          "id": "lt-084603863e60fb03f",
+          "image_id": "ami-0307fad821c5f3705",
+          "instance_initiated_shutdown_behavior": "",
+          "instance_market_options": [],
+          "instance_requirements": [],
+          "instance_type": "t3.micro",
+          "kernel_id": "",
+          "key_name": "",
+          "latest_version": 1,
+          "license_specification": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "",
+              "http_put_response_hop_limit": 1,
+              "http_tokens": "required",
+              "instance_metadata_tags": ""
+            }
+          ],
+          "monitoring": [],
+          "name": "boundary-lab-lt",
+          "name_prefix": "",
+          "network_interfaces": [],
+          "network_performance_options": [],
+          "placement": [],
+          "private_dns_name_options": [],
+          "ram_disk_id": "",
+          "region": "us-east-1",
+          "secondary_interfaces": [],
+          "security_group_names": [],
+          "tag_specifications": [
+            {
+              "resource_type": "volume",
+              "tags": {
+                "Name": "boundary-lab-asg",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          ],
+          "tags": {
+            "Name": "boundary-lab-lt",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-lt",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "update_default_version": null,
+          "user_data": "IyEvYmluL2Jhc2gKCiMgLS0tIEJFR0lOIFNUUlVDVDggVkFSSUFCTEVTIC0tLQpjYXQgPDwgJ0VPRkVOVicgPiAvZXRjL3N0cnVjdDhfZW52Ck5BTUU9ImJvdW5kYXJ5LWxhYi1hc2ciClJFR0lPTj0idXMtZWFzdC0xIgpBQ0NPVU5UPSI5NTIxMzM0ODY4NjEiCkVPRkVOVgpjYXQgL2V0Yy9zdHJ1Y3Q4X2VudiA+PiAvZXRjL2Vudmlyb25tZW50CnNlZCAncy9eL2V4cG9ydCAvJyAvZXRjL3N0cnVjdDhfZW52ID4gL2V0Yy9wcm9maWxlLmQvc3RydWN0OF92YXJzLnNoCmNobW9kICt4IC9ldGMvcHJvZmlsZS5kL3N0cnVjdDhfdmFycy5zaApjaG1vZCA2NDQgL2V0Yy9zdHJ1Y3Q4X2VudgojIC0tLSBFTkQgU1RSVUNUOCBWQVJJQUJMRVMgLS0tCgoK",
+          "vpc_security_group_ids": [
+            "sg-0938bd2f3e21e505c"
+          ]
+        },
+        "after": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:launch-template/lt-084603863e60fb03f",
+          "block_device_mappings": [
+            {
+              "device_name": "/dev/xvda",
+              "ebs": [
+                {
+                  "delete_on_termination": "true",
+                  "encrypted": "true",
+                  "iops": 3000,
+                  "kms_key_id": "",
+                  "snapshot_id": "",
+                  "throughput": 125,
+                  "volume_initialization_rate": 0,
+                  "volume_size": 8,
+                  "volume_type": "gp3"
+                }
+              ],
+              "no_device": "",
+              "virtual_name": ""
+            }
+          ],
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "default_version": 1,
+          "description": "",
+          "disable_api_stop": false,
+          "disable_api_termination": false,
+          "ebs_optimized": "",
+          "enclave_options": [],
+          "hibernation_options": [],
+          "iam_instance_profile": [
+            {
+              "arn": "",
+              "name": "boundary-lab-asg_profile"
+            }
+          ],
+          "id": "lt-084603863e60fb03f",
+          "image_id": "ami-0307fad821c5f3705",
+          "instance_initiated_shutdown_behavior": "",
+          "instance_market_options": [],
+          "instance_requirements": [],
+          "instance_type": "t3.micro",
+          "kernel_id": "",
+          "key_name": "",
+          "latest_version": 1,
+          "license_specification": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_protocol_ipv6": "",
+              "http_put_response_hop_limit": 1,
+              "http_tokens": "required",
+              "instance_metadata_tags": ""
+            }
+          ],
+          "monitoring": [],
+          "name": "boundary-lab-lt",
+          "name_prefix": "",
+          "network_interfaces": [],
+          "network_performance_options": [],
+          "placement": [],
+          "private_dns_name_options": [],
+          "ram_disk_id": "",
+          "region": "us-east-1",
+          "secondary_interfaces": [],
+          "security_group_names": [],
+          "tag_specifications": [
+            {
+              "resource_type": "volume",
+              "tags": {
+                "Name": "boundary-lab-asg",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          ],
+          "tags": {
+            "Name": "boundary-lab-lt",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-lt",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "update_default_version": null,
+          "user_data": "IyEvYmluL2Jhc2gKCiMgLS0tIEJFR0lOIFNUUlVDVDggVkFSSUFCTEVTIC0tLQpjYXQgPDwgJ0VPRkVOVicgPiAvZXRjL3N0cnVjdDhfZW52Ck5BTUU9ImJvdW5kYXJ5LWxhYi1hc2ciClJFR0lPTj0idXMtZWFzdC0xIgpBQ0NPVU5UPSI5NTIxMzM0ODY4NjEiCkVPRkVOVgpjYXQgL2V0Yy9zdHJ1Y3Q4X2VudiA+PiAvZXRjL2Vudmlyb25tZW50CnNlZCAncy9eL2V4cG9ydCAvJyAvZXRjL3N0cnVjdDhfZW52ID4gL2V0Yy9wcm9maWxlLmQvc3RydWN0OF92YXJzLnNoCmNobW9kICt4IC9ldGMvcHJvZmlsZS5kL3N0cnVjdDhfdmFycy5zaApjaG1vZCA2NDQgL2V0Yy9zdHJ1Y3Q4X2VudgojIC0tLSBFTkQgU1RSVUNUOCBWQVJJQUJMRVMgLS0tCgoK",
+          "vpc_security_group_ids": [
+            "sg-0938bd2f3e21e505c"
+          ]
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "block_device_mappings": [
+            {
+              "ebs": [
+                {}
+              ]
+            }
+          ],
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "enclave_options": [],
+          "hibernation_options": [],
+          "iam_instance_profile": [
+            {}
+          ],
+          "instance_market_options": [],
+          "instance_requirements": [],
+          "license_specification": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "monitoring": [],
+          "network_interfaces": [],
+          "network_performance_options": [],
+          "placement": [],
+          "private_dns_name_options": [],
+          "secondary_interfaces": [],
+          "security_group_names": [],
+          "tag_specifications": [
+            {
+              "tags": {}
+            }
+          ],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "after_sensitive": {
+          "block_device_mappings": [
+            {
+              "ebs": [
+                {}
+              ]
+            }
+          ],
+          "capacity_reservation_specification": [],
+          "cpu_options": [],
+          "credit_specification": [],
+          "enclave_options": [],
+          "hibernation_options": [],
+          "iam_instance_profile": [
+            {}
+          ],
+          "instance_market_options": [],
+          "instance_requirements": [],
+          "license_specification": [],
+          "maintenance_options": [],
+          "metadata_options": [
+            {}
+          ],
+          "monitoring": [],
+          "network_interfaces": [],
+          "network_performance_options": [],
+          "placement": [],
+          "private_dns_name_options": [],
+          "secondary_interfaces": [],
+          "security_group_names": [],
+          "tag_specifications": [
+            {
+              "tags": {}
+            }
+          ],
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "importing": {
+          "id": "lt-084603863e60fb03f"
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.autoscaling_group_boundary-lab-asg_group",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "autoscaling_group_boundary-lab-asg_group",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:security-group/sg-0938bd2f3e21e505c",
+          "description": "Managed by Terraform",
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "id": "sg-0938bd2f3e21e505c",
+          "ingress": [],
+          "name": "autoscaling_group_boundary-lab-asg_group",
+          "name_prefix": "",
+          "owner_id": "952133486861",
+          "region": "us-east-1",
+          "revoke_rules_on_delete": null,
+          "tags": {
+            "Name": "autoscaling_group_boundary-lab-asg_group",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "autoscaling_group_boundary-lab-asg_group",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-0ed8c60a37a82a8e0"
+        },
+        "after": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:security-group/sg-0938bd2f3e21e505c",
+          "description": "Managed by Terraform",
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "id": "sg-0938bd2f3e21e505c",
+          "ingress": [],
+          "name": "autoscaling_group_boundary-lab-asg_group",
+          "name_prefix": "",
+          "owner_id": "952133486861",
+          "region": "us-east-1",
+          "revoke_rules_on_delete": null,
+          "tags": {
+            "Name": "autoscaling_group_boundary-lab-asg_group",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "autoscaling_group_boundary-lab-asg_group",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-0ed8c60a37a82a8e0"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "egress": [
+            {
+              "cidr_blocks": [
+                false
+              ],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "ingress": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "egress": [
+            {
+              "cidr_blocks": [
+                false
+              ],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "ingress": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "sg-0938bd2f3e21e505c"
+        }
+      }
+    },
+    {
+      "address": "aws_sqs_queue.rename-test-four",
+      "mode": "managed",
+      "type": "aws_sqs_queue",
+      "name": "rename-test-four",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:sqs:us-east-1:952133486861:rename-test-four",
+          "content_based_deduplication": false,
+          "deduplication_scope": "",
+          "delay_seconds": 0,
+          "fifo_queue": false,
+          "fifo_throughput_limit": "",
+          "id": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+          "kms_data_key_reuse_period_seconds": 300,
+          "kms_master_key_id": "",
+          "max_message_size": 262144,
+          "message_retention_seconds": 345600,
+          "name": "rename-test-four",
+          "name_prefix": "",
+          "policy": "{\"Statement\":[{\"Action\":\"sqs:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":\"arn:aws:sqs:us-east-1:952133486861:rename-test-four\",\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+          "receive_wait_time_seconds": 0,
+          "redrive_allow_policy": "",
+          "redrive_policy": "",
+          "region": "us-east-1",
+          "sqs_managed_sse_enabled": true,
+          "tags": {
+            "Name": "rename-test-four",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "rename-test-four",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "url": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+          "visibility_timeout_seconds": 30
+        },
+        "after": {
+          "arn": "arn:aws:sqs:us-east-1:952133486861:rename-test-four",
+          "content_based_deduplication": false,
+          "deduplication_scope": "",
+          "delay_seconds": 0,
+          "fifo_queue": false,
+          "fifo_throughput_limit": "",
+          "id": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+          "kms_data_key_reuse_period_seconds": 300,
+          "kms_master_key_id": "",
+          "max_message_size": 262144,
+          "message_retention_seconds": 345600,
+          "name": "rename-test-four",
+          "name_prefix": "",
+          "policy": "{\"Statement\":[{\"Action\":\"sqs:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":\"arn:aws:sqs:us-east-1:952133486861:rename-test-four\",\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+          "receive_wait_time_seconds": 0,
+          "redrive_allow_policy": "",
+          "redrive_policy": "",
+          "region": "us-east-1",
+          "sqs_managed_sse_enabled": true,
+          "tags": {
+            "Name": "rename-test-four",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "rename-test-four",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "url": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+          "visibility_timeout_seconds": 30
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four"
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.boundary-lab-subnet",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "boundary-lab-subnet",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:subnet/subnet-08fe1ad79eec852b5",
+          "assign_ipv6_address_on_creation": false,
+          "availability_zone": "us-east-1a",
+          "availability_zone_id": "use1-az4",
+          "cidr_block": "10.77.0.0/26",
+          "customer_owned_ipv4_pool": "",
+          "enable_dns64": false,
+          "enable_lni_at_device_index": 0,
+          "enable_resource_name_dns_a_record_on_launch": false,
+          "enable_resource_name_dns_aaaa_record_on_launch": false,
+          "id": "subnet-08fe1ad79eec852b5",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_association_id": "",
+          "ipv6_ipam_pool_id": null,
+          "ipv6_native": false,
+          "ipv6_netmask_length": null,
+          "map_customer_owned_ip_on_launch": false,
+          "map_public_ip_on_launch": false,
+          "network_firewall_connectivity_type": "",
+          "outpost_arn": "",
+          "owner_id": "952133486861",
+          "private_dns_hostname_type_on_launch": "ip-name",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "boundary-lab-subnet",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-subnet",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-0ed8c60a37a82a8e0"
+        },
+        "after": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:subnet/subnet-08fe1ad79eec852b5",
+          "assign_ipv6_address_on_creation": false,
+          "availability_zone": "us-east-1a",
+          "availability_zone_id": "use1-az4",
+          "cidr_block": "10.77.0.0/26",
+          "customer_owned_ipv4_pool": "",
+          "enable_dns64": false,
+          "enable_lni_at_device_index": 0,
+          "enable_resource_name_dns_a_record_on_launch": false,
+          "enable_resource_name_dns_aaaa_record_on_launch": false,
+          "id": "subnet-08fe1ad79eec852b5",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_association_id": "",
+          "ipv6_ipam_pool_id": null,
+          "ipv6_native": false,
+          "ipv6_netmask_length": null,
+          "map_customer_owned_ip_on_launch": false,
+          "map_public_ip_on_launch": false,
+          "network_firewall_connectivity_type": "",
+          "outpost_arn": "",
+          "owner_id": "952133486861",
+          "private_dns_hostname_type_on_launch": "ip-name",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "boundary-lab-subnet",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-subnet",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "timeouts": null,
+          "vpc_id": "vpc-0ed8c60a37a82a8e0"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "subnet-08fe1ad79eec852b5"
+        }
+      }
+    },
+    {
+      "address": "aws_vpc.boundary-lab-vpc",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "boundary-lab-vpc",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:vpc/vpc-0ed8c60a37a82a8e0",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.77.0.0/24",
+          "default_network_acl_id": "acl-0eec2f189c3006bb8",
+          "default_route_table_id": "rtb-0faa537dcc516c68b",
+          "default_security_group_id": "sg-08106f0641d5d68c0",
+          "dhcp_options_id": "dopt-081d9fc7223db0c95",
+          "enable_dns_hostnames": true,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-0ed8c60a37a82a8e0",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-0faa537dcc516c68b",
+          "network_firewall_association": [],
+          "owner_id": "952133486861",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "boundary-lab-vpc",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-vpc",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after": {
+          "arn": "arn:aws:ec2:us-east-1:952133486861:vpc/vpc-0ed8c60a37a82a8e0",
+          "assign_generated_ipv6_cidr_block": false,
+          "cidr_block": "10.77.0.0/24",
+          "default_network_acl_id": "acl-0eec2f189c3006bb8",
+          "default_route_table_id": "rtb-0faa537dcc516c68b",
+          "default_security_group_id": "sg-08106f0641d5d68c0",
+          "dhcp_options_id": "dopt-081d9fc7223db0c95",
+          "enable_dns_hostnames": true,
+          "enable_dns_support": true,
+          "enable_network_address_usage_metrics": false,
+          "id": "vpc-0ed8c60a37a82a8e0",
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_association_id": "",
+          "ipv6_cidr_block": "",
+          "ipv6_cidr_block_network_border_group": "",
+          "ipv6_ipam_pool_id": "",
+          "ipv6_netmask_length": 0,
+          "main_route_table_id": "rtb-0faa537dcc516c68b",
+          "network_firewall_association": [],
+          "owner_id": "952133486861",
+          "region": "us-east-1",
+          "tags": {
+            "Name": "boundary-lab-vpc",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          },
+          "tags_all": {
+            "Name": "boundary-lab-vpc",
+            "State": "boundary-lab",
+            "Struct8Creator": "Contato Struct"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "network_firewall_association": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "network_firewall_association": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "importing": {
+          "id": "vpc-0ed8c60a37a82a8e0"
+        }
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.5.7",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "data.aws_vpc_security_group_rule.security_group_rules_read_1[\"sgr-0c8d40f59c8db2077\"]",
+            "mode": "data",
+            "type": "aws_vpc_security_group_rule",
+            "name": "security_group_rules_read_1",
+            "index": "sgr-0c8d40f59c8db2077",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:ec2:us-east-1:952133486861:security-group-rule/sgr-0c8d40f59c8db2077",
+              "cidr_ipv4": "0.0.0.0/0",
+              "cidr_ipv6": null,
+              "description": null,
+              "filter": [],
+              "from_port": -1,
+              "id": "sgr-0c8d40f59c8db2077",
+              "ip_protocol": "-1",
+              "is_egress": true,
+              "prefix_list_id": null,
+              "referenced_security_group_id": null,
+              "region": "us-east-1",
+              "security_group_id": "sg-0938bd2f3e21e505c",
+              "security_group_rule_id": "sgr-0c8d40f59c8db2077",
+              "tags": {},
+              "to_port": -1
+            },
+            "sensitive_values": {
+              "filter": [],
+              "tags": {}
+            }
+          },
+          {
+            "address": "data.aws_vpc_security_group_rules.security_group_rules_read_1",
+            "mode": "data",
+            "type": "aws_vpc_security_group_rules",
+            "name": "security_group_rules_read_1",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "filter": [
+                {
+                  "name": "group-id",
+                  "values": [
+                    "sg-0938bd2f3e21e505c"
+                  ]
+                }
+              ],
+              "id": "us-east-1",
+              "ids": [
+                "sgr-0c8d40f59c8db2077"
+              ],
+              "region": "us-east-1",
+              "tags": null
+            },
+            "sensitive_values": {
+              "filter": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "ids": [
+                false
+              ]
+            }
+          },
+          {
+            "address": "aws_autoscaling_group.boundary-lab-asg",
+            "mode": "managed",
+            "type": "aws_autoscaling_group",
+            "name": "boundary-lab-asg",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:autoscaling:us-east-1:952133486861:autoScalingGroup:c0975115-303c-4f59-811b-7623c5621da2:autoScalingGroupName/boundary-lab-asg",
+              "availability_zone_distribution": [
+                {
+                  "capacity_distribution_strategy": "balanced-best-effort"
+                }
+              ],
+              "availability_zones": [
+                "us-east-1a"
+              ],
+              "capacity_rebalance": false,
+              "capacity_reservation_specification": [
+                {
+                  "capacity_reservation_preference": "default",
+                  "capacity_reservation_target": []
+                }
+              ],
+              "context": "",
+              "default_cooldown": 300,
+              "default_instance_warmup": 300,
+              "desired_capacity": 0,
+              "desired_capacity_type": "",
+              "enabled_metrics": [],
+              "force_delete": null,
+              "force_delete_warm_pool": null,
+              "health_check_grace_period": 300,
+              "health_check_type": "EC2",
+              "id": "boundary-lab-asg",
+              "ignore_failed_scaling_activities": null,
+              "initial_lifecycle_hook": [],
+              "instance_lifecycle_policy": [
+                {
+                  "retention_triggers": [
+                    {
+                      "terminate_hook_abandon": "terminate"
+                    }
+                  ]
+                }
+              ],
+              "instance_maintenance_policy": [],
+              "instance_refresh": [],
+              "launch_configuration": "",
+              "launch_template": [
+                {
+                  "id": "lt-084603863e60fb03f",
+                  "name": "boundary-lab-lt",
+                  "version": "1"
+                }
+              ],
+              "load_balancers": [],
+              "max_instance_lifetime": 0,
+              "max_size": 1,
+              "metrics_granularity": "1Minute",
+              "min_elb_capacity": null,
+              "min_size": 0,
+              "mixed_instances_policy": [],
+              "name": "boundary-lab-asg",
+              "name_prefix": "",
+              "placement_group": "",
+              "predicted_capacity": 0,
+              "protect_from_scale_in": false,
+              "region": "us-east-1",
+              "service_linked_role_arn": "arn:aws:iam::952133486861:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+              "suspended_processes": [],
+              "tag": [
+                {
+                  "key": "Name",
+                  "propagate_at_launch": true,
+                  "value": "boundary-lab-asg"
+                },
+                {
+                  "key": "State",
+                  "propagate_at_launch": true,
+                  "value": "boundary-lab"
+                },
+                {
+                  "key": "Struct8Creator",
+                  "propagate_at_launch": true,
+                  "value": "Contato Struct"
+                }
+              ],
+              "target_group_arns": [],
+              "termination_policies": [],
+              "timeouts": null,
+              "traffic_source": [],
+              "vpc_zone_identifier": [
+                "subnet-08fe1ad79eec852b5"
+              ],
+              "wait_for_capacity_timeout": null,
+              "wait_for_elb_capacity": null,
+              "warm_pool": [],
+              "warm_pool_size": 0
+            },
+            "sensitive_values": {
+              "availability_zone_distribution": [
+                {}
+              ],
+              "availability_zones": [
+                false
+              ],
+              "capacity_reservation_specification": [
+                {
+                  "capacity_reservation_target": []
+                }
+              ],
+              "enabled_metrics": [],
+              "initial_lifecycle_hook": [],
+              "instance_lifecycle_policy": [
+                {
+                  "retention_triggers": [
+                    {}
+                  ]
+                }
+              ],
+              "instance_maintenance_policy": [],
+              "instance_refresh": [],
+              "launch_template": [
+                {}
+              ],
+              "load_balancers": [],
+              "mixed_instances_policy": [],
+              "suspended_processes": [],
+              "tag": [
+                {},
+                {},
+                {}
+              ],
+              "target_group_arns": [],
+              "termination_policies": [],
+              "traffic_source": [],
+              "vpc_zone_identifier": [
+                false
+              ],
+              "warm_pool": []
+            }
+          },
+          {
+            "address": "aws_dynamodb_table.rename-test-three",
+            "mode": "managed",
+            "type": "aws_dynamodb_table",
+            "name": "rename-test-three",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:dynamodb:us-east-1:952133486861:table/rename-test-three",
+              "attribute": [
+                {
+                  "name": "id",
+                  "type": "S"
+                }
+              ],
+              "billing_mode": "PROVISIONED",
+              "deletion_protection_enabled": false,
+              "global_secondary_index": [],
+              "global_table_witness": [],
+              "hash_key": "id",
+              "id": "rename-test-three",
+              "import_table": [],
+              "local_secondary_index": [],
+              "name": "rename-test-three",
+              "on_demand_throughput": [],
+              "point_in_time_recovery": [
+                {
+                  "enabled": false,
+                  "recovery_period_in_days": 0
+                }
+              ],
+              "range_key": null,
+              "read_capacity": 1,
+              "region": "us-east-1",
+              "replica": [],
+              "restore_backup_arn": null,
+              "restore_date_time": null,
+              "restore_source_name": null,
+              "restore_source_table_arn": null,
+              "restore_to_latest_time": null,
+              "server_side_encryption": [],
+              "stream_arn": "",
+              "stream_enabled": false,
+              "stream_label": "",
+              "stream_view_type": "",
+              "table_class": "STANDARD",
+              "tags": {
+                "Name": "rename-test-three",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "rename-test-three",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "timeouts": null,
+              "ttl": [
+                {
+                  "attribute_name": "",
+                  "enabled": false
+                }
+              ],
+              "warm_throughput": [],
+              "write_capacity": 1
+            },
+            "sensitive_values": {
+              "attribute": [
+                {}
+              ],
+              "global_secondary_index": [],
+              "global_table_witness": [],
+              "import_table": [],
+              "local_secondary_index": [],
+              "on_demand_throughput": [],
+              "point_in_time_recovery": [
+                {}
+              ],
+              "replica": [],
+              "server_side_encryption": [],
+              "tags": {},
+              "tags_all": {},
+              "ttl": [
+                {}
+              ],
+              "warm_throughput": []
+            }
+          },
+          {
+            "address": "aws_iam_instance_profile.boundary-lab-asg_profile",
+            "mode": "managed",
+            "type": "aws_iam_instance_profile",
+            "name": "boundary-lab-asg_profile",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:instance-profile/boundary-lab-asg_profile",
+              "create_date": "2026-12-11T01:25:33Z",
+              "id": "boundary-lab-asg_profile",
+              "name": "boundary-lab-asg_profile",
+              "name_prefix": "",
+              "path": "/",
+              "role": "boundary-lab-asg_role",
+              "tags": {
+                "Name": "boundary-lab-asg_profile",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-asg_profile",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "unique_id": "AIPA53L4UBEGVOENUQNUR"
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_policy.boundary-lab-fn-limit",
+            "mode": "managed",
+            "type": "aws_iam_policy",
+            "name": "boundary-lab-fn-limit",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+              "attachment_count": 0,
+              "delay_after_policy_creation_in_ms": null,
+              "description": "",
+              "id": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+              "name": "boundary-lab-fn-limit",
+              "name_prefix": "",
+              "path": "/",
+              "policy": "{\"Statement\":[{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"iam:GetPolicy\",\"iam:GetPolicyVersion\",\"iam:ListPolicyVersions\",\"iam:CreatePolicyVersion\",\"iam:DeletePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"FunctionLimit\"}],\"Version\":\"2012-10-17\"}",
+              "policy_id": "ANPA53L4UBEGSGK42LY7J",
+              "tags": {
+                "Name": "boundary-lab-fn-limit",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-fn-limit",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_policy.boundary-lab-quarantine",
+            "mode": "managed",
+            "type": "aws_iam_policy",
+            "name": "boundary-lab-quarantine",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+              "attachment_count": 0,
+              "delay_after_policy_creation_in_ms": null,
+              "description": "",
+              "id": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+              "name": "boundary-lab-quarantine",
+              "name_prefix": "",
+              "path": "/",
+              "policy": "{\"Statement\":[{\"Action\":[\"s3:GetObject\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"InstanceLimit\"}],\"Version\":\"2012-10-17\"}",
+              "policy_id": "ANPA53L4UBEGRXG5AQ76L",
+              "tags": {
+                "Name": "boundary-lab-quarantine",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-quarantine",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_policy.lambda_function_boundary-lab-response_st_boundary-lab",
+            "mode": "managed",
+            "type": "aws_iam_policy",
+            "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+              "attachment_count": 1,
+              "delay_after_policy_creation_in_ms": null,
+              "description": "Access Policy for boundary-lab-response",
+              "id": "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab",
+              "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+              "name_prefix": "",
+              "path": "/",
+              "policy": "{\"Statement\":[{\"Action\":[\"iam:ListPolicyVersions\",\"iam:GetPolicyVersion\",\"iam:GetPolicy\",\"iam:DeletePolicyVersion\",\"iam:CreatePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::952133486861:policy/boundary-lab-quarantine\",\"Sid\":\"AllowEditPermissionsBoundary\"}],\"Version\":\"2012-10-17\"}",
+              "policy_id": "ANPA53L4UBEGVLHQ5NNCS",
+              "tags": {},
+              "tags_all": {}
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_role.boundary-lab-asg_role",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "boundary-lab-asg_role",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:role/boundary-lab-asg_role",
+              "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+              "create_date": "2026-12-11T01:25:32Z",
+              "description": "",
+              "force_detach_policies": false,
+              "id": "boundary-lab-asg_role",
+              "inline_policy": [],
+              "managed_policy_arns": [],
+              "max_session_duration": 3600,
+              "name": "boundary-lab-asg_role",
+              "name_prefix": "",
+              "path": "/",
+              "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine",
+              "tags": {
+                "Name": "boundary-lab-asg_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-asg_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "unique_id": "AROA53L4UBEGTTUOKKLFP"
+            },
+            "sensitive_values": {
+              "inline_policy": [],
+              "managed_policy_arns": [],
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_role.boundary-lab-response_role",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "boundary-lab-response_role",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+              "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+              "create_date": "2026-12-11T01:25:32Z",
+              "description": "",
+              "force_detach_policies": false,
+              "id": "boundary-lab-response_role",
+              "inline_policy": [],
+              "managed_policy_arns": [
+                "arn:aws:iam::952133486861:policy/lambda_function_boundary-lab-response_st_boundary-lab"
+              ],
+              "max_session_duration": 3600,
+              "name": "boundary-lab-response_role",
+              "name_prefix": "",
+              "path": "/",
+              "permissions_boundary": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit",
+              "tags": {
+                "Name": "boundary-lab-response_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-response_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "unique_id": "AROA53L4UBEGVOP56YMFT"
+            },
+            "sensitive_values": {
+              "inline_policy": [],
+              "managed_policy_arns": [
+                false
+              ],
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_iam_role.boundary-lab-role",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "boundary-lab-role",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:iam::952133486861:role/boundary-lab-role",
+              "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+              "create_date": "2026-12-11T01:25:32Z",
+              "description": "",
+              "force_detach_policies": false,
+              "id": "boundary-lab-role",
+              "inline_policy": [],
+              "managed_policy_arns": [],
+              "max_session_duration": 3600,
+              "name": "boundary-lab-role",
+              "name_prefix": "",
+              "path": "/",
+              "permissions_boundary": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess",
+              "tags": {
+                "Name": "boundary-lab-role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "unique_id": "AROA53L4UBEGSYKTQ6W5X"
+            },
+            "sensitive_values": {
+              "inline_policy": [],
+              "managed_policy_arns": [],
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_lambda_function.boundary-lab-response",
+            "mode": "managed",
+            "type": "aws_lambda_function",
+            "name": "boundary-lab-response",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "accelerator_config": [],
+              "architectures": [
+                "arm64"
+              ],
+              "arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response",
+              "capacity_provider_config": [],
+              "code_sha256": "hvuf4V+bCFo6pDbojHM/HbjQ5GY+fl9irB056Dj4I/M=",
+              "code_signing_config_arn": "",
+              "dead_letter_config": [],
+              "description": "",
+              "durable_config": [],
+              "environment": [
+                {
+                  "variables": {
+                    "ACCOUNT": "952133486861",
+                    "AWS_IAM_PERMISSIONS_BOUNDARY_NAME_0": "boundary-lab-quarantine",
+                    "NAME": "boundary-lab-response",
+                    "REGION": "us-east-1"
+                  }
+                }
+              ],
+              "ephemeral_storage": [
+                {
+                  "size": 512
+                }
+              ],
+              "file_system_config": [],
+              "filename": null,
+              "function_name": "boundary-lab-response",
+              "handler": "index.handler",
+              "id": "boundary-lab-response",
+              "image_config": [],
+              "image_uri": "",
+              "invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/invocations",
+              "kms_key_arn": "",
+              "last_modified": "2026-12-11T01:25:42.284+0000",
+              "layers": [],
+              "logging_config": [
+                {
+                  "application_log_level": "",
+                  "log_format": "Text",
+                  "log_group": "/aws/lambda/boundary-lab-response",
+                  "system_log_level": ""
+                }
+              ],
+              "memory_size": 128,
+              "package_type": "Zip",
+              "publish": null,
+              "publish_to": null,
+              "qualified_arn": "arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST",
+              "qualified_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response:$LATEST/invocations",
+              "region": "us-east-1",
+              "replace_security_groups_on_destroy": null,
+              "replacement_security_group_ids": null,
+              "reserved_concurrent_executions": -1,
+              "response_streaming_invoke_arn": "arn:aws:apigateway:us-east-1:lambda:path/2021-11-15/functions/arn:aws:lambda:us-east-1:952133486861:function:boundary-lab-response/response-streaming-invocations",
+              "role": "arn:aws:iam::952133486861:role/boundary-lab-response_role",
+              "runtime": "nodejs22.x",
+              "s3_bucket": null,
+              "s3_key": null,
+              "s3_object_version": null,
+              "signing_job_arn": "",
+              "signing_profile_version_arn": "",
+              "skip_destroy": false,
+              "snap_start": [],
+              "source_code_hash": "",
+              "source_code_size": 1231,
+              "source_kms_key_arn": "",
+              "tags": {
+                "Name": "boundary-lab-response",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-response",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tenancy_config": [],
+              "timeout": 10,
+              "timeouts": null,
+              "tracing_config": [
+                {
+                  "mode": "PassThrough"
+                }
+              ],
+              "use_resource_timeout_for_propagation": null,
+              "version": "$LATEST",
+              "vpc_config": []
+            },
+            "sensitive_values": {
+              "accelerator_config": [],
+              "architectures": [
+                false
+              ],
+              "capacity_provider_config": [],
+              "dead_letter_config": [],
+              "durable_config": [],
+              "environment": [
+                {
+                  "variables": {}
+                }
+              ],
+              "ephemeral_storage": [
+                {}
+              ],
+              "file_system_config": [],
+              "image_config": [],
+              "layers": [],
+              "logging_config": [
+                {}
+              ],
+              "snap_start": [],
+              "tags": {},
+              "tags_all": {},
+              "tenancy_config": [],
+              "tracing_config": [
+                {}
+              ],
+              "vpc_config": []
+            }
+          },
+          {
+            "address": "aws_lambda_function_recursion_config.boundary-lab-response_recursion_config",
+            "mode": "managed",
+            "type": "aws_lambda_function_recursion_config",
+            "name": "boundary-lab-response_recursion_config",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "function_name": "boundary-lab-response",
+              "recursive_loop": "Terminate",
+              "region": "us-east-1"
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_launch_template.boundary-lab-lt",
+            "mode": "managed",
+            "type": "aws_launch_template",
+            "name": "boundary-lab-lt",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:ec2:us-east-1:952133486861:launch-template/lt-084603863e60fb03f",
+              "block_device_mappings": [
+                {
+                  "device_name": "/dev/xvda",
+                  "ebs": [
+                    {
+                      "delete_on_termination": "true",
+                      "encrypted": "true",
+                      "iops": 3000,
+                      "kms_key_id": "",
+                      "snapshot_id": "",
+                      "throughput": 125,
+                      "volume_initialization_rate": 0,
+                      "volume_size": 8,
+                      "volume_type": "gp3"
+                    }
+                  ],
+                  "no_device": "",
+                  "virtual_name": ""
+                }
+              ],
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [],
+              "default_version": 1,
+              "description": "",
+              "disable_api_stop": false,
+              "disable_api_termination": false,
+              "ebs_optimized": "",
+              "enclave_options": [],
+              "hibernation_options": [],
+              "iam_instance_profile": [
+                {
+                  "arn": "",
+                  "name": "boundary-lab-asg_profile"
+                }
+              ],
+              "id": "lt-084603863e60fb03f",
+              "image_id": "ami-0307fad821c5f3705",
+              "instance_initiated_shutdown_behavior": "",
+              "instance_market_options": [],
+              "instance_requirements": [],
+              "instance_type": "t3.micro",
+              "kernel_id": "",
+              "key_name": "",
+              "latest_version": 1,
+              "license_specification": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {
+                  "http_endpoint": "enabled",
+                  "http_protocol_ipv6": "",
+                  "http_put_response_hop_limit": 1,
+                  "http_tokens": "required",
+                  "instance_metadata_tags": ""
+                }
+              ],
+              "monitoring": [],
+              "name": "boundary-lab-lt",
+              "name_prefix": "",
+              "network_interfaces": [],
+              "network_performance_options": [],
+              "placement": [],
+              "private_dns_name_options": [],
+              "ram_disk_id": "",
+              "region": "us-east-1",
+              "secondary_interfaces": [],
+              "security_group_names": [],
+              "tag_specifications": [
+                {
+                  "resource_type": "volume",
+                  "tags": {
+                    "Name": "boundary-lab-asg",
+                    "State": "boundary-lab",
+                    "Struct8Creator": "Contato Struct"
+                  }
+                }
+              ],
+              "tags": {
+                "Name": "boundary-lab-lt",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-lt",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "update_default_version": null,
+              "user_data": "IyEvYmluL2Jhc2gKCiMgLS0tIEJFR0lOIFNUUlVDVDggVkFSSUFCTEVTIC0tLQpjYXQgPDwgJ0VPRkVOVicgPiAvZXRjL3N0cnVjdDhfZW52Ck5BTUU9ImJvdW5kYXJ5LWxhYi1hc2ciClJFR0lPTj0idXMtZWFzdC0xIgpBQ0NPVU5UPSI5NTIxMzM0ODY4NjEiCkVPRkVOVgpjYXQgL2V0Yy9zdHJ1Y3Q4X2VudiA+PiAvZXRjL2Vudmlyb25tZW50CnNlZCAncy9eL2V4cG9ydCAvJyAvZXRjL3N0cnVjdDhfZW52ID4gL2V0Yy9wcm9maWxlLmQvc3RydWN0OF92YXJzLnNoCmNobW9kICt4IC9ldGMvcHJvZmlsZS5kL3N0cnVjdDhfdmFycy5zaApjaG1vZCA2NDQgL2V0Yy9zdHJ1Y3Q4X2VudgojIC0tLSBFTkQgU1RSVUNUOCBWQVJJQUJMRVMgLS0tCgoK",
+              "vpc_security_group_ids": [
+                "sg-0938bd2f3e21e505c"
+              ]
+            },
+            "sensitive_values": {
+              "block_device_mappings": [
+                {
+                  "ebs": [
+                    {}
+                  ]
+                }
+              ],
+              "capacity_reservation_specification": [],
+              "cpu_options": [],
+              "credit_specification": [],
+              "enclave_options": [],
+              "hibernation_options": [],
+              "iam_instance_profile": [
+                {}
+              ],
+              "instance_market_options": [],
+              "instance_requirements": [],
+              "license_specification": [],
+              "maintenance_options": [],
+              "metadata_options": [
+                {}
+              ],
+              "monitoring": [],
+              "network_interfaces": [],
+              "network_performance_options": [],
+              "placement": [],
+              "private_dns_name_options": [],
+              "secondary_interfaces": [],
+              "security_group_names": [],
+              "tag_specifications": [
+                {
+                  "tags": {}
+                }
+              ],
+              "tags": {},
+              "tags_all": {},
+              "vpc_security_group_ids": [
+                false
+              ]
+            }
+          },
+          {
+            "address": "aws_security_group.autoscaling_group_boundary-lab-asg_group",
+            "mode": "managed",
+            "type": "aws_security_group",
+            "name": "autoscaling_group_boundary-lab-asg_group",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:ec2:us-east-1:952133486861:security-group/sg-0938bd2f3e21e505c",
+              "description": "Managed by Terraform",
+              "egress": [
+                {
+                  "cidr_blocks": [
+                    "0.0.0.0/0"
+                  ],
+                  "description": "",
+                  "from_port": 0,
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "protocol": "-1",
+                  "security_groups": [],
+                  "self": false,
+                  "to_port": 0
+                }
+              ],
+              "id": "sg-0938bd2f3e21e505c",
+              "ingress": [],
+              "name": "autoscaling_group_boundary-lab-asg_group",
+              "name_prefix": "",
+              "owner_id": "952133486861",
+              "region": "us-east-1",
+              "revoke_rules_on_delete": null,
+              "tags": {
+                "Name": "autoscaling_group_boundary-lab-asg_group",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "autoscaling_group_boundary-lab-asg_group",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "timeouts": null,
+              "vpc_id": "vpc-0ed8c60a37a82a8e0"
+            },
+            "sensitive_values": {
+              "egress": [
+                {
+                  "cidr_blocks": [
+                    false
+                  ],
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "security_groups": []
+                }
+              ],
+              "ingress": [],
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_sqs_queue.rename-test-four",
+            "mode": "managed",
+            "type": "aws_sqs_queue",
+            "name": "rename-test-four",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "arn": "arn:aws:sqs:us-east-1:952133486861:rename-test-four",
+              "content_based_deduplication": false,
+              "deduplication_scope": "",
+              "delay_seconds": 0,
+              "fifo_queue": false,
+              "fifo_throughput_limit": "",
+              "id": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+              "kms_data_key_reuse_period_seconds": 300,
+              "kms_master_key_id": "",
+              "max_message_size": 262144,
+              "message_retention_seconds": 345600,
+              "name": "rename-test-four",
+              "name_prefix": "",
+              "policy": "{\"Statement\":[{\"Action\":\"sqs:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":\"arn:aws:sqs:us-east-1:952133486861:rename-test-four\",\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}",
+              "receive_wait_time_seconds": 0,
+              "redrive_allow_policy": "",
+              "redrive_policy": "",
+              "region": "us-east-1",
+              "sqs_managed_sse_enabled": true,
+              "tags": {
+                "Name": "rename-test-four",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "rename-test-four",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "timeouts": null,
+              "url": "https://sqs.us-east-1.amazonaws.com/952133486861/rename-test-four",
+              "visibility_timeout_seconds": 30
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_subnet.boundary-lab-subnet",
+            "mode": "managed",
+            "type": "aws_subnet",
+            "name": "boundary-lab-subnet",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:ec2:us-east-1:952133486861:subnet/subnet-08fe1ad79eec852b5",
+              "assign_ipv6_address_on_creation": false,
+              "availability_zone": "us-east-1a",
+              "availability_zone_id": "use1-az4",
+              "cidr_block": "10.77.0.0/26",
+              "customer_owned_ipv4_pool": "",
+              "enable_dns64": false,
+              "enable_lni_at_device_index": 0,
+              "enable_resource_name_dns_a_record_on_launch": false,
+              "enable_resource_name_dns_aaaa_record_on_launch": false,
+              "id": "subnet-08fe1ad79eec852b5",
+              "ipv4_ipam_pool_id": null,
+              "ipv4_netmask_length": null,
+              "ipv6_cidr_block": "",
+              "ipv6_cidr_block_association_id": "",
+              "ipv6_ipam_pool_id": null,
+              "ipv6_native": false,
+              "ipv6_netmask_length": null,
+              "map_customer_owned_ip_on_launch": false,
+              "map_public_ip_on_launch": false,
+              "network_firewall_connectivity_type": "",
+              "outpost_arn": "",
+              "owner_id": "952133486861",
+              "private_dns_hostname_type_on_launch": "ip-name",
+              "region": "us-east-1",
+              "tags": {
+                "Name": "boundary-lab-subnet",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-subnet",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "timeouts": null,
+              "vpc_id": "vpc-0ed8c60a37a82a8e0"
+            },
+            "sensitive_values": {
+              "tags": {},
+              "tags_all": {}
+            }
+          },
+          {
+            "address": "aws_vpc.boundary-lab-vpc",
+            "mode": "managed",
+            "type": "aws_vpc",
+            "name": "boundary-lab-vpc",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 1,
+            "values": {
+              "arn": "arn:aws:ec2:us-east-1:952133486861:vpc/vpc-0ed8c60a37a82a8e0",
+              "assign_generated_ipv6_cidr_block": false,
+              "cidr_block": "10.77.0.0/24",
+              "default_network_acl_id": "acl-0eec2f189c3006bb8",
+              "default_route_table_id": "rtb-0faa537dcc516c68b",
+              "default_security_group_id": "sg-08106f0641d5d68c0",
+              "dhcp_options_id": "dopt-081d9fc7223db0c95",
+              "enable_dns_hostnames": true,
+              "enable_dns_support": true,
+              "enable_network_address_usage_metrics": false,
+              "id": "vpc-0ed8c60a37a82a8e0",
+              "instance_tenancy": "default",
+              "ipv4_ipam_pool_id": null,
+              "ipv4_netmask_length": null,
+              "ipv6_association_id": "",
+              "ipv6_cidr_block": "",
+              "ipv6_cidr_block_network_border_group": "",
+              "ipv6_ipam_pool_id": "",
+              "ipv6_netmask_length": 0,
+              "main_route_table_id": "rtb-0faa537dcc516c68b",
+              "network_firewall_association": [],
+              "owner_id": "952133486861",
+              "region": "us-east-1",
+              "tags": {
+                "Name": "boundary-lab-vpc",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              },
+              "tags_all": {
+                "Name": "boundary-lab-vpc",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "sensitive_values": {
+              "network_firewall_association": [],
+              "tags": {},
+              "tags_all": {}
+            }
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_autoscaling_group.boundary-lab-asg",
+          "mode": "managed",
+          "type": "aws_autoscaling_group",
+          "name": "boundary-lab-asg",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone_distribution": [
+              {
+                "capacity_distribution_strategy": {
+                  "constant_value": "balanced-best-effort"
+                }
+              }
+            ],
+            "capacity_rebalance": {
+              "constant_value": false
+            },
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": {
+                  "constant_value": "default"
+                }
+              }
+            ],
+            "context": {
+              "constant_value": null
+            },
+            "default_cooldown": {
+              "constant_value": 300
+            },
+            "default_instance_warmup": {
+              "constant_value": 300
+            },
+            "desired_capacity": {
+              "constant_value": 0
+            },
+            "desired_capacity_type": {
+              "constant_value": null
+            },
+            "force_delete": {
+              "constant_value": null
+            },
+            "force_delete_warm_pool": {
+              "constant_value": null
+            },
+            "health_check_grace_period": {
+              "constant_value": 300
+            },
+            "health_check_type": {
+              "constant_value": "EC2"
+            },
+            "ignore_failed_scaling_activities": {
+              "constant_value": null
+            },
+            "instance_lifecycle_policy": [
+              {
+                "retention_triggers": [
+                  {
+                    "terminate_hook_abandon": {
+                      "constant_value": "terminate"
+                    }
+                  }
+                ]
+              }
+            ],
+            "launch_configuration": {
+              "constant_value": null
+            },
+            "launch_template": [
+              {
+                "name": {
+                  "constant_value": "boundary-lab-lt"
+                },
+                "version": {
+                  "constant_value": "1"
+                }
+              }
+            ],
+            "max_instance_lifetime": {
+              "constant_value": 0
+            },
+            "max_size": {
+              "constant_value": 1
+            },
+            "metrics_granularity": {
+              "constant_value": "1Minute"
+            },
+            "min_elb_capacity": {
+              "constant_value": null
+            },
+            "min_size": {
+              "constant_value": 0
+            },
+            "name": {
+              "constant_value": "boundary-lab-asg"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "placement_group": {
+              "constant_value": null
+            },
+            "protect_from_scale_in": {
+              "constant_value": false
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "service_linked_role_arn": {
+              "constant_value": "arn:aws:iam::952133486861:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
+            },
+            "tag": [
+              {
+                "key": {
+                  "constant_value": "Name"
+                },
+                "propagate_at_launch": {
+                  "constant_value": true
+                },
+                "value": {
+                  "constant_value": "boundary-lab-asg"
+                }
+              },
+              {
+                "key": {
+                  "constant_value": "State"
+                },
+                "propagate_at_launch": {
+                  "constant_value": true
+                },
+                "value": {
+                  "constant_value": "boundary-lab"
+                }
+              },
+              {
+                "key": {
+                  "constant_value": "Struct8Creator"
+                },
+                "propagate_at_launch": {
+                  "constant_value": true
+                },
+                "value": {
+                  "constant_value": "Contato Struct"
+                }
+              }
+            ],
+            "wait_for_capacity_timeout": {
+              "constant_value": null
+            },
+            "wait_for_elb_capacity": {
+              "constant_value": null
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_dynamodb_table.rename-test-three",
+          "mode": "managed",
+          "type": "aws_dynamodb_table",
+          "name": "rename-test-three",
+          "provider_config_key": "aws",
+          "expressions": {
+            "attribute": [
+              {
+                "name": {
+                  "constant_value": "id"
+                },
+                "type": {
+                  "constant_value": "S"
+                }
+              }
+            ],
+            "billing_mode": {
+              "constant_value": "PROVISIONED"
+            },
+            "deletion_protection_enabled": {
+              "constant_value": false
+            },
+            "hash_key": {
+              "constant_value": "id"
+            },
+            "name": {
+              "constant_value": "rename-test-three"
+            },
+            "point_in_time_recovery": [
+              {
+                "enabled": {
+                  "constant_value": false
+                }
+              }
+            ],
+            "range_key": {
+              "constant_value": null
+            },
+            "read_capacity": {
+              "constant_value": 1
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "restore_backup_arn": {
+              "constant_value": null
+            },
+            "restore_date_time": {
+              "constant_value": null
+            },
+            "restore_source_name": {
+              "constant_value": null
+            },
+            "restore_source_table_arn": {
+              "constant_value": null
+            },
+            "restore_to_latest_time": {
+              "constant_value": null
+            },
+            "stream_enabled": {
+              "constant_value": false
+            },
+            "stream_view_type": {
+              "constant_value": null
+            },
+            "table_class": {
+              "constant_value": "STANDARD"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "rename-test-three",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "rename-test-three",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "ttl": [
+              {
+                "attribute_name": {
+                  "constant_value": null
+                },
+                "enabled": {
+                  "constant_value": false
+                }
+              }
+            ],
+            "write_capacity": {
+              "constant_value": 1
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_iam_instance_profile.boundary-lab-asg_profile",
+          "mode": "managed",
+          "type": "aws_iam_instance_profile",
+          "name": "boundary-lab-asg_profile",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "boundary-lab-asg_profile"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "role": {
+              "constant_value": "boundary-lab-asg_role"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-asg_profile",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-asg_profile",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_policy.boundary-lab-fn-limit",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "boundary-lab-fn-limit",
+          "provider_config_key": "aws",
+          "expressions": {
+            "delay_after_policy_creation_in_ms": {
+              "constant_value": null
+            },
+            "description": {
+              "constant_value": null
+            },
+            "name": {
+              "constant_value": "boundary-lab-fn-limit"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":[\"logs:CreateLogGroup\",\"logs:CreateLogStream\",\"logs:PutLogEvents\",\"iam:GetPolicy\",\"iam:GetPolicyVersion\",\"iam:ListPolicyVersions\",\"iam:CreatePolicyVersion\",\"iam:DeletePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"FunctionLimit\"}],\"Version\":\"2012-10-17\"}"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-fn-limit",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-fn-limit",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_policy.boundary-lab-quarantine",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "boundary-lab-quarantine",
+          "provider_config_key": "aws",
+          "expressions": {
+            "delay_after_policy_creation_in_ms": {
+              "constant_value": null
+            },
+            "description": {
+              "constant_value": null
+            },
+            "name": {
+              "constant_value": "boundary-lab-quarantine"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":[\"s3:GetObject\",\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"InstanceLimit\"}],\"Version\":\"2012-10-17\"}"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-quarantine",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-quarantine",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_policy.lambda_function_boundary-lab-response_st_boundary-lab",
+          "mode": "managed",
+          "type": "aws_iam_policy",
+          "name": "lambda_function_boundary-lab-response_st_boundary-lab",
+          "provider_config_key": "aws",
+          "expressions": {
+            "delay_after_policy_creation_in_ms": {
+              "constant_value": null
+            },
+            "description": {
+              "constant_value": "Access Policy for boundary-lab-response"
+            },
+            "name": {
+              "constant_value": "lambda_function_boundary-lab-response_st_boundary-lab"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":[\"iam:ListPolicyVersions\",\"iam:GetPolicyVersion\",\"iam:GetPolicy\",\"iam:DeletePolicyVersion\",\"iam:CreatePolicyVersion\"],\"Effect\":\"Allow\",\"Resource\":\"arn:aws:iam::952133486861:policy/boundary-lab-quarantine\",\"Sid\":\"AllowEditPermissionsBoundary\"}],\"Version\":\"2012-10-17\"}"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-asg_role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-asg_role",
+          "provider_config_key": "aws",
+          "expressions": {
+            "assume_role_policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
+            },
+            "description": {
+              "constant_value": null
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "name": {
+              "constant_value": "boundary-lab-asg_role"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "permissions_boundary": {
+              "constant_value": "arn:aws:iam::952133486861:policy/boundary-lab-quarantine"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-asg_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-asg_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-response_role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-response_role",
+          "provider_config_key": "aws",
+          "expressions": {
+            "assume_role_policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
+            },
+            "description": {
+              "constant_value": null
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "name": {
+              "constant_value": "boundary-lab-response_role"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "permissions_boundary": {
+              "constant_value": "arn:aws:iam::952133486861:policy/boundary-lab-fn-limit"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-response_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-response_role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.boundary-lab-role",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "boundary-lab-role",
+          "provider_config_key": "aws",
+          "expressions": {
+            "assume_role_policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}"
+            },
+            "description": {
+              "constant_value": null
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "name": {
+              "constant_value": "boundary-lab-role"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "permissions_boundary": {
+              "constant_value": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-role",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lambda_function.boundary-lab-response",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "boundary-lab-response",
+          "provider_config_key": "aws",
+          "expressions": {
+            "architectures": {
+              "constant_value": [
+                "arm64"
+              ]
+            },
+            "code_sha256": {
+              "constant_value": "hvuf4V+bCFo6pDbojHM/HbjQ5GY+fl9irB056Dj4I/M="
+            },
+            "code_signing_config_arn": {
+              "constant_value": null
+            },
+            "description": {
+              "constant_value": null
+            },
+            "environment": [
+              {
+                "variables": {
+                  "constant_value": {
+                    "ACCOUNT": "952133486861",
+                    "AWS_IAM_PERMISSIONS_BOUNDARY_NAME_0": "boundary-lab-quarantine",
+                    "NAME": "boundary-lab-response",
+                    "REGION": "us-east-1"
+                  }
+                }
+              }
+            ],
+            "ephemeral_storage": [
+              {
+                "size": {
+                  "constant_value": 512
+                }
+              }
+            ],
+            "filename": {
+              "constant_value": "imported_lambda_placeholder.zip"
+            },
+            "function_name": {
+              "constant_value": "boundary-lab-response"
+            },
+            "handler": {
+              "constant_value": "index.handler"
+            },
+            "kms_key_arn": {
+              "constant_value": null
+            },
+            "logging_config": [
+              {
+                "application_log_level": {
+                  "constant_value": null
+                },
+                "log_format": {
+                  "constant_value": "Text"
+                },
+                "log_group": {
+                  "constant_value": "/aws/lambda/boundary-lab-response"
+                },
+                "system_log_level": {
+                  "constant_value": null
+                }
+              }
+            ],
+            "memory_size": {
+              "constant_value": 128
+            },
+            "package_type": {
+              "constant_value": "Zip"
+            },
+            "publish": {
+              "constant_value": null
+            },
+            "publish_to": {
+              "constant_value": null
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "replace_security_groups_on_destroy": {
+              "constant_value": null
+            },
+            "replacement_security_group_ids": {
+              "constant_value": null
+            },
+            "reserved_concurrent_executions": {
+              "constant_value": -1
+            },
+            "role": {
+              "constant_value": "arn:aws:iam::952133486861:role/boundary-lab-response_role"
+            },
+            "runtime": {
+              "constant_value": "nodejs22.x"
+            },
+            "s3_key": {
+              "constant_value": null
+            },
+            "s3_object_version": {
+              "constant_value": null
+            },
+            "skip_destroy": {
+              "constant_value": false
+            },
+            "source_code_hash": {
+              "constant_value": null
+            },
+            "source_kms_key_arn": {
+              "constant_value": null
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-response",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-response",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "timeout": {
+              "constant_value": 10
+            },
+            "tracing_config": [
+              {
+                "mode": {
+                  "constant_value": "PassThrough"
+                }
+              }
+            ],
+            "use_resource_timeout_for_propagation": {
+              "constant_value": null
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lambda_function_recursion_config.boundary-lab-response_recursion_config",
+          "mode": "managed",
+          "type": "aws_lambda_function_recursion_config",
+          "name": "boundary-lab-response_recursion_config",
+          "provider_config_key": "aws",
+          "expressions": {
+            "function_name": {
+              "constant_value": "boundary-lab-response"
+            },
+            "recursive_loop": {
+              "constant_value": "Terminate"
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_launch_template.boundary-lab-lt",
+          "mode": "managed",
+          "type": "aws_launch_template",
+          "name": "boundary-lab-lt",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_device_mappings": [
+              {
+                "device_name": {
+                  "constant_value": "/dev/xvda"
+                },
+                "ebs": [
+                  {
+                    "delete_on_termination": {
+                      "constant_value": "true"
+                    },
+                    "encrypted": {
+                      "constant_value": "true"
+                    },
+                    "iops": {
+                      "constant_value": 3000
+                    },
+                    "kms_key_id": {
+                      "constant_value": null
+                    },
+                    "snapshot_id": {
+                      "constant_value": null
+                    },
+                    "throughput": {
+                      "constant_value": 125
+                    },
+                    "volume_size": {
+                      "constant_value": 8
+                    },
+                    "volume_type": {
+                      "constant_value": "gp3"
+                    }
+                  }
+                ],
+                "no_device": {
+                  "constant_value": null
+                },
+                "virtual_name": {
+                  "constant_value": null
+                }
+              }
+            ],
+            "default_version": {
+              "constant_value": 1
+            },
+            "description": {
+              "constant_value": null
+            },
+            "disable_api_stop": {
+              "constant_value": false
+            },
+            "disable_api_termination": {
+              "constant_value": false
+            },
+            "ebs_optimized": {
+              "constant_value": null
+            },
+            "iam_instance_profile": [
+              {
+                "arn": {
+                  "constant_value": null
+                },
+                "name": {
+                  "constant_value": "boundary-lab-asg_profile"
+                }
+              }
+            ],
+            "image_id": {
+              "constant_value": "ami-0307fad821c5f3705"
+            },
+            "instance_initiated_shutdown_behavior": {
+              "constant_value": null
+            },
+            "instance_type": {
+              "constant_value": "t3.micro"
+            },
+            "kernel_id": {
+              "constant_value": null
+            },
+            "key_name": {
+              "constant_value": null
+            },
+            "metadata_options": [
+              {
+                "http_endpoint": {
+                  "constant_value": "enabled"
+                },
+                "http_protocol_ipv6": {
+                  "constant_value": null
+                },
+                "http_put_response_hop_limit": {
+                  "constant_value": 1
+                },
+                "http_tokens": {
+                  "constant_value": "required"
+                },
+                "instance_metadata_tags": {
+                  "constant_value": null
+                }
+              }
+            ],
+            "name": {
+              "constant_value": "boundary-lab-lt"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "ram_disk_id": {
+              "constant_value": null
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "tag_specifications": [
+              {
+                "resource_type": {
+                  "constant_value": "volume"
+                },
+                "tags": {
+                  "constant_value": {
+                    "Name": "boundary-lab-asg",
+                    "State": "boundary-lab",
+                    "Struct8Creator": "Contato Struct"
+                  }
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-lt",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-lt",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "update_default_version": {
+              "constant_value": null
+            },
+            "user_data": {
+              "constant_value": "IyEvYmluL2Jhc2gKCiMgLS0tIEJFR0lOIFNUUlVDVDggVkFSSUFCTEVTIC0tLQpjYXQgPDwgJ0VPRkVOVicgPiAvZXRjL3N0cnVjdDhfZW52Ck5BTUU9ImJvdW5kYXJ5LWxhYi1hc2ciClJFR0lPTj0idXMtZWFzdC0xIgpBQ0NPVU5UPSI5NTIxMzM0ODY4NjEiCkVPRkVOVgpjYXQgL2V0Yy9zdHJ1Y3Q4X2VudiA+PiAvZXRjL2Vudmlyb25tZW50CnNlZCAncy9eL2V4cG9ydCAvJyAvZXRjL3N0cnVjdDhfZW52ID4gL2V0Yy9wcm9maWxlLmQvc3RydWN0OF92YXJzLnNoCmNobW9kICt4IC9ldGMvcHJvZmlsZS5kL3N0cnVjdDhfdmFycy5zaApjaG1vZCA2NDQgL2V0Yy9zdHJ1Y3Q4X2VudgojIC0tLSBFTkQgU1RSVUNUOCBWQVJJQUJMRVMgLS0tCgoK"
+            },
+            "vpc_security_group_ids": {
+              "constant_value": [
+                "sg-0938bd2f3e21e505c"
+              ]
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_security_group.autoscaling_group_boundary-lab-asg_group",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "autoscaling_group_boundary-lab-asg_group",
+          "provider_config_key": "aws",
+          "expressions": {
+            "description": {
+              "constant_value": "Managed by Terraform"
+            },
+            "egress": {
+              "constant_value": [
+                {
+                  "cidr_blocks": [
+                    "0.0.0.0/0"
+                  ],
+                  "description": null,
+                  "from_port": 0,
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "protocol": "-1",
+                  "security_groups": [],
+                  "self": false,
+                  "to_port": 0
+                }
+              ]
+            },
+            "name": {
+              "constant_value": "autoscaling_group_boundary-lab-asg_group"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "revoke_rules_on_delete": {
+              "constant_value": null
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "autoscaling_group_boundary-lab-asg_group",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "autoscaling_group_boundary-lab-asg_group",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "vpc_id": {
+              "constant_value": "vpc-0ed8c60a37a82a8e0"
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_sqs_queue.rename-test-four",
+          "mode": "managed",
+          "type": "aws_sqs_queue",
+          "name": "rename-test-four",
+          "provider_config_key": "aws",
+          "expressions": {
+            "content_based_deduplication": {
+              "constant_value": false
+            },
+            "deduplication_scope": {
+              "constant_value": null
+            },
+            "delay_seconds": {
+              "constant_value": 0
+            },
+            "fifo_queue": {
+              "constant_value": false
+            },
+            "fifo_throughput_limit": {
+              "constant_value": null
+            },
+            "kms_data_key_reuse_period_seconds": {
+              "constant_value": 300
+            },
+            "kms_master_key_id": {
+              "constant_value": null
+            },
+            "max_message_size": {
+              "constant_value": 262144
+            },
+            "message_retention_seconds": {
+              "constant_value": 345600
+            },
+            "name": {
+              "constant_value": "rename-test-four"
+            },
+            "name_prefix": {
+              "constant_value": null
+            },
+            "policy": {
+              "constant_value": "{\"Statement\":[{\"Action\":\"sqs:*\",\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}},\"Effect\":\"Deny\",\"Principal\":\"*\",\"Resource\":\"arn:aws:sqs:us-east-1:952133486861:rename-test-four\",\"Sid\":\"DenyInsecureTransport\"}],\"Version\":\"2012-10-17\"}"
+            },
+            "receive_wait_time_seconds": {
+              "constant_value": 0
+            },
+            "redrive_allow_policy": {
+              "constant_value": null
+            },
+            "redrive_policy": {
+              "constant_value": null
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "sqs_managed_sse_enabled": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "rename-test-four",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "rename-test-four",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "visibility_timeout_seconds": {
+              "constant_value": 30
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_subnet.boundary-lab-subnet",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "boundary-lab-subnet",
+          "provider_config_key": "aws",
+          "expressions": {
+            "assign_ipv6_address_on_creation": {
+              "constant_value": false
+            },
+            "cidr_block": {
+              "constant_value": "10.77.0.0/26"
+            },
+            "customer_owned_ipv4_pool": {
+              "constant_value": null
+            },
+            "enable_dns64": {
+              "constant_value": false
+            },
+            "enable_resource_name_dns_a_record_on_launch": {
+              "constant_value": false
+            },
+            "enable_resource_name_dns_aaaa_record_on_launch": {
+              "constant_value": false
+            },
+            "ipv4_ipam_pool_id": {
+              "constant_value": null
+            },
+            "ipv4_netmask_length": {
+              "constant_value": null
+            },
+            "ipv6_cidr_block": {
+              "constant_value": null
+            },
+            "ipv6_ipam_pool_id": {
+              "constant_value": null
+            },
+            "ipv6_native": {
+              "constant_value": false
+            },
+            "ipv6_netmask_length": {
+              "constant_value": null
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": false
+            },
+            "outpost_arn": {
+              "constant_value": null
+            },
+            "private_dns_hostname_type_on_launch": {
+              "constant_value": "ip-name"
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-subnet",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-subnet",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "vpc_id": {
+              "constant_value": "vpc-0ed8c60a37a82a8e0"
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_vpc.boundary-lab-vpc",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "boundary-lab-vpc",
+          "provider_config_key": "aws",
+          "expressions": {
+            "assign_generated_ipv6_cidr_block": {
+              "constant_value": false
+            },
+            "cidr_block": {
+              "constant_value": "10.77.0.0/24"
+            },
+            "enable_dns_hostnames": {
+              "constant_value": true
+            },
+            "enable_dns_support": {
+              "constant_value": true
+            },
+            "enable_network_address_usage_metrics": {
+              "constant_value": false
+            },
+            "instance_tenancy": {
+              "constant_value": "default"
+            },
+            "ipv4_ipam_pool_id": {
+              "constant_value": null
+            },
+            "ipv4_netmask_length": {
+              "constant_value": null
+            },
+            "ipv6_cidr_block": {
+              "constant_value": null
+            },
+            "ipv6_cidr_block_network_border_group": {
+              "constant_value": null
+            },
+            "ipv6_ipam_pool_id": {
+              "constant_value": null
+            },
+            "region": {
+              "constant_value": "us-east-1"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "boundary-lab-vpc",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            },
+            "tags_all": {
+              "constant_value": {
+                "Name": "boundary-lab-vpc",
+                "State": "boundary-lab",
+                "Struct8Creator": "Contato Struct"
+              }
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "data.aws_vpc_security_group_rule.security_group_rules_read_1",
+          "mode": "data",
+          "type": "aws_vpc_security_group_rule",
+          "name": "security_group_rules_read_1",
+          "provider_config_key": "aws",
+          "expressions": {
+            "security_group_rule_id": {
+              "references": [
+                "each.value"
+              ]
+            }
+          },
+          "schema_version": 0,
+          "for_each_expression": {
+            "references": [
+              "data.aws_vpc_security_group_rules.security_group_rules_read_1.ids",
+              "data.aws_vpc_security_group_rules.security_group_rules_read_1"
+            ]
+          }
+        },
+        {
+          "address": "data.aws_vpc_security_group_rules.security_group_rules_read_1",
+          "mode": "data",
+          "type": "aws_vpc_security_group_rules",
+          "name": "security_group_rules_read_1",
+          "provider_config_key": "aws",
+          "expressions": {
+            "filter": [
+              {
+                "name": {
+                  "constant_value": "group-id"
+                },
+                "values": {
+                  "constant_value": [
+                    "sg-0938bd2f3e21e505c"
+                  ]
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-12-11T01:52:06Z",
+  "redacted_attributes": []
+}
